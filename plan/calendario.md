@@ -1,8 +1,23 @@
 # Calendario de resultados y fechas sensibles
 
 > Hecho el 10/11/2026 a partir de la línea "Próximos resultados" de cada tesis. Las marcadas como estimadas hay que confirmarlas
-> en la web de la compañía. La ejecución DOMINGO lo revisa cada semana (última revisión: **22/11/2026**, con búsqueda web de
-> AZM, MG/LNR y el calendario europeo de la semana).
+> en la web de la compañía. La ejecución DOMINGO lo revisa cada semana (última revisión: **29/11/2026**, con búsqueda web de
+> AZM, SCOR, MG/LNR, IMB y el calendario europeo de la semana).
+
+## Semana del 30/11 al 04/12/2026 (revisado el 29/11)
+
+Ninguna de las 19 posiciones publica resultados esta semana (línea "Próximos resultados" de cada tesis y calendario europeo:
+GEA, Wavestone, Elia… ninguna nuestra). Candidatas en estudio (ITV.L, EDEN.PA): sin resultados esta semana. El 30/11 es el
+último día hábil del mes: informe mensual en el CIERRE.
+
+| Fecha | Valor | Qué | Estado / efecto |
+|---|---|---|---|
+| Lun 30/11 | AZM.MI | Vence el plazo para entregar a Banca d'Italia las medidas correctoras (inspección «parcialmente favorable», 05/11) | Sin novedades en la web desde el 05/11. Si Banca d'Italia frena la solicitud de TNB o abre sanción → revisar condiciones de invalidación |
+| Primeros días de diciembre | AZM.MI | Captación de noviembre | Seguimiento |
+| **Jue 03/12** | SCR.PA | **Investor Day: nuevo plan estratégico** (sucesor de Forward 2026; ratio combinado P&C 84,1% en el 3T frente a < 87% del plan) | Leerlo el 03/12 por la tarde y revisar la tesis (objetivos de ROE/valor económico, capital, dividendo) antes de cualquier decisión |
+| Hasta el 24/12 | IMB.L | Plazo «put up or shut up» por el interés de Altria (y, según Bloomberg, JT) | Sin oferta firme ni comunicado nuevo. Si hay oferta firme → comité |
+| Continuo | MG.TO, LNR.TO | Arancel del 50% a coches y piezas canadienses anunciado para el 01/01/2027 | Última noticia encontrada (22/10): las partes «lejos de un acuerdo». Nada nuevo en noviembre. Se revisan juntas |
+| Diciembre (sin día) | BP.L | Actualización estratégica de la nueva consejera delegada | Sin fecha publicada |
 
 ## Semana del 23 al 27/11/2026 (revisado el 22/11)
 
