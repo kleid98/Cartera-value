@@ -54,6 +54,14 @@ no tocar nada más; parar y preguntar si algo no cuadra; al final, tabla con lo 
   Valor a las 13:35–13:39: Investing 9.211,25 € · ledger 9.205,90 €. La comisión se metió como 1,29 en vez de 4,35 (ver arriba):
   Investing daba +2,41 € y el ledger −0,65 €. Ale la corrigió a 4,35 el mismo día: Investing muestra ya −0,65 €, igual que el ledger.
 
+- 04/12/2026 12:43–12:48: comprobación completa en modo lectura. 19/19 abiertas coinciden (cantidad y precio de compra);
+  Sanofi cerrada con −0,65 €. Valor de las posiciones: Investing 9.373,50 € · ledger 9.372,17 € (1,33 € de diferencia).
+  B/P: Investing +77,70 € · ledger +114,53 € (+1,15%). La diferencia (≈ 37 €) se explica así:
+  +30,86 € de dividendos (Investing no los registra) + 22,08 € de efecto divisa (Investing convierte el coste de compra
+  al tipo de cambio de HOY, así que no cuenta lo que han subido libra, corona y dólar canadiense desde la compra)
+  − ≈ 15,6 € de costes de cambio de divisa (Investing no los conoce) ≈ 37,3 €. Residuo < 1 € (horas distintas, redondeo).
+  Detalles sin importancia: Investing da −0,07% en Sanofi (el % real es −0,15%) y muestra el precio de NWG con punto decimal.
+
 ## Mensaje de comprobación (modo lectura)
 Tras meter operaciones, pedir a la extensión que NO cambie nada y devuelva: (1) tabla de todas las transacciones
 (Fecha | Valor | Símbolo | Bolsa | Pair ID | Tipo | Cantidad | Precio | Divisa | Comisión), (2) nº de posiciones, valor de
