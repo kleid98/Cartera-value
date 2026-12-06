@@ -1,8 +1,20 @@
 # Calendario de resultados y fechas sensibles
 
 > Hecho el 10/11/2026 a partir de la línea "Próximos resultados" de cada tesis. Las marcadas como estimadas hay que confirmarlas
-> en la web de la compañía. La ejecución DOMINGO lo revisa cada semana (última revisión: **29/11/2026**, con búsqueda web de
-> AZM, SCOR, MG/LNR, IMB y el calendario europeo de la semana).
+> en la web de la compañía. La ejecución DOMINGO lo revisa cada semana (última revisión: **06/12/2026**, con búsqueda web de
+> AZM, BP, MG/LNR, IMB y la línea «Próximos resultados» de cada tesis).
+
+## Semana del 07 al 11/12/2026 (revisado el 06/12)
+
+Ninguna de las 18 posiciones publica resultados esta semana: las próximas fechas son de febrero y marzo de 2027 (línea
+"Próximos resultados" de cada tesis). Candidatas en estudio (EDEN.PA, BKG.L, KRN.DE): sin resultados esta semana.
+
+| Fecha | Valor | Qué | Estado / efecto |
+|---|---|---|---|
+| ≈ 08–10/12 | AZM.MI | Captación de noviembre (la de octubre: +32 M€; aún no publicada a 06/12) | Seguimiento. FSI tiene que pedir la licencia de TNB antes del 20/12; medidas correctoras a Banca d'Italia sin comunicado |
+| **Mar 15/12** (semana siguiente) | BP.L | **Actualización estratégica de Meg O'Neill en Nueva York** (con Elliott presionando; deuda neta ya en el objetivo de 2027) | Leerla el 15–16/12 y revisar la tesis (recompras, dividendo, capex) |
+| Hasta el 24/12 | IMB.L (vendida, en papel) | Plazo «put up or shut up» de Altria | Sin oferta firme ni comunicado nuevo a 06/12. Solo seguimiento en papel |
+| Continuo | MG.TO, LNR.TO | Arancel del 50% anunciado para el 01/01/2027 | Sin noticias nuevas encontradas (la última, de septiembre–octubre). Se revisan juntas |
 
 ## Semana del 30/11 al 04/12/2026 (revisado el 29/11)
 
