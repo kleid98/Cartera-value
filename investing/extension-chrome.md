@@ -62,7 +62,21 @@ no tocar nada más; parar y preguntar si algo no cuadra; al final, tabla con lo 
   − ≈ 15,6 € de costes de cambio de divisa (Investing no los conoce) ≈ 37,3 €. Residuo < 1 € (horas distintas, redondeo).
   Detalles sin importancia: Investing da −0,07% en Sanofi (el % real es −0,15%) y muestra el precio de NWG con punto decimal.
 
+- 08/12/2026 20:27–20:28: venta de Imperial Brands (T-0035) cerrada en Investing (lote del 18/11, 14 a 3.599 GBp, comisión
+  total 4,10 £). Investing da +116,83 €, que es +97,54 £ al tipo de cambio de hoy, así que la comisión de 4,10 £ se guardó (con 3,05 £
+  saldrían 118,09 €). Comprobación en modo lectura: **18/18 abiertas coinciden con el ledger** (fecha, cantidad, precio), sin
+  duplicados ni ADR. Valor de las posiciones en Investing: 8.785,79 €. Abiertas −20,07 €; cerradas +116,18 € (IMB +116,83, SAN −0,65).
+  Investing no muestra la comisión de las cerradas en ninguna parte: se deduce de la ganancia.
+
 ## Mensaje de comprobación (modo lectura)
 Tras meter operaciones, pedir a la extensión que NO cambie nada y devuelva: (1) tabla de todas las transacciones
 (Fecha | Valor | Símbolo | Bolsa | Pair ID | Tipo | Cantidad | Precio | Divisa | Comisión), (2) nº de posiciones, valor de
 mercado y duplicados, (3) símbolos que no coincidan con el ticker. Se cruza con `ledger/operaciones.csv` antes de marcar.
+
+Formato pedido desde el 08/12/2026 (va en el mismo mensaje que las operaciones, como «Parte B»): (1) operación guardada
+(Fecha | Valor | Símbolo | Pair ID | Tipo | Cantidad | Precio | Divisa | Comisión total | Ganancia); (2) posiciones cerradas
+(Valor | Símbolo | Fecha compra | Fecha venta | Cantidad | Precio compra | Precio venta | Divisa | Comisión total | Ganancia);
+(3) abiertas, una fila por compra (Fecha | Valor | Símbolo | Bolsa | Pair ID | Cantidad | Precio compra | Divisa | Precio actual |
+Valor de mercado € | Ganancia € y %); (4) resumen: nº de abiertas, valor total y hora, ganancia abiertas/cerradas, duplicados;
+(5) incidencias. Precios copiados tal cual, sin redondear. La extensión deja el valor de mercado en divisa local en las
+posiciones fuera del euro y lo convierte ella misma.
