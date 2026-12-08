@@ -1,18 +1,18 @@
 {
  "resumen": [
   {
-   "actualizado": "2026-12-07 23:04:42",
-   "valor_total_eur": 10139.85,
+   "actualizado": "2026-12-08 23:04:43",
+   "valor_total_eur": 10126.52,
    "aportado_eur": 10000.0,
-   "rentabilidad": 0.01398,
-   "caja_eur": 1345.16,
-   "invertido_eur": 8794.69,
+   "rentabilidad": 0.01265,
+   "caja_eur": 1343.28,
+   "invertido_eur": 8783.24,
    "n_posiciones": 18,
    "max_posiciones": 20,
-   "rent_bench_principal": -0.00605,
-   "alfa": 0.02003,
+   "rent_bench_principal": -0.00851,
+   "alfa": 0.021159999999999998,
    "n_provisionales": 18,
-   "pendientes_investing": 1
+   "pendientes_investing": 0
   }
  ],
  "historico": [
@@ -148,24 +148,31 @@
    "principal": -0.00605,
    "secundario": -0.00586,
    "control": -0.01782
+  },
+  {
+   "fecha": "2026-12-08",
+   "cartera": 0.01265,
+   "principal": -0.00851,
+   "secundario": -0.0083,
+   "control": -0.01915
   }
  ],
  "posiciones": [
   {
-   "ticker": "LNR.TO",
-   "nombre": "Linamar Corporation",
-   "mercado": "TORONTO",
-   "pais": "CA",
-   "sector": "Automóvil",
+   "ticker": "SCR.PA",
+   "nombre": "SCOR",
+   "mercado": "PARIS",
+   "pais": "FR",
+   "sector": "Seguros",
    "estado": "Provisional",
-   "cantidad": 9.0,
-   "coste_eur": 489.18,
-   "valor_eur": 530.7,
-   "pyg_eur": 41.52,
-   "pyg_pct": 0.0849,
-   "var_dia_pct": -0.0151,
-   "peso": 0.0523,
-   "tir_esperada": 0.0434
+   "cantidad": 14.0,
+   "coste_eur": 500.01,
+   "valor_eur": 530.32,
+   "pyg_eur": 30.31,
+   "pyg_pct": 0.0606,
+   "var_dia_pct": 0.0172,
+   "peso": 0.0524,
+   "tir_esperada": 0.0543
   },
   {
    "ticker": "AYV.PA",
@@ -176,28 +183,28 @@
    "estado": "Provisional",
    "cantidad": 51.0,
    "coste_eur": 500.03,
-   "valor_eur": 528.87,
-   "pyg_eur": 28.84,
-   "pyg_pct": 0.0577,
-   "var_dia_pct": 0.0237,
+   "valor_eur": 528.36,
+   "pyg_eur": 28.33,
+   "pyg_pct": 0.0567,
+   "var_dia_pct": -0.001,
    "peso": 0.0522,
    "tir_esperada": 0.0868
   },
   {
-   "ticker": "SCR.PA",
-   "nombre": "SCOR",
-   "mercado": "PARIS",
-   "pais": "FR",
-   "sector": "Seguros",
+   "ticker": "LNR.TO",
+   "nombre": "Linamar Corporation",
+   "mercado": "TORONTO",
+   "pais": "CA",
+   "sector": "Automóvil",
    "estado": "Provisional",
-   "cantidad": 14.0,
-   "coste_eur": 500.01,
-   "valor_eur": 521.36,
-   "pyg_eur": 21.35,
-   "pyg_pct": 0.0427,
-   "var_dia_pct": 0.035,
-   "peso": 0.0514,
-   "tir_esperada": 0.0543
+   "cantidad": 9.0,
+   "coste_eur": 489.18,
+   "valor_eur": 526.35,
+   "pyg_eur": 37.17,
+   "pyg_pct": 0.076,
+   "var_dia_pct": -0.0059,
+   "peso": 0.052,
+   "tir_esperada": 0.0434
   },
   {
    "ticker": "FNTN.DE",
@@ -208,28 +215,12 @@
    "estado": "Provisional",
    "cantidad": 20.0,
    "coste_eur": 492.5,
-   "valor_eur": 514.0,
-   "pyg_eur": 21.5,
-   "pyg_pct": 0.0437,
-   "var_dia_pct": 0.011,
-   "peso": 0.0507,
+   "valor_eur": 515.6,
+   "pyg_eur": 23.1,
+   "pyg_pct": 0.0469,
+   "var_dia_pct": 0.0031,
+   "peso": 0.0509,
    "tir_esperada": 0.0845
-  },
-  {
-   "ticker": "BP.L",
-   "nombre": "BP plc",
-   "mercado": "LONDRES",
-   "pais": "GB",
-   "sector": "Energía",
-   "estado": "Provisional",
-   "cantidad": 74.0,
-   "coste_eur": 501.62,
-   "valor_eur": 506.83,
-   "pyg_eur": 5.21,
-   "pyg_pct": 0.0104,
-   "var_dia_pct": 0.0085,
-   "peso": 0.05,
-   "tir_esperada": 0.0388
   },
   {
    "ticker": "AD.AS",
@@ -240,12 +231,28 @@
    "estado": "Provisional",
    "cantidad": 14.0,
    "coste_eur": 483.6,
-   "valor_eur": 505.82,
-   "pyg_eur": 22.22,
-   "pyg_pct": 0.0459,
-   "var_dia_pct": 0.0126,
-   "peso": 0.0499,
+   "valor_eur": 502.32,
+   "pyg_eur": 18.72,
+   "pyg_pct": 0.0387,
+   "var_dia_pct": -0.0069,
+   "peso": 0.0496,
    "tir_esperada": 0.0482
+  },
+  {
+   "ticker": "BP.L",
+   "nombre": "BP plc",
+   "mercado": "LONDRES",
+   "pais": "GB",
+   "sector": "Energía",
+   "estado": "Provisional",
+   "cantidad": 74.0,
+   "coste_eur": 501.62,
+   "valor_eur": 501.47,
+   "pyg_eur": -0.15,
+   "pyg_pct": -0.0003,
+   "var_dia_pct": -0.0075,
+   "peso": 0.0495,
+   "tir_esperada": 0.0388
   },
   {
    "ticker": "EN.PA",
@@ -256,11 +263,11 @@
    "estado": "Provisional",
    "cantidad": 11.0,
    "coste_eur": 492.54,
-   "valor_eur": 500.28,
-   "pyg_eur": 7.74,
-   "pyg_pct": 0.0157,
-   "var_dia_pct": 0.0172,
-   "peso": 0.0493,
+   "valor_eur": 500.5,
+   "pyg_eur": 7.96,
+   "pyg_pct": 0.0162,
+   "var_dia_pct": 0.0004,
+   "peso": 0.0494,
    "tir_esperada": 0.0617
   },
   {
@@ -272,12 +279,12 @@
    "estado": "Provisional",
    "cantidad": 263.0,
    "coste_eur": 502.14,
-   "valor_eur": 498.17,
-   "pyg_eur": -3.97,
-   "pyg_pct": -0.0079,
-   "var_dia_pct": 0.0148,
-   "peso": 0.0491,
-   "tir_esperada": 0.0665
+   "valor_eur": 492.08,
+   "pyg_eur": -10.06,
+   "pyg_pct": -0.02,
+   "var_dia_pct": -0.0092,
+   "peso": 0.0486,
+   "tir_esperada": 0.0666
   },
   {
    "ticker": "NOVO-B.CO",
@@ -288,28 +295,12 @@
    "estado": "Provisional",
    "cantidad": 13.0,
    "coste_eur": 475.61,
-   "valor_eur": 491.86,
-   "pyg_eur": 16.25,
-   "pyg_pct": 0.0342,
-   "var_dia_pct": -0.0121,
-   "peso": 0.0485,
+   "valor_eur": 490.19,
+   "pyg_eur": 14.58,
+   "pyg_pct": 0.0307,
+   "var_dia_pct": -0.0034,
+   "peso": 0.0484,
    "tir_esperada": 0.073
-  },
-  {
-   "ticker": "NWG.L",
-   "nombre": "NatWest Group",
-   "mercado": "LONDRES",
-   "pais": "GB",
-   "sector": "Bancos",
-   "estado": "Provisional",
-   "cantidad": 69.0,
-   "coste_eur": 497.34,
-   "valor_eur": 486.73,
-   "pyg_eur": -10.61,
-   "pyg_pct": -0.0213,
-   "var_dia_pct": 0.0044,
-   "peso": 0.048,
-   "tir_esperada": 0.099
   },
   {
    "ticker": "NN.AS",
@@ -320,12 +311,28 @@
    "estado": "Provisional",
    "cantidad": 6.0,
    "coste_eur": 489.94,
-   "valor_eur": 486.12,
-   "pyg_eur": -3.82,
-   "pyg_pct": -0.0078,
-   "var_dia_pct": 0.0077,
-   "peso": 0.0479,
+   "valor_eur": 488.04,
+   "pyg_eur": -1.9,
+   "pyg_pct": -0.0039,
+   "var_dia_pct": 0.0039,
+   "peso": 0.0482,
    "tir_esperada": 0.0719
+  },
+  {
+   "ticker": "NWG.L",
+   "nombre": "NatWest Group",
+   "mercado": "LONDRES",
+   "pais": "GB",
+   "sector": "Bancos",
+   "estado": "Provisional",
+   "cantidad": 69.0,
+   "coste_eur": 497.34,
+   "valor_eur": 485.07,
+   "pyg_eur": -12.27,
+   "pyg_pct": -0.0247,
+   "var_dia_pct": -0.0003,
+   "peso": 0.0479,
+   "tir_esperada": 0.099
   },
   {
    "ticker": "HBR.L",
@@ -336,11 +343,11 @@
    "estado": "Provisional",
    "cantidad": 155.0,
    "coste_eur": 503.12,
-   "valor_eur": 479.05,
-   "pyg_eur": -24.07,
-   "pyg_pct": -0.0478,
-   "var_dia_pct": -0.0015,
-   "peso": 0.0472,
+   "valor_eur": 480.54,
+   "pyg_eur": -22.58,
+   "pyg_pct": -0.0449,
+   "var_dia_pct": 0.0062,
+   "peso": 0.0475,
    "tir_esperada": 0.0786
   },
   {
@@ -352,11 +359,11 @@
    "estado": "Provisional",
    "cantidad": 116.0,
    "coste_eur": 500.01,
-   "valor_eur": 474.9,
-   "pyg_eur": -25.11,
-   "pyg_pct": -0.0502,
-   "var_dia_pct": 0.0089,
-   "peso": 0.0468,
+   "valor_eur": 474.67,
+   "pyg_eur": -25.34,
+   "pyg_pct": -0.0507,
+   "var_dia_pct": -0.0005,
+   "peso": 0.0469,
    "tir_esperada": 0.0544
   },
   {
@@ -368,11 +375,11 @@
    "estado": "Provisional",
    "cantidad": 5.0,
    "coste_eur": 483.42,
-   "valor_eur": 471.2,
-   "pyg_eur": -12.22,
-   "pyg_pct": -0.0253,
-   "var_dia_pct": 0.0086,
-   "peso": 0.0465,
+   "valor_eur": 469.4,
+   "pyg_eur": -14.02,
+   "pyg_pct": -0.029,
+   "var_dia_pct": -0.0038,
+   "peso": 0.0464,
    "tir_esperada": 0.0982
   },
   {
@@ -384,10 +391,10 @@
    "estado": "Provisional",
    "cantidad": 13.0,
    "coste_eur": 483.82,
-   "valor_eur": 469.95,
-   "pyg_eur": -13.87,
-   "pyg_pct": -0.0287,
-   "var_dia_pct": -0.0158,
+   "valor_eur": 468.78,
+   "pyg_eur": -15.04,
+   "pyg_pct": -0.0311,
+   "var_dia_pct": -0.0025,
    "peso": 0.0463,
    "tir_esperada": 0.0637
   },
@@ -400,11 +407,11 @@
    "estado": "Provisional",
    "cantidad": 8.0,
    "coste_eur": 449.4,
-   "valor_eur": 468.52,
-   "pyg_eur": 19.12,
-   "pyg_pct": 0.0425,
-   "var_dia_pct": -0.0137,
-   "peso": 0.0462,
+   "valor_eur": 464.82,
+   "pyg_eur": 15.42,
+   "pyg_pct": 0.0343,
+   "var_dia_pct": -0.0057,
+   "peso": 0.0459,
    "tir_esperada": 0.0795
   },
   {
@@ -416,11 +423,11 @@
    "estado": "Provisional",
    "cantidad": 80.0,
    "coste_eur": 499.4,
-   "valor_eur": 455.92,
-   "pyg_eur": -43.48,
-   "pyg_pct": -0.0871,
-   "var_dia_pct": -0.0018,
-   "peso": 0.045,
+   "valor_eur": 454.8,
+   "pyg_eur": -44.6,
+   "pyg_pct": -0.0893,
+   "var_dia_pct": -0.0025,
+   "peso": 0.0449,
    "tir_esperada": 0.0618
   },
   {
@@ -432,11 +439,11 @@
    "estado": "Provisional",
    "cantidad": 6.0,
    "coste_eur": 442.13,
-   "valor_eur": 404.4,
-   "pyg_eur": -37.73,
-   "pyg_pct": -0.0853,
-   "var_dia_pct": 0.0209,
-   "peso": 0.0399,
+   "valor_eur": 409.92,
+   "pyg_eur": -32.21,
+   "pyg_pct": -0.0729,
+   "var_dia_pct": 0.0136,
+   "peso": 0.0405,
    "tir_esperada": 0.0989
   }
  ],
@@ -863,38 +870,25 @@
   }
  ],
  "ordenes": [],
- "investing": [
-  {
-   "id": "T-0035",
-   "fecha": "04/12/2026",
-   "tipo": "Venta (cerrar FIFO)",
-   "nombre": "Imperial Brands PLC",
-   "bolsa": "Londres",
-   "cantidad": 14.0,
-   "precio": 3599.0,
-   "unidad": "GBX",
-   "comision": 1.05,
-   "divisa_comision": "GBP"
-  }
- ],
+ "investing": [],
  "benchmarks": [
   {
    "clave": "principal",
    "nombre": "MSCI Europe Value",
    "ticker": "CEMS.DE",
-   "rent": -0.00605
+   "rent": -0.00851
   },
   {
    "clave": "secundario",
    "nombre": "MSCI World ex USA",
    "ticker": "EXUS.DE",
-   "rent": -0.00586
+   "rent": -0.0083
   },
   {
    "clave": "control",
    "nombre": "MSCI World",
    "ticker": "IWDA.AS",
-   "rent": -0.01782
+   "rent": -0.01915
   }
  ]
 }
