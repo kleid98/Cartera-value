@@ -1,6 +1,6 @@
 # Edenred SE (EDEN.PA · PARIS) — Tesis
 
-- **Estado:** ⚪ descartada (no comprada, 29/11/2026)
+- **Estado:** 🟢 orden de compra O-0024 (11/12/2026) a 24,30 € · antes ⚪ descartada (29/11/2026)
 - **ISIN:** FR0010908533 · **País emisor:** FR · **Sector:** Servicios (beneficios para empleados y pagos de flotas) · **Divisa/unidad:** EUR
 - **Última revisión:** 2026-11-29 · **Próximos resultados:** 2027-03-02 (anuales 2026)
 
@@ -307,6 +307,7 @@ desde el 01/01/2027. La tesis decía que el texto «no incluye tope». La condic
 |---|---|---|---|---|
 | 2026-11-29 | Tesis inicial (analista, a ciegas respecto a umbrales) | — → 10,2% (propia) | Inicial: 0,12 / 0,25 / 0,45 / 0,18 | Candidata |
 | 2026-11-29 | Comité (bajista P(desastre) 0,25, sin veto; valorador 12,6% bruto, P 0,12) y gestor aplica umbrales | 10,2% → 8,9% ajustada · 10,4% comité | P(desastre) 0,12 → 0,163 | NO COMPRAR (TIR ajustada < 10%) → descartadas |
+| 2026-12-11 | `ev.py --precio-hoy` a 24,22 € (escenarios y probabilidades sin tocar; sin noticias nuevas de la compañía) | 8,9% → 10,4% ajustada · 10,4% → 11,9% comité · 11,7% propia | Sin cambios (P(desastre) comité 0,163) | COMPRAR (`compra_ok` verdadero) → O-0024, PASIVA, 20 acc. @ 24,30 € |
 
 ## Fuentes
 - Edenred, resultados S1 2026 (23/07/2026): https://www.edenred.com/system/files/documents/pr-23-07-2026-edenred-h1-2026-final-version.pdf (EBITDA 616 M€, BPA aj. 1,09 €, deuda neta 1.764 M€, FFO 432 M€, FCF −154 M€, acciones 232,7 M, balance y float, A- S&P, guía 2026–2028)
