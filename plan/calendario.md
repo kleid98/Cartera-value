@@ -1,8 +1,22 @@
 # Calendario de resultados y fechas sensibles
 
 > Hecho el 10/11/2026 a partir de la línea "Próximos resultados" de cada tesis. Las marcadas como estimadas hay que confirmarlas
-> en la web de la compañía. La ejecución DOMINGO lo revisa cada semana (última revisión: **06/12/2026**, con búsqueda web de
-> AZM, BP, MG/LNR, IMB y la línea «Próximos resultados» de cada tesis).
+> en la web de la compañía. La ejecución DOMINGO lo revisa cada semana (última revisión: **13/12/2026**, con búsqueda web de
+> BP, AZM, MG/LNR, BCE/BoE y la línea «Próximos resultados» de cada tesis).
+
+## Semana del 14 al 18/12/2026 (revisado el 13/12)
+
+Ninguna de las 19 posiciones publica resultados esta semana (próximas fechas: febrero y marzo de 2027, según la línea
+"Próximos resultados" de cada tesis). Las candidatas en estudio (JD.L, DNLM.L, AAF.L, KRN.DE) tampoco publican esta semana
+(comprobar la fecha que anote cada tesis nueva).
+
+| Fecha | Valor | Qué | Estado / efecto |
+|---|---|---|---|
+| **Mar 15/12** | BP.L | **Actualización estratégica de Meg O'Neill en Nueva York** (balance, posible vuelta de las recompras, venta de Archaea, saneamiento de renovables) | Leerla el 15/12 en la APERTURA_US o el CIERRE y revisar la tesis (condiciones 3 y 6). Hoy TIR 5,1% < 12%: es de las candidatas a rotar |
+| ≈ 14–18/12 | AZM.MI | Captación de noviembre (sin publicar a 13/12; la de octubre fue +32 M€) y solicitud de licencia de TNB por FSI (plazo informado: antes del 20/12) | Seguimiento. Si Banca d'Italia frena TNB o abre sanción → condiciones de invalidación |
+| 3ª semana de diciembre (sin confirmar) | Bancos y aseguradoras (ISP, BNP, NWG, NN, MAP, SCR, AYV, AZM) | Últimas reuniones del año del BCE y del Banco de Inglaterra | Solo contexto de tipos; no hay condición de invalidación ligada |
+| Hasta el 24/12 | IMB.L (vendida, en papel) | Plazo «put up or shut up» de Altria | Solo seguimiento en papel |
+| Continuo → 01/01/2027 | MG.TO, LNR.TO | Arancel del 50% a coches y piezas canadienses | Sin noticias posteriores a octubre («lejos de un acuerdo»); Linamar dice que > 90% de sus ventas están exentas (T-MEC). Se revisan juntas |
 
 ## Semana del 07 al 11/12/2026 (revisado el 06/12)
 
