@@ -81,12 +81,12 @@ Resultado `python3 scripts/ev.py tesis/DNLM.L.md --ciego` (2026-12-13, precio 84
 Regla aplicada, TIR final, decisión.
 
 ## Decisión
-Pendiente del gestor y del comité. Nota para el gestor: la capitalización (2.042 M€) supera el filtro solo por un 2%; conviene volver a comprobarla el día de la orden.
+**NO COMPRAR por ahora** (gestor, 13/12/2026): TIR propia 10,1% a 844,5p < 12% (umbral fuera del euro); desastre −37,9% y asimetría 12,0 sí cumplen. Con `ev.py --precio`: 12,1% a 800p y 14,6% a 750p → **entra hacia ≤ ~800p**, y entonces se convoca el comité. Comité no convocado hoy. Nota para el gestor: la capitalización (2.042 M€) supera el filtro solo por un 2%; conviene volver a comprobarla el día de la orden.
 
 ## Historial de revisiones
 | Fecha | Evento | TIR antes → después | Cambio en probabilidades | Acción |
 |---|---|---|---|---|
-| 2026-12-13 | Tesis inicial (analista, a ciegas respecto a umbrales) | — → 10,1% (propia, ciega) | Inicial: 0,08 / 0,25 / 0,47 / 0,20 | Candidata ⚪ |
+| 2026-12-13 | Tesis inicial (analista, a ciegas respecto a umbrales) | — → 10,1% (propia, ciega) | Inicial: 0,08 / 0,25 / 0,47 / 0,20 | Gestor: < 12% → no comprar; vigilar ≤ ~800p |
 
 ## Fuentes
 - Resultados FY26 (08/09/2026): [corporate.dunelm.com — FY26 prelim results (PDF)](https://corporate.dunelm.com/media/zeqaant1/dunelm-fy26-prelim-results.pdf) · [Investegate RNS](https://www.investegate.co.uk/announcement/rns/dunelm-group--dnlm/preliminary-results-/9759867)
