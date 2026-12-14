@@ -23,7 +23,7 @@ Comprueba la hora real (`TZ=Europe/Madrid date`) y qué ejecución te toca (secc
 
 | Ruta | Qué es |
 |---|---|
-| `config/reglas.json` | Reglas acordadas (EV, filtros, venta, recompra, Fase 0, ejecución, benchmarks) |
+| `config/reglas.json` | Reglas acordadas (EV, filtros, venta, tamaño y ampliación, Fase 0, ejecución, benchmarks) |
 | `config/mercados.json` | Bolsas: sufijo Yahoo, divisa, unidad (Londres = GBX), horario, comisiones IBKR Tiered |
 | `config/fiscalidad.json` | Impuestos de transacción (stamp duty, TTF…) y retención de dividendos por país emisor; FX |
 | `ledger/operaciones.csv` | **Solo añadir.** APORTACION, FX, COMPRA, VENTA, DIVIDENDO. Nunca editar ni borrar filas |
@@ -67,7 +67,7 @@ Viernes CIERRE: además **informe semanal** en `informes/semana-AAAA-WW.md`. Úl
 1. Arranque (sección 0). Si `validar` ejecuta órdenes → hay operaciones (aviso push al final).
 2. Revisa noticias y resultados de cada posición y de las tesis candidatas del plan (búsqueda web).
    Si algo toca una **condición de invalidación** → venta por tesis rota (orden AGRESIVA) con comité.
-3. Revisa pesos: posición > 10% → recorte al 7% (orden PASIVA).
+3. Revisa pesos: posición > 15% del valor de la cartera → recorte al 10% (orden PASIVA). Regla del 14/12/2026.
 4. Decide compras/ventas según el plan y las reglas (sección 3). Cada orden nueva requiere tesis con comité.
 5. **Antes de cada compra: `python3 scripts/ev.py tesis/X.md --precio-hoy`** (recalcula con el precio del día; no toques
    escenarios ni probabilidades). Si el desastre queda < −50% a ese precio, no se compra. En la Fase 0, si no se compra o
@@ -106,14 +106,21 @@ caben en el tope por compra.
 DN/EBITDA ≤ 3x (financieras CET1 ≥ 12%), sin insolvencia. Fallen angels: pueden fallar solo el de beneficios.
 **Compra:** 4 escenarios a 3 años; TIR ≥ 10% (≥ 12% fuera del euro; antes 15%/17%, cambiado con Ale el 09/11/2026); desastre ≥ −50%; asimetría ≥ 2.
 `python3 scripts/ev.py tesis/X.md` es el juez. Probabilidades y precios se escriben antes y no se retocan.
-**Comité (obligatorio en toda compra, recompra y venta por tesis rota o rotación):** ver sección 3.1.
+**Comité (obligatorio en toda compra, ampliación y venta por tesis rota o rotación):** ver sección 3.1.
 **Venta (solo 4 motivos):** TIR residual < 5% (no se aplica a las 🟡 provisionales en sus primeras 8 semanas: ya tienen
 su regla de rotación; acordado con Ale el 09/11/2026); tesis rota (AGRESIVA); algo mejor ≥ +10 pp (≥ +5 pp si la
-posición es 🟡 provisional en sus primeras 8 semanas); peso > 10% → recorte al 7%. Sin stop-loss.
-**Recompra:** precio ≤ −20% desde la última compra, tesis revisada ANTES (explicar la caída, no-negocio),
-prob. de desastre ≥ la anterior, TIR +5 pp sobre la compra anterior, máx. 3 compras y 10% a coste, 30 días.
-Promediar al alza permitido si cumple las reglas de compra, con el mismo tope.
-**Tamaño:** ~500 € por compra (acciones enteras, a la baja); si 1 acción > 600 € se compra 1; si > 750 €, no.
+posición es 🟡 provisional en sus primeras 8 semanas); peso > 15% → recorte al 10% (antes > 10% → 7%; cambiado con Ale el
+14/12/2026). Sin stop-loss.
+**Tamaño y sobreponderar (acordado con Ale el 14/12/2026; sustituye a las reglas de recompra y al tope de 750 €/acción):**
+- Cada compra es de **~500 € como mínimo** (por las comisiones; acciones enteras, `orden` admite desde 450 € y, si a la baja
+  no llega, sube una acción). Por defecto se compran ~500 €, pero el gestor **puede comprar más o ampliar** cuando lo
+  considere (`--importe 1000`), en cualquier posición, también en las 🟡 provisionales.
+- **Ninguna posición puede pasar del 15% del valor de la cartera.** `orden` rechaza la compra que la dejaría por encima.
+  Si se pasa por subidas de bolsa → recorte al 10%.
+- **Ampliar = compra nueva:** tesis revisada con comité, TIR ≥ umbral al precio del día (`ev.py --precio-hoy`), desastre ≥ −50%
+  y asimetría ≥ 2. Si el valor ha caído ≥ 20% desde la última compra, la tesis se revisa ANTES explicando la caída
+  (no-negocio). Sin plazo mínimo ni número máximo de compras. Explica en el diario por qué se sobrepondera.
+- El grupo financiero sigue igual: con el grupo > 30% a coste no entra ninguna financiera NUEVA.
 **Máximo 20 valores.** Fase 0: 20 posiciones al cierre del 20/11/2026; si no hay 20 con TIR ≥ umbral, completar
 con las mejores TIR (nunca saltarse filtros duros ni desastre ≥ −50%) marcadas `--provisional`; máx. 4 por
 sector y 6 por país. Tras la Fase 0: máx. 2 compras nuevas por día. La caja ociosa es aceptable.

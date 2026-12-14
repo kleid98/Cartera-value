@@ -92,6 +92,26 @@ class Motor(unittest.TestCase):
         self.assertAlmostEqual(C.coste_compra_eur("LONDRES", 100, 500.0, "GB"),
                                503.55 / 0.85 + 2 / 1.10 + 503.55 / 0.85 * 0.0003, places=6)
 
+    def test_tamano_compra(self):
+        # Regla del 14/12/2026: ~500 € mínimo (acciones enteras, desde el 90%), se puede comprar más; tope 15% por posición
+        self.assertEqual(C.cantidad_compra(500, 24.30), (20, None))           # 486 €: a la baja, dentro del mínimo
+        self.assertEqual(C.cantidad_compra(500, 300.0)[0], 2)                  # 1 acción = 300 € < 450 → se sube a 2
+        self.assertEqual(C.cantidad_compra(500, 900.0)[0], 1)                  # sin tope de 750 € por acción
+        self.assertEqual(C.cantidad_compra(1000, 24.30)[0], 41)               # sobreponderar: compra mayor
+        self.assertEqual(C.cantidad_compra(500, 3.0, 100)[0], 200)            # Japón, lotes de 100: 300 € → 600 €
+        self.assertIsNotNone(C.cantidad_compra(500, 24.30, cantidad=10)[1])   # 243 €: por debajo del mínimo
+        ops = [op(1, "APORTACION", importe_divisa=10000, importe_eur=10000),
+               op(2, "COMPRA", ticker="AAA.PA", cantidad=40, precio=25, importe_divisa=1000, importe_eur=1000),
+               op(3, "FX", divisa="EUR", importe_divisa=0)]
+        raiz, tmp = C.ROOT, tempfile.mkdtemp()
+        try:
+            os.makedirs(os.path.join(tmp, "ledger")); C.ROOT = tmp          # sin cartera.json: el resto se valora a coste
+            peso, actual = C.peso_tras_compra("AAA.PA", 20, 25.0, 25.0, ops)
+            self.assertAlmostEqual(actual, 1000)
+            self.assertAlmostEqual(peso, 1500 / 10000, places=6)              # justo en el tope del 15%
+        finally:
+            C.ROOT = raiz; shutil.rmtree(tmp)
+
     def test_ev_propia(self):
         r = E.calcular(EV)
         coste = (3.3 + 1.3) / 500

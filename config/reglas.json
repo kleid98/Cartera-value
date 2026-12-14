@@ -3,8 +3,12 @@
   "capital_inicial_eur": 10000,
   "fecha_inicio": "2026-11-11",
   "importe_objetivo_compra_eur": 500,
+  "importe_min_compra_eur": 500,
+  "importe_min_tolerancia": 0.9,
+  "peso_max_posicion": 0.15,
+  "_tamano_2026_12_14": "Acordado con Ale el 14/12/2026: cada compra es de ~500 € como MÍNIMO (por comisiones; acciones enteras, se admite desde el 90%), pero el gestor puede sobreponderar (comprar más o ampliar) a su criterio, en cualquier posición (también provisionales) si al precio del día cumple las reglas de compra. Ninguna posición puede superar el 15% del valor de la cartera. Sustituye al tope de 750 € por acción y al 10% de recompra.",
   "max_valores": 20,
-  "precio_unitario": {"max_eur_compra_1_accion": 750},
+  "precio_unitario": {"_doc": "Sin tope por acción desde el 14/12/2026: manda el 15% por posición"},
   "universo": {
     "excluir_sede_eeuu": true,
     "solo_bolsa_origen": true,
@@ -49,19 +53,19 @@
   "venta": {
     "tir_residual_min": 0.05,
     "rotacion_mejora_min_pp": 10,
-    "peso_max": 0.10,
-    "recorte_hasta": 0.07,
+    "peso_max": 0.15,
+    "recorte_hasta": 0.10,
+    "_peso": "Desde el 14/12/2026 (Ale): si una posición pasa del 15% del valor de la cartera, se recorta al 10% (orden PASIVA). Antes: > 10% → 7%",
     "tir_residual_exime_provisionales_semanas": 8,
     "_tir_residual": "La venta por TIR residual < 5% no se aplica a las provisionales durante sus primeras 8 semanas (tienen su propia regla de rotación +5 pp). Acordado con Ale el 09/11/2026",
     "stop_loss": false
   },
-  "recompra": {
-    "caida_min_desde_ultima_compra": 0.20,
-    "mejora_tir_min_pp": 5,
-    "max_compras_por_valor": 3,
-    "peso_max_coste": 0.10,
-    "dias_entre_compras": 30,
-    "promediar_al_alza": "permitido si cumple reglas de compra, mismo tope 10%"
+  "ampliacion": {
+    "_doc": "Desde el 14/12/2026 (Ale) sustituye a 'recompra' (caída ≥ 20%, +5 pp de TIR, 30 días, máx. 3 compras, 10% a coste). Añadir a una posición = compra nueva: tesis revisada con comité, TIR ≥ umbral al precio del día, desastre ≥ −50% y asimetría ≥ 2. Si el valor ha caído ≥ 20% desde la última compra, la tesis se revisa ANTES explicando la caída (no-negocio). Al alza o a la baja, en cualquier posición.",
+    "como_compra_nueva": true,
+    "revisar_tesis_si_caida_desde_ultima_compra": 0.20,
+    "min_importe_eur": 500,
+    "peso_max_tras_compra": 0.15
   },
   "fase0": {
     "inicio": "2026-11-11",

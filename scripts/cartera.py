@@ -246,6 +246,40 @@ def grupo_saturado(ticker, sector, ops=None):
                     f"Regla acordada con Ale el 09/11/2026.")
     return None
 
+def cantidad_compra(importe, precio_eur, lote=1, cantidad=None):
+    """Acciones a comprar (regla del 14/12/2026): ~importe con acciones enteras a la baja, pero nunca por debajo del mínimo
+    (~500 €, se admite desde el 90%) por las comisiones: si a la baja no llega, se sube una acción (o un lote).
+    Devuelve (cantidad, error)."""
+    minimo = REGLAS.get("importe_min_compra_eur", 500) * REGLAS.get("importe_min_tolerancia", 0.9)
+    if cantidad: q = cantidad
+    else:
+        q = math.floor(max(importe, REGLAS.get("importe_min_compra_eur", 500)) / precio_eur)
+        if q * precio_eur < minimo: q = math.ceil(minimo / precio_eur)
+    if lote > 1:
+        q2 = (q // lote) * lote
+        if q2 * precio_eur < minimo: q2 = math.ceil(q / lote) * lote
+        q = max(q2, lote)
+    if q * precio_eur < minimo - 0.005:
+        return q, (f"Compra demasiado pequeña: {q} acc. = {q * precio_eur:.2f} € (mínimo ~{REGLAS.get('importe_min_compra_eur', 500)} € "
+                   f"por comisiones; regla del 14/12/2026)")
+    return q, None
+
+def peso_tras_compra(ticker, q, precio_eur, ultimo_eur, ops=None):
+    """Peso que tendría la posición tras la compra (a precio de mercado) sobre el valor total de la cartera.
+    Total = posiciones a su último precio conocido (cartera.json; la del propio valor, al precio de ahora) + caja."""
+    lotes, caja, _, _ = derivar(ops)
+    try: snap = {p["ticker"]: p for p in load("ledger/cartera.json").get("posiciones", [])}
+    except Exception: snap = {}
+    total = sum(v * eur_por(d) for d, v in caja.items())
+    actual = 0.0
+    for t, ls in lotes.items():
+        cant = sum(l["cantidad"] for l in ls)
+        if t == ticker: val = actual = cant * ultimo_eur
+        elif t in snap and snap[t].get("cantidad") == cant: val = snap[t]["valor_eur"]
+        else: val = sum(l["coste_eur"] for l in ls)
+        total += val
+    return (actual + q * precio_eur) / total if total else 1.0, actual
+
 def coste_compra_eur(mercado, q, limite, pais):
     m = MERCADOS[mercado]; c = costes("COMPRA", mercado, q, limite, pais)
     eur = (c["valor"] + c["total"]) * eur_por(m["divisa"])
@@ -285,16 +319,18 @@ def cmd_orden(a):
     limite = round(limite, 4)
     if a.lado == "COMPRA":
         precio_eur = limite * eur_por(m["unidad_precio"])
-        if a.cantidad: q = a.cantidad
-        else:
-            q = math.floor(a.importe / precio_eur)
-            if q == 0 and precio_eur <= REGLAS["precio_unitario"]["max_eur_compra_1_accion"]: q = 1
         lote = m.get("lote_minimo", 1)
-        maxe = REGLAS["precio_unitario"]["max_eur_compra_1_accion"]
-        if lote > 1:
-            q = max((q // lote) * lote, lote)
-        if q == 0 or q * precio_eur > max(maxe, a.importe * 1.0001) and (q == lote or q == 1):
-            sys.exit(f"No se puede comprar: el mínimo ({lote} acc.) cuesta {lote * precio_eur:.2f} € (> {maxe} €)")
+        q, err = cantidad_compra(a.importe, precio_eur, lote, a.cantidad)
+        if err: sys.exit(err)
+        # Tope por posición (14/12/2026): ninguna posición puede pasar del 15% del valor de la cartera
+        tope = REGLAS.get("peso_max_posicion", 0.15)
+        peso, actual = peso_tras_compra(a.ticker, q, precio_eur, ultimo * eur_por(m["unidad_precio"]), ops)
+        if peso > tope + 1e-9:
+            sys.exit(f"No se puede: tras la compra {a.ticker} pesaría {peso:.1%} de la cartera (tope {tope:.0%}; ya tienes "
+                     f"{actual:.2f} €). Usa --cantidad o --importe menor.")
+        if actual > 0:
+            print(f"ℹ️ Ampliación de {a.ticker} (ya hay {actual:.2f} €): se trata como compra nueva (tesis revisada con comité, "
+                  f"TIR ≥ umbral al precio del día). Peso tras la compra: {peso:.1%}.", file=sys.stderr)
         aviso_grupo = grupo_saturado(a.ticker, a.sector, ops)
         if aviso_grupo and not a.forzar_grupo: sys.exit(aviso_grupo)
         # Cuenta de contado: no se compra con caja que no existe (ni con la ya comprometida en órdenes pendientes)
