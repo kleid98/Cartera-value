@@ -18,6 +18,7 @@ pega en una conversación con la extensión y, cuando dice «pasadas», se marca
 | Teleperformance | TEP.PA | **TEPRF** (París, pair 7087) | — |
 | SCOR | SCR.PA | **SCOR** (París, pair 7007) | — |
 | Mapfre, Linamar, Imperial, Ahold | MAP.MC, LNR.TO, IMB.L, AD.AS | MAP (466), LNR (Toronto CAD, 24576), IMB (Londres GBp, 6569), AD (Ámsterdam, 6909) | IMB: precio en peniques (2873) |
+| Edenred | EDEN.PA | EDEN (París, EUR, pair 13146) | — |
 | NN Group | NN.AS | NN (Ámsterdam, pair 943213) | — |
 | Ayvens | AYV.PA | AYV (París, pair 1012045) | — |
 | Intesa Sanpaolo | ISP.MI | ISP (Milán, pair 6951) | — |
@@ -67,6 +68,10 @@ no tocar nada más; parar y preguntar si algo no cuadra; al final, tabla con lo 
   saldrían 118,09 €). Comprobación en modo lectura: **18/18 abiertas coinciden con el ledger** (fecha, cantidad, precio), sin
   duplicados ni ADR. Valor de las posiciones en Investing: 8.785,79 €. Abiertas −20,07 €; cerradas +116,18 € (IMB +116,83, SAN −0,65).
   Investing no muestra la comisión de las cerradas en ninguna parte: se deduce de la ganancia.
+
+- 14/12/2026 12:18: compra de Edenred (T-0036) pasada: EDEN, París, pair 13146, 20 a 24,30 €, comisión 3,24 €.
+  Comprobación en modo lectura: **19/19 abiertas coinciden con el ledger** (fecha, cantidad, precio), sin duplicados ni ADR.
+  Cerradas sin cambios (IMB +116,83 €, SAN −0,65 €). Valor de las posiciones en Investing: 9.176,03 €; abiertas −118,48 € (−1,28%).
 
 ## Mensaje de comprobación (modo lectura)
 Tras meter operaciones, pedir a la extensión que NO cambie nada y devuelva: (1) tabla de todas las transacciones
