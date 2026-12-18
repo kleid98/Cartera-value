@@ -1,0 +1,314 @@
+<title>Cartera Value ex-USA</title>
+<meta name="claude:search" content="App interactiva de seguimiento de una cartera value simulada de acciones europeas, canadienses y japonesas. Muestra la rentabilidad y la volatilidad por año, en lo que va de año y desde el inicio frente a tres índices, y la lista de posiciones con su peso y sus pérdidas y ganancias. Al pulsar una posición se abre su ficha con la tesis de inversión, los cuatro escenarios a tres años, el precio objetivo y el historial de revisiones. Parecida a un monitor de cartera o a un gráfico de periódico financiero.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff3ef,#261d19);--ink:light-dark(#1a1817,#f3e9e4);--mut:light-dark(#5e5450,#b3a59f);--line:light-dark(#e9c3b8,#3d302a);--up:light-dark(#0d7680,#4fb7bf);--dn:light-dark(#990f3d,#ef6d8f);--soft:light-dark(#f8d2c8,#33261f);--b1:light-dark(#8a6f64,#9c8a82);--b2:light-dark(#b89a8e,#78665f);--b3:light-dark(#d5b7aa,#5a4b45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.6vw,50px);line-height:1.05;margin:0 0 12px;max-width:22ch;letter-spacing:-.01em}
+h2{font-weight:800;font-size:clamp(22px,2.6vw,30px);line-height:1.1;margin:0 0 6px}
+h3{font-weight:800;font-size:19px;margin:28px 0 8px}
+p{margin:0 0 10px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px 28px;margin:22px 0 8px}
+.kpi b{display:block;font-weight:800;font-size:clamp(26px,3vw,34px);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi>span{font-size:14px;color:var(--mut)}
+.chart{position:relative;margin-top:18px}
+#curva{width:100%;height:clamp(220px,32vw,340px);display:block}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:13px;color:var(--mut);font-weight:600}
+thead th{border-bottom:2px solid var(--ink)}
+.grp th{border-bottom:0;padding-bottom:0}
+.alt{background:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px;align-items:center}
+.tools span{font-size:14px;color:var(--mut);margin-right:4px}
+button{font:inherit;color:inherit}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.row:focus-visible,.x:focus-visible{outline:3px solid var(--up);outline-offset:2px}
+.list{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.6fr) minmax(0,1fr);gap:6px 18px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;cursor:pointer}
+.row:hover{background:var(--soft)}
+.nm{font-weight:600;line-height:1.25}
+.nm small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:10px;background:var(--soft);color:var(--mut);margin-left:6px;vertical-align:2px}
+.bar{position:relative;height:10px;background:var(--soft);border-radius:5px}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:5px}
+.bar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--dn)}
+.wt{font-size:13px;color:var(--mut);margin-top:3px;font-variant-numeric:tabular-nums}
+.pg{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pg small{display:block;font-weight:400;font-size:13px}
+.tot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:12px 4px;font-weight:600;border-top:2px solid var(--ink)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+dialog{padding:0;border:0;background:var(--bg);color:var(--ink);width:min(760px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 0 0 auto;box-shadow:-12px 0 40px #0004}
+dialog::backdrop{background:#1a181799}
+.dh{position:sticky;top:0;z-index:2;background:var(--ink);color:var(--bg);padding:calc(14px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 14px 20px;display:flex;gap:12px;align-items:flex-start}
+.dh h2{font-size:clamp(22px,3vw,28px);margin:0}
+.dh p{margin:2px 0 0;font-size:14px;opacity:.8}
+.x{margin-left:auto;flex:none;width:44px;height:44px;border-radius:22px;border:1px solid currentColor;background:none;cursor:pointer;font-size:22px;line-height:1}
+.db{padding:18px 20px calc(40px + env(safe-area-inset-bottom,0px))}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 22px;margin:4px 0 18px}
+.facts b{display:block;font-size:22px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--mut)}
+.big{background:var(--card);border-radius:10px;padding:16px 18px;margin:6px 0 8px}
+.big b{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1}
+#escala{width:100%;height:150px;display:block;margin-top:6px}
+.sc{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sc .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;font-weight:600}
+.sc .t span{font-variant-numeric:tabular-nums}
+.sc .bars{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:4px 8px;align-items:center;font-size:13px;color:var(--mut)}
+.sc .bars .bar{height:8px}
+.sc .r{font-size:15px;line-height:1.5}
+.sc .m{font-size:13px;color:var(--mut)}
+.rs{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.rs li{background:var(--card);border-radius:10px;padding:12px 14px}
+.rs li b{display:block;font-size:14px;margin-bottom:2px}
+.md{font-size:16px;max-width:70ch}
+.md ul,.md ol{padding-left:22px;margin:0 0 10px}
+.md li{margin-bottom:6px}
+.md table{font-size:14px;margin:8px 0 14px}.md td,.md th{white-space:normal;text-align:left}
+.md a,.hist a{color:var(--up)}
+code{font-size:.9em;overflow-wrap:anywhere}
+.hist td,.hist th{white-space:normal;text-align:left;vertical-align:top;font-size:14px}
+.err{padding:40px 0;color:var(--dn)}
+@media(max-width:600px){
+ table{font-size:13px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}
+ .row{grid-template-columns:minmax(0,1fr) auto}.row .wcol{grid-column:1/-1;order:3}
+}
+@media(prefers-reduced-motion:no-preference){.row{transition:background .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const t=c.closest('table'),h=t.tHead&&t.tHead.rows[t.tHead.rows.length-1];c.dataset.l=h?.cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<header class="band"><div class="wrap">
+  <h1 id="titular">Cargando la cartera…</h1>
+  <p class="sub" id="bajada">Leyendo los datos del último cierre.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="chart"><svg id="curva" role="img" aria-label="Rentabilidad acumulada de la cartera frente a los índices"></svg></div>
+  <p class="note" id="curva-nota"></p>
+</div></header>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+  <h2>Rentabilidad y volatilidad</h2>
+  <p class="sub">Por año natural, en lo que va de año y desde el inicio. Volatilidad anualizada con los cierres diarios; máxima caída desde un máximo previo.</p>
+  <div class="tbl"><table class="stack" id="t-rend"></table></div>
+  <p class="note" id="rend-nota"></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Posiciones</h2>
+  <p class="sub" id="pos-sub">Pulsa una posición para ver su tesis, sus escenarios y el precio objetivo.</p>
+  <div class="tools" role="group" aria-label="Ordenar posiciones"><span>Ordenar por</span>
+    <button class="chip" id="o-peso" data-k="peso" aria-pressed="true">Peso</button>
+    <button class="chip" id="o-pyg" data-k="pyg_pct" aria-pressed="false">PyG %</button>
+    <button class="chip" id="o-pyge" data-k="pyg_eur" aria-pressed="false">PyG €</button>
+    <button class="chip" id="o-pot" data-k="pot" aria-pressed="false">Potencial</button>
+    <button class="chip" id="o-tir" data-k="tir" aria-pressed="false">TIR</button>
+  </div>
+  <div class="list" id="lista"></div>
+  <div class="tot" id="total"></div>
+  <p class="note" id="pos-nota"></p>
+</div></section>
+
+<dialog id="ficha" aria-labelledby="f-nombre">
+  <div class="dh"><div><h2 id="f-nombre"></h2><p id="f-sub"></p></div><button class="x" id="f-cerrar" aria-label="Cerrar">×</button></div>
+  <div class="db" id="f-cuerpo"></div>
+</dialog>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf = (x, d = 2) => x == null || isNaN(x) ? '—' : Number(x).toLocaleString('es-ES', {minimumFractionDigits: d, maximumFractionDigits: d});
+const eur = (x, d = 2) => x == null ? '—' : nf(x, d) + ' €';
+const pct = (x, d = 1, sg = true) => x == null || isNaN(x) ? '—' : (sg && x > 0 ? '+' : '') + nf(x * 100, d) + '%';
+const cls = x => x == null ? '' : x >= 0 ? 'up' : 'dn';
+const fecha = s => s ? s.slice(0, 10).split('-').reverse().join('/') : '';
+const UNI = {EUR: ' €', GBX: ' p', GBP: ' £', CAD: ' C$', DKK: ' kr', JPY: ' ¥', CHF: ' CHF', SEK: ' kr', NOK: ' kr', USD: ' $'};
+const px = (x, u) => x == null ? '—' : nf(x, x >= 1000 ? 0 : 2) + (UNI[u] || ' ' + (u || ''));
+const NOMBRE_ESC = {desastre: 'Desastre', bajista: 'Bajista', base: 'Base', alcista: 'Alcista'};
+const BN = {principal: 'MSCI Europe Value', secundario: 'MSCI World ex USA', control: 'MSCI World'};
+let D, orden = 'peso';
+
+function inline(s) {
+  return esc(s).replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<i>$2</i>').replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+function md(txt) {
+  const out = []; let lista = null, tabla = null, par = [];
+  const cierra = () => { if (par.length) { out.push('<p>' + inline(par.join(' ')) + '</p>'); par = []; }
+    if (lista) { out.push(`<${lista.t}>` + lista.it.map(i => '<li>' + inline(i) + '</li>').join('') + `</${lista.t}>`); lista = null; }
+    if (tabla) { const [h, ...r] = tabla.filter(f => !/^\s*\|?\s*:?-{2,}/.test(f)).map(f => f.trim().replace(/^\||\|$/g, '').split('|'));
+      out.push('<div class="tbl"><table><thead><tr>' + h.map(c => '<th>' + inline(c.trim()) + '</th>').join('') + '</tr></thead><tbody>' +
+        r.map(f => '<tr>' + f.map(c => '<td>' + inline(c.trim()) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>'); tabla = null; } };
+  for (const l of String(txt || '').split('\n')) {
+    if (/^```/.test(l.trim())) continue;
+    const u = l.match(/^\s*[-*]\s+(.*)/), o = l.match(/^\s*\d+[.)]\s+(.*)/);
+    if (l.trim().startsWith('|')) { if (!tabla) { cierra(); tabla = []; } tabla.push(l); continue; }
+    if (u || o) { const t = u ? 'ul' : 'ol'; if (par.length || tabla || (lista && lista.t !== t)) cierra(); if (!lista) lista = {t, it: []}; lista.it.push((u || o)[1]); continue; }
+    if (!l.trim()) { cierra(); continue; }
+    if (lista && /^\s{2,}/.test(l)) { lista.it[lista.it.length - 1] += ' ' + l.trim(); continue; }
+    if (lista || tabla) cierra();
+    par.push(l.trim().replace(/^#+\s*/, ''));
+  }
+  cierra(); return out.join('');
+}
+
+function cabecera() {
+  const v = D.valoracion, r = D.rendimientos, ini = r.inicio, b = v.benchmarks?.principal;
+  const dif = b ? v.rentabilidad - b.rent : null;
+  const verbo = v.rentabilidad >= 0 ? `gana un ${pct(v.rentabilidad, 1, false)}` : `pierde un ${pct(-v.rentabilidad, 1, false)}`;
+  $('#titular').textContent = dif == null ? `La cartera ${verbo}` :
+    `La cartera ${verbo} y va ${nf(Math.abs(dif) * 100, 1)} puntos ${dif >= 0 ? 'por delante' : 'por detrás'} del MSCI Europe Value`;
+  $('#bajada').textContent = `Valor a ${fecha(v.actualizado)} ${(v.actualizado || '').slice(11, 16)}: ${eur(v.valor_total_eur)} sobre ${eur(v.aportado_eur, 0)} aportados. ${v.n_posiciones} posiciones y ${eur(v.caja_eur, 0)} en caja. Estadísticas con cierres hasta el ${fecha(ini.cartera?.hasta)}.`;
+  const k = [
+    [eur(v.valor_total_eur, 0), 'Valor de la cartera'],
+    [`<span class="${cls(v.rentabilidad)}">${pct(v.rentabilidad, 2)}</span>`, 'Desde el inicio'],
+    [`<span class="${cls(r.ytd.cartera?.rent)}">${pct(r.ytd.cartera?.rent, 2)}</span>`, `${r.ytd.nombre} (al cierre)`],
+    [pct(ini.cartera?.vol, 1, false), `Volatilidad anualizada (índice: ${pct(ini.principal?.vol, 1, false)})`],
+    [`<span class="dn">${pct(ini.cartera?.max_dd, 1)}</span>`, 'Máxima caída'],
+    [eur(v.realizado_eur, 0), 'Dividendos y ventas cobrados']];
+  $('#kpis').innerHTML = k.map(([a, b]) => `<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join('');
+}
+
+function curva() {
+  const svg = $('#curva'), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  const pts = D.rendimientos.curva, base = pts[0], ks = ['control', 'secundario', 'principal', 'cartera'];
+  const col = {cartera: 'var(--up)', principal: 'var(--b1)', secundario: 'var(--b2)', control: 'var(--b3)'};
+  const val = (p, k) => p[k] / base[k] - 1;
+  const all = pts.flatMap(p => ks.map(k => val(p, k)));
+  const lo = Math.min(0, ...all), hi = Math.max(0, ...all), pad = (hi - lo) * .12 || .01;
+  const narrow = W < 560, L = 44, R = narrow ? 10 : 200, T = 12, B = 26;
+  const x = i => L + (W - L - R) * i / (pts.length - 1), y = v => T + (H - T - B) * (hi + pad - v) / (hi - lo + 2 * pad);
+  const step = Math.max(.005, Math.ceil((hi - lo) / 4 * 200) / 200);
+  let g = '';
+  for (let t = Math.ceil((lo - pad) / step) * step; t <= hi + pad; t += step)
+    g += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" ${Math.abs(t) < 1e-9 ? 'stroke-width="2" stroke="var(--mut)"' : ''}/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="var(--mut)">${pct(t, 0)}</text>`;
+  const n = pts.length, ticks = [0, Math.round(n / 3), Math.round(2 * n / 3), n - 1];
+  g += ticks.map(i => `<text x="${x(i)}" y="${H - 6}" font-size="12" fill="var(--mut)" text-anchor="${i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">${fecha(pts[i].fecha).slice(0, 5)}</text>`).join('');
+  const ends = [];
+  for (const k of ks) {
+    g += `<polyline fill="none" stroke="${col[k]}" stroke-width="${k === 'cartera' ? 3.5 : 2}" stroke-linejoin="round" points="${pts.map((p, i) => x(i) + ',' + y(val(p, k))).join(' ')}"/>`;
+    ends.push({k, y: y(val(pts[n - 1], k)), v: val(pts[n - 1], k)});
+  }
+  if (!narrow) {
+    ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 16);
+    g += ends.map(e => `<text x="${W - R + 8}" y="${e.y + 4}" font-size="13" font-weight="${e.k === 'cartera' ? 800 : 500}" fill="${e.k === 'cartera' ? 'var(--up)' : 'var(--mut)'}">${e.k === 'cartera' ? 'Cartera' : BN[e.k]} ${pct(e.v, 1)}</text>`).join('');
+  }
+  svg.innerHTML = g;
+  $('#curva-nota').innerHTML = narrow ? ends.map(e => `<span style="color:${col[e.k]};font-weight:700">■</span> ${e.k === 'cartera' ? 'Cartera' : BN[e.k]} ${pct(e.v, 1)}`).join(' · ') :
+    'Rentabilidad acumulada con los cierres diarios. Los índices son carteras fantasma con los mismos 10.000 € invertidos el mismo día.';
+}
+
+function rendimiento() {
+  const r = D.rendimientos, filas = [];
+  for (const f of [...r.periodos, r.ytd, r.inicio]) {
+    const prev = filas[filas.length - 1], igual = prev && ['cartera', 'principal', 'control'].every(k => JSON.stringify(prev[k]) === JSON.stringify(f[k]));
+    if (igual) prev.nombre += ' = ' + f.nombre.toLowerCase(); else filas.push({...f});
+  }
+  const c = (s, k) => s ? (k === 'vol' ? pct(s.vol, 1, false) : k === 'max_dd' ? pct(s.max_dd, 1) : `<span class="${cls(s.rent)}">${pct(s.rent, 2)}</span>`) : '—';
+  $('#t-rend').innerHTML = `<thead><tr><th>Periodo</th><th>Cartera</th><th>Volatilidad</th><th>Máx. caída</th><th>MSCI Europe Value</th><th>Su volatilidad</th><th>Diferencia</th><th>MSCI World</th></tr></thead><tbody>` +
+    filas.map((f, i) => { const d = f.cartera && f.principal ? f.cartera.rent - f.principal.rent : null;
+      return `<tr class="${i ? 'alt' : ''}"><td><b>${esc(f.nombre)}</b></td><td>${c(f.cartera)}</td><td>${c(f.cartera, 'vol')}</td><td>${c(f.cartera, 'max_dd')}</td><td>${c(f.principal)}</td><td>${c(f.principal, 'vol')}</td><td class="${cls(d)}">${d == null ? '—' : (d >= 0 ? '+' : '') + nf(d * 100, 1) + ' pp'}</td><td>${c(f.control)}</td></tr>`; }).join('') + '</tbody>';
+  const dias = r.inicio.cartera?.dias || 0;
+  $('#rend-nota').textContent = `La cartera empezó el ${fecha(r.fecha_inicio)}: de momento solo hay ${dias} días de cotización, así que la volatilidad anualizada es orientativa. Cada año nuevo añadirá su fila.`;
+}
+
+function lista() {
+  const P = D.posiciones.map(p => ({...p, pot: p.tesis?.objetivo?.potencial_base, tir: p.tesis?.tir_hoy}));
+  P.sort((a, b) => (b[orden] ?? -9) - (a[orden] ?? -9));
+  const tope = D.reglas.peso_max || .15, maxW = Math.max(tope, ...P.map(p => p.peso));
+  $('#lista').innerHTML = P.map(p => `<button class="row" type="button" data-t="${esc(p.ticker)}" aria-label="Ver la ficha de ${esc(p.nombre)}">
+    <div class="nm">${esc(p.nombre)}${p.provisional ? '<span class="tag">Provisional</span>' : ''}<small>${esc(p.ticker)} · ${esc(p.sector)} · objetivo ${px(p.tesis?.objetivo?.base_3a, p.unidad_precio)} <span class="${cls(p.pot)}">(${pct(p.pot, 0)})</span></small></div>
+    <div class="wcol"><div class="bar"><i style="width:${p.peso / maxW * 100}%"></i><em style="left:${tope / maxW * 100}%" title="Tope del 15%"></em></div><div class="wt">${pct(p.peso, 1, false)} · ${eur(p.valor_eur, 0)}</div></div>
+    <div class="pg ${cls(p.pyg_eur)}">${p.pyg_eur >= 0 ? '+' : ''}${eur(p.pyg_eur)}<small>${pct(p.pyg_pct, 1)}</small></div></button>`).join('');
+  const v = D.valoracion, inv = P.reduce((s, p) => s + p.valor_eur, 0), pyg = P.reduce((s, p) => s + p.pyg_eur, 0), cos = P.reduce((s, p) => s + p.coste_eur, 0);
+  $('#total').innerHTML = `<span>${P.length} posiciones · ${eur(inv, 0)} invertidos (${pct(inv / v.valor_total_eur, 1, false)}) · caja ${eur(v.caja_eur, 0)}</span><span class="${cls(pyg)}">${pyg >= 0 ? '+' : ''}${eur(pyg)} (${pct(pyg / cos, 2)})</span>`;
+  $('#pos-sub').textContent = `Valoradas a ${fecha(v.actualizado)} ${(v.actualizado || '').slice(11, 16)}. La raya roja marca el tope del ${pct(tope, 0, false)} por posición. Pulsa una para ver su tesis, sus escenarios y el precio objetivo.`;
+  $('#pos-nota').textContent = 'La PyG es en euros desde la compra, con costes; no incluye los dividendos cobrados. «Provisional»: entró en la Fase 0 sin llegar al umbral de rentabilidad que piden las reglas.';
+}
+
+function escala(p, t) {
+  const svg = $('#escala'), W = svg.clientWidth; if (!W) return;
+  const e = t.escenarios, o = t.objetivo || {}, u = p.unidad_precio;
+  const marcas = [...e.map(s => ({v: s.precio_3a, l: NOMBRE_ESC[s.clave], c: s.clave === 'base' ? 'var(--ink)' : 'var(--mut)', up: true, w: s.clave === 'base'})),
+    {v: p.precio, l: 'Hoy', c: 'var(--dn)'}, {v: p.precio_medio, l: 'Compra', c: 'var(--mut)'}, {v: o.esperado_3a, l: 'Esperado', c: 'var(--up)', up: true}].filter(m => m.v != null);
+  const vs = marcas.map(m => m.v), lo = Math.min(...vs), hi = Math.max(...vs), L = 20, R = 20;
+  const x = v => L + (W - L - R) * (v - lo) / ((hi - lo) || 1);
+  let g = `<rect x="${L}" y="70" width="${W - L - R}" height="10" rx="5" fill="var(--soft)"/><rect x="${x(Math.min(p.precio, o.esperado_3a ?? p.precio))}" y="70" width="${Math.abs(x(o.esperado_3a ?? p.precio) - x(p.precio))}" height="10" fill="var(--up)" opacity=".5"/>`;
+  const capa = {true: [], false: []};
+  for (const m of marcas.sort((a, b) => a.v - b.v)) {
+    const X = x(m.v), fila = capa[!!m.up]; let n = 0; while (fila[n] != null && X - fila[n] < 64) n++; fila[n] = X;
+    const yt = m.up ? 56 - n * 30 : 100 + n * 30;
+    g += `<line x1="${X}" x2="${X}" y1="${m.up ? yt + 4 : 80}" y2="${m.up ? 70 : yt - 14}" stroke="${m.c}" stroke-width="${m.w || m.l === 'Hoy' ? 2.5 : 1.5}"/>` +
+      `<text x="${X}" y="${yt - (m.up ? 12 : 0)}" text-anchor="${X < 50 ? 'start' : X > W - 50 ? 'end' : 'middle'}" font-size="12" font-weight="${m.w || m.l === 'Hoy' ? 800 : 500}" fill="${m.c}">${m.l}</text>` +
+      `<text x="${X}" y="${yt + (m.up ? 2 : 14)}" text-anchor="${X < 50 ? 'start' : X > W - 50 ? 'end' : 'middle'}" font-size="12" fill="var(--mut)">${px(m.v, u)}</text>`;
+  }
+  svg.innerHTML = g;
+}
+
+function ficha(tk) {
+  const p = D.posiciones.find(x => x.ticker === tk); if (!p) return;
+  const t = p.tesis || {}, o = t.objetivo || {}, u = p.unidad_precio, r = t.resumen || {};
+  const umbral = p.unidad_precio === 'EUR' ? D.reglas.tir_euro : D.reglas.tir_fuera;
+  $('#f-nombre').textContent = p.nombre;
+  $('#f-sub').textContent = `${p.ticker} · ${p.mercado} · ${p.sector}${p.provisional ? ' · provisional' : ''} · comprada el ${fecha(p.compra)}`;
+  const escs = (t.escenarios || []).map(s => `<div class="sc"><div class="t"><span>${NOMBRE_ESC[s.clave]}</span><span>${px(s.precio_3a, u)} + ${px(s.dividendos_3a, u)} div. · <span class="${cls(s.retorno_3a)}">${pct(s.retorno_3a, 0)}</span></span></div>
+    <div class="bars"><span>Probabilidad</span><div class="bar"><i style="width:${(s.prob || 0) * 100}%;background:${s.clave === 'base' ? 'var(--ink)' : 'var(--mut)'}"></i></div><span>${pct(s.prob, 0, false)}</span></div>
+    ${s.relato ? `<div class="r">${inline(s.relato)}</div>` : ''}${s.metrica ? `<div class="m">${inline(s.metrica)}</div>` : ''}</div>`).join('');
+  const hist = (t.historial || []).map(h => `<tr>${Object.values(h).map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('');
+  const hcab = t.historial?.[0] ? Object.keys(t.historial[0]).map(k => `<th>${esc(k)}</th>`).join('') : '';
+  $('#f-cuerpo').innerHTML = `
+    <div class="facts">
+      <div><b>${px(p.precio, u)}</b><span>Precio hoy (compra ${px(p.precio_medio, u)})</span></div>
+      <div><b class="${cls(p.pyg_eur)}">${p.pyg_eur >= 0 ? '+' : ''}${eur(p.pyg_eur)}</b><span>PyG ${pct(p.pyg_pct, 1)} · ${p.cantidad} acciones</span></div>
+      <div><b>${pct(p.peso, 1, false)}</b><span>Peso · ${eur(p.valor_eur, 0)}</span></div>
+      <div><b class="${t.tir_hoy >= umbral ? 'up' : ''}">${pct(t.tir_hoy, 1, false)}</b><span>TIR anual esperada al precio de hoy (umbral ${pct(umbral, 0, false)})</span></div>
+    </div>
+    <div class="big"><span class="sub" style="margin:0">Precio objetivo a 3 años (escenario base)</span><br><b>${px(o.base_3a, u)}</b> <span class="${cls(o.potencial_base)}" style="font-weight:800;font-size:20px">${pct(o.potencial_base, 0)}</span>
+      <p class="sub" style="margin:6px 0 0">Media ponderada de los 4 escenarios: ${px(o.esperado_3a, u)} (${pct(o.potencial_esperado, 0)}) más ${px(o.dividendos_esperados_3a, u)} de dividendos. Rango: ${px(o.rango_3a?.[0], u)} a ${px(o.rango_3a?.[1], u)}.</p>
+      <svg id="escala" role="img" aria-label="Precios de los escenarios frente al precio de hoy"></svg></div>
+    <h3>En pocas palabras</h3>
+    <ul class="rs">${Object.entries(r).map(([k, v]) => `<li><b>${esc(k)}</b>${inline(v)}</li>`).join('') || '<li>Sin resumen.</li>'}</ul>
+    <h3>Escenarios a 3 años</h3>
+    <p class="sub">Probabilidades tras el comité${t.prob_desastre_comite != null ? ` (desastre ${pct(t.prob_desastre_comite, 0, false)})` : ''}; retornos al precio de hoy con dividendos y costes. Asimetría ${nf(t.asimetria, 1)}.</p>
+    ${escs}
+    ${t.escenarios_intro ? `<div class="md note">${md(t.escenarios_intro)}</div>` : ''}
+    <h3>Tesis</h3><div class="md">${md(t.tesis_md) || '<p>Sin tesis.</p>'}</div>
+    <h3>Qué me haría vender</h3><div class="md">${md(t.invalidacion_md) || '<p>—</p>'}</div>
+    ${hist ? `<h3>Historial de revisiones</h3><div class="tbl"><table class="hist stack"><thead><tr>${hcab}</tr></thead><tbody>${hist}</tbody></table></div>` : ''}
+    <p class="note">Tesis revisada por última vez el ${esc(t.ultima_revision || '—')}${t.proximos_resultados ? ` · próximos resultados: ${esc(t.proximos_resultados)}` : ''}.</p>`;
+  const d = $('#ficha'); if (!d.open) d.showModal(); d.querySelector('.db').scrollTop = 0; d.scrollTop = 0;
+  requestAnimationFrame(() => escala(p, t));
+  const h = '#' + tk.replace(/[^A-Za-z0-9]/g, '-'); if (location.hash !== h) history.replaceState(null, '', h);
+}
+
+function cerrar() { const d = $('#ficha'); if (d.open) d.close(); }
+function desdeHash() { const h = location.hash.slice(1); const p = h && D.posiciones.find(x => x.ticker.replace(/[^A-Za-z0-9]/g, '-') === h); if (p) ficha(p.ticker); else cerrar(); }
+
+$('#lista').addEventListener('click', e => { const b = e.target.closest('.row'); if (b) ficha(b.dataset.t); });
+document.querySelectorAll('.tools .chip').forEach(b => b.addEventListener('click', () => {
+  orden = b.dataset.k; document.querySelectorAll('.tools .chip').forEach(c => c.setAttribute('aria-pressed', c === b)); lista(); }));
+$('#f-cerrar').addEventListener('click', cerrar);
+$('#ficha').addEventListener('close', () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
+$('#ficha').addEventListener('click', e => { if (e.target.id === 'ficha') cerrar(); });
+window.addEventListener('hashchange', () => D && desdeHash());
+
+fetch('datos.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  D = d; cabecera(); rendimiento(); lista();
+  const ro = new ResizeObserver(curva); ro.observe($('#curva'));
+  const ro2 = new ResizeObserver(() => { const tk = $('#ficha').open && location.hash && D.posiciones.find(x => '#' + x.ticker.replace(/[^A-Za-z0-9]/g, '-') === location.hash); if (tk) escala(tk, tk.tesis); }); ro2.observe($('#ficha'));
+  desdeHash();
+}).catch(e => { $('#titular').textContent = 'No se han podido cargar los datos'; $('#bajada').innerHTML = `<span class="err">datos.json: ${esc(e.message)}</span>`; });
+}
+</script>

@@ -26,5 +26,15 @@
       "Artifact publish con url=<url> y file_path=panel/web.html (sin icon)"
     ],
     "nota": "Web de seguimiento pedida por Ale el 17/11/2026: datos incrustados, se republica cada noche. Cambios de diseño en la plantilla."
+  },
+  "app": {
+    "url": "https://claude.ai/artifact/QhJDZeVuk9Qe7QE1nKgg6x",
+    "pagina": "panel/app/index.html",
+    "datos": "panel/app/datos.json",
+    "como_actualizar": [
+      "python3 scripts/app.py (después de estado --cierre)",
+      "Artifact publish con url=<url>, file_path=panel/app/index.html, files={\"datos.json\": \"panel/app/datos.json\"} (sin icon)"
+    ],
+    "nota": "App interactiva pedida por Ale el 18/12/2026: rentabilidad y volatilidad por año/YTD/inicio, posiciones con peso y PyG, ficha de cada posición con tesis, escenarios y precio objetivo. La página es fija; solo cambia datos.json."
   }
 }
