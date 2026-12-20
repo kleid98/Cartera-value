@@ -1,8 +1,27 @@
 # Calendario de resultados y fechas sensibles
 
 > Hecho el 10/11/2026 a partir de la línea "Próximos resultados" de cada tesis. Las marcadas como estimadas hay que confirmarlas
-> en la web de la compañía. La ejecución DOMINGO lo revisa cada semana (última revisión: **13/12/2026**, con búsqueda web de
-> BP, AZM, MG/LNR, BCE/BoE y la línea «Próximos resultados» de cada tesis).
+> en la web de la compañía. La ejecución DOMINGO lo revisa cada semana (última revisión: **20/12/2026**, con búsqueda web de
+> AZM, MG/LNR, IMB/Altria, BCE/BoE, festivos de Navidad y la línea «Próximos resultados» de cada tesis).
+
+## Semana del 21 al 24/12/2026 (revisado el 20/12) · semana corta de Navidad
+
+Ninguna de las 19 posiciones publica resultados esta semana (próximas fechas: enero–marzo de 2027). Las candidatas en estudio
+(DNLM.L, KRN.DE y las tesis nuevas GSK.L, BWY.L, GBF.DE) tampoco publican esta semana: Dunelm da su actualización de Navidad el 14/01/2027.
+
+**Festivos** (comprobar el día antes de lanzar órdenes): lunes 21 a miércoles 23, sesión normal en todas las bolsas.
+**Jueves 24:** Xetra, Milán, Copenhague, Oslo, Estocolmo y Helsinki **cerradas**; Londres cierra a las 12:30; Euronext (París, Ámsterdam,
+Bruselas, Lisboa) y Madrid con media sesión (cierre ≈ 13:00–14:00, confirmar en la web de cada bolsa); Toronto cierre anticipado.
+**Viernes 25:** todo cerrado. El lunes 28 abren todas salvo Londres y Toronto (Boxing Day trasladado; confirmar). El 31/12 Xetra cierra y otras tienen media sesión.
+
+| Fecha | Valor | Qué | Estado / efecto |
+|---|---|---|---|
+| ✅ Jue 17/12 | Bancos y aseguradoras | **BCE sube** el tipo de depósito 25 pb al 2,75% (en vigor el 23/12); **BoE mantiene** el 4% (5–4; cuatro votaron subir; próxima, 04/02/2027) | Contexto favorable al margen de intereses de ISP, BNP, NWG; sin condición de invalidación ligada |
+| Dom 20/12 | AZM.MI | Vence la exclusiva con FSI: FSI tenía que pedir la licencia de TNB a Banca d'Italia antes de hoy | A 20/12 no encuentro comunicado. **Lunes 21: buscar** si se presentó, si se prorroga o si se rompe la exclusiva (condiciones de invalidación de la tesis) |
+| Hasta el jue 24/12, 17:00 Londres | IMB.L (vendida, en papel) | «Put up or shut up»: Altria y JT presentaron el 16/12 una 3.ª propuesta no vinculante a 3.800p (rechazadas las dos anteriores) | Solo seguimiento en papel (descartadas/realizadas) |
+| Continuo → **vie 01/01/2027** | MG.TO, LNR.TO | Arancel del 50% a coches y piezas canadienses | Sin noticias de acuerdo ni de aplazamiento (lo último, finales de octubre). Se revisan juntas el 28/12 y el 04/01 |
+| 06–15/01/2027 | 18 🟡 | Fin de la ventana de 8 semanas de las provisionales: desde entonces se les aplica la venta por TIR residual < 5% | Ver diario del 20/12: hoy quedarían por debajo LNR, AD, SCR, EN, FNTN, CNA y BP |
+| 14/01/2027 | DNLM.L (candidata) | Actualización de Navidad | Si se compra antes, leerla ese día |
 
 ## Semana del 14 al 18/12/2026 (revisado el 13/12)
 
