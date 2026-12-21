@@ -189,7 +189,8 @@ def evaluar(ev, precio=None, pagados=0.0, factor=1.0, hoy=None, residual=False):
     if residual:
         t = out["comite"]["tir_final"] if "comite" in out else propio["tir"]; minimo = C.REGLAS["venta"]["tir_residual_min"]
         out["residual"] = {"tir": t, "minimo": minimo, "por_debajo": t < minimo,
-                           "nota": "La venta por TIR residual no se aplica a las provisionales en sus primeras 8 semanas. "
+                           "nota": "Por debajo del mínimo solo se vende si hay sustituta que cumpla las reglas de compra (21/12/2026); y no se "
+                                   "aplica a las provisionales en sus primeras 8 semanas. "
                                    "Los umbrales de «cumple» son los de compra: aquí no cuentan."}
     out["precio_objetivo"] = precio_objetivo(ev, (out.get("comite") or out["propio"])["probs"], p0)
     return out

@@ -20,7 +20,7 @@ Bruselas, Lisboa) y Madrid con media sesión (cierre ≈ 13:00–14:00, confirma
 | Dom 20/12 | AZM.MI | Vence la exclusiva con FSI: FSI tenía que pedir la licencia de TNB a Banca d'Italia antes de hoy | A 20/12 no encuentro comunicado. **Lunes 21: buscar** si se presentó, si se prorroga o si se rompe la exclusiva (condiciones de invalidación de la tesis) |
 | Hasta el jue 24/12, 17:00 Londres | IMB.L (vendida, en papel) | «Put up or shut up»: Altria y JT presentaron el 16/12 una 3.ª propuesta no vinculante a 3.800p (rechazadas las dos anteriores) | Solo seguimiento en papel (descartadas/realizadas) |
 | Continuo → **vie 01/01/2027** | MG.TO, LNR.TO | Arancel del 50% a coches y piezas canadienses | Sin noticias de acuerdo ni de aplazamiento (lo último, finales de octubre). Se revisan juntas el 28/12 y el 04/01 |
-| 06–15/01/2027 | 18 🟡 | Fin de la ventana de 8 semanas de las provisionales: desde entonces se les aplica la venta por TIR residual < 5% | Ver diario del 20/12: hoy quedarían por debajo LNR, AD, SCR, EN, FNTN, CNA y BP |
+| 06–15/01/2027 | 18 🟡 | Fin de la ventana de 8 semanas de las provisionales: desde entonces se les aplica la venta por TIR residual < 5%, **solo si hay sustituta** (regla del 21/12/2026): no hay ventas en bloque | Ver diario del 20/12: hoy quedarían por debajo LNR, AD, SCR, EN, FNTN, CNA y BP |
 | 14/01/2027 | DNLM.L (candidata) | Actualización de Navidad | Si se compra antes, leerla ese día |
 
 ## Semana del 14 al 18/12/2026 (revisado el 13/12)
