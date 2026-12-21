@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-21 16:05:32",
- "valor_total_eur": 10050.95,
- "invertido_eur": 9196.75,
+ "actualizado": "2026-12-21 23:08:47",
+ "valor_total_eur": 10084.01,
+ "invertido_eur": 9229.81,
  "caja_eur": 854.2,
  "caja_por_divisa": {
   "EUR": 244.52,
@@ -9,38 +9,9 @@
   "CAD": 2.45
  },
  "aportado_eur": 10000.0,
- "rentabilidad": 0.0051,
+ "rentabilidad": 0.0084,
  "n_posiciones": 19,
  "posiciones": [
-  {
-   "ticker": "SCR.PA",
-   "nombre": "SCOR",
-   "mercado": "PARIS",
-   "sector": "Seguros",
-   "pais": "FR",
-   "cantidad": 14.0,
-   "precio_medio": 35.48,
-   "precio": 38.44,
-   "unidad_precio": "EUR",
-   "coste_eur": 500.01,
-   "valor_eur": 538.16,
-   "pyg_eur": 38.15,
-   "pyg_pct": 0.0763,
-   "var_dia_pct": 0.0084,
-   "provisional": true,
-   "lotes": [
-    {
-     "op": "T-0023",
-     "fecha": "2026-11-17 09:41:00",
-     "cantidad": 14.0,
-     "precio": 35.48,
-     "coste_eur": 500.01,
-     "provisional": "S"
-    }
-   ],
-   "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0535
-  },
   {
    "ticker": "FNTN.DE",
    "nombre": "freenet",
@@ -49,13 +20,13 @@
    "pais": "DE",
    "cantidad": 20.0,
    "precio_medio": 24.56,
-   "precio": 26.82,
+   "precio": 27.08,
    "unidad_precio": "EUR",
    "coste_eur": 492.5,
-   "valor_eur": 536.4,
-   "pyg_eur": 43.9,
-   "pyg_pct": 0.0891,
-   "var_dia_pct": -0.024,
+   "valor_eur": 541.6,
+   "pyg_eur": 49.1,
+   "pyg_pct": 0.0997,
+   "var_dia_pct": -0.0146,
    "provisional": true,
    "lotes": [
     {
@@ -68,36 +39,36 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0534
+   "peso": 0.0537
   },
   {
-   "ticker": "EN.PA",
-   "nombre": "Bouygues",
+   "ticker": "SCR.PA",
+   "nombre": "SCOR",
    "mercado": "PARIS",
-   "sector": "Construcción",
+   "sector": "Seguros",
    "pais": "FR",
-   "cantidad": 11.0,
-   "precio_medio": 44.48,
-   "precio": 47.12,
+   "cantidad": 14.0,
+   "precio_medio": 35.48,
+   "precio": 38.3,
    "unidad_precio": "EUR",
-   "coste_eur": 492.54,
-   "valor_eur": 518.32,
-   "pyg_eur": 25.78,
-   "pyg_pct": 0.0523,
-   "var_dia_pct": 0.006,
+   "coste_eur": 500.01,
+   "valor_eur": 536.2,
+   "pyg_eur": 36.19,
+   "pyg_pct": 0.0724,
+   "var_dia_pct": 0.0047,
    "provisional": true,
    "lotes": [
     {
-     "op": "T-0020",
-     "fecha": "2026-11-16 09:43:00",
-     "cantidad": 11.0,
-     "precio": 44.48,
-     "coste_eur": 492.54,
+     "op": "T-0023",
+     "fecha": "2026-11-17 09:41:00",
+     "cantidad": 14.0,
+     "precio": 35.48,
+     "coste_eur": 500.01,
      "provisional": "S"
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0516
+   "peso": 0.0532
   },
   {
    "ticker": "LNR.TO",
@@ -107,13 +78,13 @@
    "pais": "CA",
    "cantidad": 9.0,
    "precio_medio": 85.4,
-   "precio": 88.94,
+   "precio": 90.04,
    "unidad_precio": "CAD",
    "coste_eur": 489.18,
-   "valor_eur": 518.0,
-   "pyg_eur": 28.82,
-   "pyg_pct": 0.0589,
-   "var_dia_pct": 0.0141,
+   "valor_eur": 524.4,
+   "pyg_eur": 35.22,
+   "pyg_pct": 0.072,
+   "var_dia_pct": 0.0267,
    "provisional": true,
    "lotes": [
     {
@@ -126,7 +97,36 @@
     }
    ],
    "dividendos_y_realizado_eur": 1.56,
-   "peso": 0.0515
+   "peso": 0.052
+  },
+  {
+   "ticker": "EN.PA",
+   "nombre": "Bouygues",
+   "mercado": "PARIS",
+   "sector": "Construcción",
+   "pais": "FR",
+   "cantidad": 11.0,
+   "precio_medio": 44.48,
+   "precio": 47.04,
+   "unidad_precio": "EUR",
+   "coste_eur": 492.54,
+   "valor_eur": 517.44,
+   "pyg_eur": 24.9,
+   "pyg_pct": 0.0506,
+   "var_dia_pct": 0.0043,
+   "provisional": true,
+   "lotes": [
+    {
+     "op": "T-0020",
+     "fecha": "2026-11-16 09:43:00",
+     "cantidad": 11.0,
+     "precio": 44.48,
+     "coste_eur": 492.54,
+     "provisional": "S"
+    }
+   ],
+   "dividendos_y_realizado_eur": 0.0,
+   "peso": 0.0513
   },
   {
    "ticker": "AYV.PA",
@@ -136,13 +136,13 @@
    "pais": "FR",
    "cantidad": 51.0,
    "precio_medio": 9.74,
-   "precio": 10.14,
+   "precio": 10.11,
    "unidad_precio": "EUR",
    "coste_eur": 500.03,
-   "valor_eur": 517.14,
-   "pyg_eur": 17.11,
-   "pyg_pct": 0.0342,
-   "var_dia_pct": 0.014,
+   "valor_eur": 515.61,
+   "pyg_eur": 15.58,
+   "pyg_pct": 0.0312,
+   "var_dia_pct": 0.011,
    "provisional": true,
    "lotes": [
     {
@@ -155,7 +155,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0515
+   "peso": 0.0511
   },
   {
    "ticker": "CNA.L",
@@ -165,13 +165,13 @@
    "pais": "GB",
    "cantidad": 263.0,
    "precio_medio": 158.35,
-   "precio": 160.65,
+   "precio": 161.35,
    "unidad_precio": "GBX",
    "coste_eur": 502.14,
-   "valor_eur": 505.1,
-   "pyg_eur": 2.96,
-   "pyg_pct": 0.0059,
-   "var_dia_pct": -0.0022,
+   "valor_eur": 507.31,
+   "pyg_eur": 5.17,
+   "pyg_pct": 0.0103,
+   "var_dia_pct": 0.0022,
    "provisional": true,
    "lotes": [
     {
@@ -194,13 +194,13 @@
    "pais": "FR",
    "cantidad": 20.0,
    "precio_medio": 24.3,
-   "precio": 25.16,
+   "precio": 25.19,
    "unidad_precio": "EUR",
    "coste_eur": 489.24,
-   "valor_eur": 503.2,
-   "pyg_eur": 13.96,
-   "pyg_pct": 0.0285,
-   "var_dia_pct": 0.004,
+   "valor_eur": 503.8,
+   "pyg_eur": 14.56,
+   "pyg_pct": 0.0298,
+   "var_dia_pct": 0.0052,
    "provisional": false,
    "lotes": [
     {
@@ -213,7 +213,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0501
+   "peso": 0.05
   },
   {
    "ticker": "AD.AS",
@@ -223,13 +223,13 @@
    "pais": "NL",
    "cantidad": 14.0,
    "precio_medio": 34.45,
-   "precio": 35.67,
+   "precio": 35.7,
    "unidad_precio": "EUR",
    "coste_eur": 483.6,
-   "valor_eur": 499.38,
-   "pyg_eur": 15.78,
-   "pyg_pct": 0.0326,
-   "var_dia_pct": 0.0,
+   "valor_eur": 499.8,
+   "pyg_eur": 16.2,
+   "pyg_pct": 0.0335,
+   "var_dia_pct": 0.0008,
    "provisional": true,
    "lotes": [
     {
@@ -242,7 +242,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0497
+   "peso": 0.0496
   },
   {
    "ticker": "BP.L",
@@ -252,13 +252,13 @@
    "pais": "GB",
    "cantidad": 74.0,
    "precio_medio": 562.6,
-   "precio": 556.07,
+   "precio": 557.6,
    "unidad_precio": "GBX",
    "coste_eur": 501.62,
-   "valor_eur": 491.93,
-   "pyg_eur": -9.69,
-   "pyg_pct": -0.0193,
-   "var_dia_pct": 0.0186,
+   "valor_eur": 493.29,
+   "pyg_eur": -8.33,
+   "pyg_pct": -0.0166,
+   "var_dia_pct": 0.0214,
    "provisional": true,
    "lotes": [
     {
@@ -281,13 +281,13 @@
    "pais": "NL",
    "cantidad": 6.0,
    "precio_medio": 81.44,
-   "precio": 81.34,
+   "precio": 81.42,
    "unidad_precio": "EUR",
    "coste_eur": 489.94,
-   "valor_eur": 488.04,
-   "pyg_eur": -1.9,
-   "pyg_pct": -0.0039,
-   "var_dia_pct": 0.0094,
+   "valor_eur": 488.52,
+   "pyg_eur": -1.42,
+   "pyg_pct": -0.0029,
+   "var_dia_pct": 0.0104,
    "provisional": true,
    "lotes": [
     {
@@ -300,36 +300,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0486
-  },
-  {
-   "ticker": "HBR.L",
-   "nombre": "Harbour Energy",
-   "mercado": "LONDRES",
-   "sector": "Energía",
-   "pais": "GB",
-   "cantidad": 155.0,
-   "precio_medio": 269.4,
-   "precio": 258.0,
-   "unidad_precio": "GBX",
-   "coste_eur": 503.12,
-   "valor_eur": 478.07,
-   "pyg_eur": -25.05,
-   "pyg_pct": -0.0498,
-   "var_dia_pct": 0.0222,
-   "provisional": true,
-   "lotes": [
-    {
-     "op": "T-0006",
-     "fecha": "2026-11-12 09:39:00",
-     "cantidad": 155.0,
-     "precio": 269.4,
-     "coste_eur": 503.12,
-     "provisional": "S"
-    }
-   ],
-   "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0476
+   "peso": 0.0484
   },
   {
    "ticker": "NWG.L",
@@ -339,13 +310,13 @@
    "pais": "GB",
    "cantidad": 69.0,
    "precio_medio": 598.2,
-   "precio": 578.6,
+   "precio": 585.6,
    "unidad_precio": "GBX",
    "coste_eur": 497.34,
-   "valor_eur": 477.28,
-   "pyg_eur": -20.06,
-   "pyg_pct": -0.0403,
-   "var_dia_pct": -0.0003,
+   "valor_eur": 483.05,
+   "pyg_eur": -14.29,
+   "pyg_pct": -0.0287,
+   "var_dia_pct": 0.0117,
    "provisional": true,
    "lotes": [
     {
@@ -358,36 +329,36 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0475
+   "peso": 0.0479
   },
   {
-   "ticker": "AZM.MI",
-   "nombre": "Azimut Holding",
-   "mercado": "MILAN",
-   "sector": "Gestión de activos",
-   "pais": "IT",
-   "cantidad": 13.0,
-   "precio_medio": 37.08,
-   "precio": 35.97,
-   "unidad_precio": "EUR",
-   "coste_eur": 483.82,
-   "valor_eur": 467.61,
-   "pyg_eur": -16.21,
-   "pyg_pct": -0.0335,
-   "var_dia_pct": 0.005,
+   "ticker": "HBR.L",
+   "nombre": "Harbour Energy",
+   "mercado": "LONDRES",
+   "sector": "Energía",
+   "pais": "GB",
+   "cantidad": 155.0,
+   "precio_medio": 269.4,
+   "precio": 259.6,
+   "unidad_precio": "GBX",
+   "coste_eur": 503.12,
+   "valor_eur": 481.04,
+   "pyg_eur": -22.08,
+   "pyg_pct": -0.0439,
+   "var_dia_pct": 0.0285,
    "provisional": true,
    "lotes": [
     {
-     "op": "T-0013",
-     "fecha": "2026-11-13 09:40:00",
-     "cantidad": 13.0,
-     "precio": 37.08,
-     "coste_eur": 483.82,
+     "op": "T-0006",
+     "fecha": "2026-11-12 09:39:00",
+     "cantidad": 155.0,
+     "precio": 269.4,
+     "coste_eur": 503.12,
      "provisional": "S"
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0465
+   "peso": 0.0477
   },
   {
    "ticker": "NOVO-B.CO",
@@ -397,13 +368,13 @@
    "pais": "DK",
    "cantidad": 13.0,
    "precio_medio": 272.7,
-   "precio": 268.0,
+   "precio": 269.6,
    "unidad_precio": "DKK",
    "coste_eur": 475.61,
-   "valor_eur": 466.05,
-   "pyg_eur": -9.56,
-   "pyg_pct": -0.0201,
-   "var_dia_pct": -0.0181,
+   "valor_eur": 468.83,
+   "pyg_eur": -6.78,
+   "pyg_pct": -0.0143,
+   "var_dia_pct": -0.0123,
    "provisional": true,
    "lotes": [
     {
@@ -416,7 +387,36 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0464
+   "peso": 0.0465
+  },
+  {
+   "ticker": "AZM.MI",
+   "nombre": "Azimut Holding",
+   "mercado": "MILAN",
+   "sector": "Gestión de activos",
+   "pais": "IT",
+   "cantidad": 13.0,
+   "precio_medio": 37.08,
+   "precio": 35.95,
+   "unidad_precio": "EUR",
+   "coste_eur": 483.82,
+   "valor_eur": 467.35,
+   "pyg_eur": -16.47,
+   "pyg_pct": -0.034,
+   "var_dia_pct": 0.0045,
+   "provisional": true,
+   "lotes": [
+    {
+     "op": "T-0013",
+     "fecha": "2026-11-13 09:40:00",
+     "cantidad": 13.0,
+     "precio": 37.08,
+     "coste_eur": 483.82,
+     "provisional": "S"
+    }
+   ],
+   "dividendos_y_realizado_eur": 0.0,
+   "peso": 0.0463
   },
   {
    "ticker": "BNP.PA",
@@ -426,13 +426,13 @@
    "pais": "FR",
    "cantidad": 5.0,
    "precio_medio": 96.04,
-   "precio": 92.82,
+   "precio": 93.27,
    "unidad_precio": "EUR",
    "coste_eur": 483.42,
-   "valor_eur": 464.1,
-   "pyg_eur": -19.32,
-   "pyg_pct": -0.04,
-   "var_dia_pct": 0.0057,
+   "valor_eur": 466.35,
+   "pyg_eur": -17.07,
+   "pyg_pct": -0.0353,
+   "var_dia_pct": 0.0106,
    "provisional": true,
    "lotes": [
     {
@@ -455,13 +455,13 @@
    "pais": "ES",
    "cantidad": 116.0,
    "precio_medio": 4.276,
-   "precio": 3.98,
+   "precio": 3.976,
    "unidad_precio": "EUR",
    "coste_eur": 500.01,
-   "valor_eur": 461.68,
-   "pyg_eur": -38.33,
-   "pyg_pct": -0.0767,
-   "var_dia_pct": 0.0056,
+   "valor_eur": 461.22,
+   "pyg_eur": -38.79,
+   "pyg_pct": -0.0776,
+   "var_dia_pct": 0.0045,
    "provisional": true,
    "lotes": [
     {
@@ -474,7 +474,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 9.31,
-   "peso": 0.0459
+   "peso": 0.0457
   },
   {
    "ticker": "ISP.MI",
@@ -484,13 +484,13 @@
    "pais": "IT",
    "cantidad": 80.0,
    "precio_medio": 6.22,
-   "precio": 5.664,
+   "precio": 5.661,
    "unidad_precio": "EUR",
    "coste_eur": 499.4,
-   "valor_eur": 453.12,
-   "pyg_eur": -46.28,
-   "pyg_pct": -0.0927,
-   "var_dia_pct": 0.0094,
+   "valor_eur": 452.88,
+   "pyg_eur": -46.52,
+   "pyg_pct": -0.0932,
+   "var_dia_pct": 0.0089,
    "provisional": true,
    "lotes": [
     {
@@ -503,7 +503,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 13.02,
-   "peso": 0.0451
+   "peso": 0.0449
   },
   {
    "ticker": "MG.TO",
@@ -513,13 +513,13 @@
    "pais": "CA",
    "cantidad": 8.0,
    "precio_medio": 88.56,
-   "precio": 86.19,
+   "precio": 86.8,
    "unidad_precio": "CAD",
    "coste_eur": 449.4,
-   "valor_eur": 446.2,
-   "pyg_eur": -3.2,
-   "pyg_pct": -0.0071,
-   "var_dia_pct": 0.0056,
+   "valor_eur": 449.36,
+   "pyg_eur": -0.04,
+   "pyg_pct": -0.0001,
+   "var_dia_pct": 0.0127,
    "provisional": true,
    "lotes": [
     {
@@ -532,7 +532,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0444
+   "peso": 0.0446
   },
   {
    "ticker": "TEP.PA",
@@ -542,13 +542,13 @@
    "pais": "FR",
    "cantidad": 6.0,
    "precio_medio": 73.18,
-   "precio": 61.16,
+   "precio": 61.96,
    "unidad_precio": "EUR",
    "coste_eur": 442.13,
-   "valor_eur": 366.96,
-   "pyg_eur": -75.17,
-   "pyg_pct": -0.17,
-   "var_dia_pct": 0.003,
+   "valor_eur": 371.76,
+   "pyg_eur": -70.37,
+   "pyg_pct": -0.1592,
+   "var_dia_pct": 0.0161,
    "provisional": true,
    "lotes": [
     {
@@ -561,7 +561,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0365
+   "peso": 0.0369
   }
  ],
  "realizado_eur": 146.61,
@@ -569,20 +569,20 @@
   "principal": {
    "nombre": "MSCI Europe Value",
    "ticker": "CEMS.DE",
-   "valor_eur": 9802.1,
-   "rent": -0.01979
+   "valor_eur": 9834.69,
+   "rent": -0.01653
   },
   "secundario": {
    "nombre": "MSCI World ex USA",
    "ticker": "EXUS.DE",
-   "valor_eur": 9855.37,
-   "rent": -0.01446
+   "valor_eur": 9883.38,
+   "rent": -0.01166
   },
   "control": {
    "nombre": "MSCI World",
    "ticker": "IWDA.AS",
-   "valor_eur": 10005.55,
-   "rent": 0.00055
+   "valor_eur": 10022.42,
+   "rent": 0.00224
   }
  },
  "descartadas": [
@@ -592,9 +592,9 @@
    "motivo": "Veto del bajista (condición 5)",
    "desde": "2026-11-11",
    "precio_ref": 1143.5,
-   "precio": 991.5,
+   "precio": 1013.5,
    "dividendos": 0,
-   "rent_eur": -0.1102,
+   "rent_eur": -0.0916,
    "en_cartera": false
   },
   {
@@ -603,9 +603,9 @@
    "motivo": "Desastre del comité < −50% (ambos miembros)",
    "desde": "2026-11-11",
    "precio_ref": 11.525,
-   "precio": 11.23,
+   "precio": 11.575,
    "dividendos": 0,
-   "rent_eur": -0.0256,
+   "rent_eur": 0.0043,
    "en_cartera": false
   },
   {
@@ -614,9 +614,9 @@
    "motivo": "Reserva de la Fase 0 (puesto 21 por TIR)",
    "desde": "2026-11-11",
    "precio_ref": 567.0,
-   "precio": 545.9,
+   "precio": 557.6,
    "dividendos": 6.6678,
-   "rent_eur": -0.0281,
+   "rent_eur": -0.0052,
    "en_cartera": true
   },
   {
@@ -625,9 +625,9 @@
    "motivo": "Desastre propio < −50%",
    "desde": "2026-11-11",
    "precio_ref": 98.21,
-   "precio": 95.19,
+   "precio": 95.72,
    "dividendos": 0.66,
-   "rent_eur": -0.0004,
+   "rent_eur": 0.0059,
    "en_cartera": false
   },
   {
@@ -636,9 +636,9 @@
    "motivo": "Desastre propio < −50%",
    "desde": "2026-11-11",
    "precio_ref": 72.05,
-   "precio": 67.0,
+   "precio": 68.35,
    "dividendos": 0,
-   "rent_eur": -0.0701,
+   "rent_eur": -0.0514,
    "en_cartera": false
   },
   {
@@ -647,9 +647,9 @@
    "motivo": "Desastre propio < −50%",
    "desde": "2026-11-11",
    "precio_ref": 38.38,
-   "precio": 32.68,
+   "precio": 34.18,
    "dividendos": 0,
-   "rent_eur": -0.1485,
+   "rent_eur": -0.1094,
    "en_cartera": false
   },
   {
@@ -658,9 +658,9 @@
    "motivo": "Desastre propio < −50%",
    "desde": "2026-11-11",
    "precio_ref": 18.64,
-   "precio": 17.28,
+   "precio": 17.72,
    "dividendos": 0,
-   "rent_eur": -0.073,
+   "rent_eur": -0.0494,
    "en_cartera": false
   },
   {
@@ -669,9 +669,9 @@
    "motivo": "Filtro duro: CET1 < 12%",
    "desde": "2026-11-11",
    "precio_ref": 15.87,
-   "precio": 15.235,
+   "precio": 15.385,
    "dividendos": 0,
-   "rent_eur": -0.04,
+   "rent_eur": -0.0306,
    "en_cartera": false
   },
   {
@@ -680,9 +680,9 @@
    "motivo": "Filtro duro: beneficio operativo 4/10",
    "desde": "2026-11-11",
    "precio_ref": 19.615,
-   "precio": 15.815,
+   "precio": 16.1,
    "dividendos": 0,
-   "rent_eur": -0.1937,
+   "rent_eur": -0.1792,
    "en_cartera": false
   },
   {
@@ -691,9 +691,9 @@
    "motivo": "TIR baja y asimetría < 2",
    "desde": "2026-11-11",
    "precio_ref": 19.0,
-   "precio": 18.37,
+   "precio": 18.625,
    "dividendos": 0,
-   "rent_eur": -0.0332,
+   "rent_eur": -0.0197,
    "en_cartera": false
   },
   {
@@ -702,9 +702,9 @@
    "motivo": "TIR baja y asimetría < 2",
    "desde": "2026-11-11",
    "precio_ref": 70.14,
-   "precio": 65.46,
+   "precio": 66.2,
    "dividendos": 0,
-   "rent_eur": -0.0793,
+   "rent_eur": -0.0637,
    "en_cartera": false
   },
   {
@@ -713,9 +713,9 @@
    "motivo": "Límite de país (sería la 7.ª francesa)",
    "desde": "2026-11-11",
    "precio_ref": 108.7,
-   "precio": 112.35,
+   "precio": 109.9,
    "dividendos": 0,
-   "rent_eur": 0.0336,
+   "rent_eur": 0.011,
    "en_cartera": false
   },
   {
@@ -724,9 +724,9 @@
    "motivo": "Desastre propio < −50% y asimetría < 2",
    "desde": "2026-11-15",
    "precio_ref": 41.49,
-   "precio": 37.33,
+   "precio": 37.46,
    "dividendos": 0.22,
-   "rent_eur": -0.0778,
+   "rent_eur": -0.0739,
    "en_cartera": false
   },
   {
@@ -735,9 +735,9 @@
    "motivo": "Desastre propio < −50%",
    "desde": "2026-11-15",
    "precio_ref": 12.7,
-   "precio": 12.76,
+   "precio": 12.68,
    "dividendos": 0,
-   "rent_eur": 0.0047,
+   "rent_eur": -0.0016,
    "en_cartera": false
   },
   {
@@ -746,9 +746,9 @@
    "motivo": "Tesis rota antes de comprar: condición 1 (recorte de guía FY27 el 19/11)",
    "desde": "2026-11-19",
    "precio_ref": 93.525,
-   "precio": 78.28,
+   "precio": 77.84,
    "dividendos": 0,
-   "rent_eur": -0.1653,
+   "rent_eur": -0.168,
    "en_cartera": false
   },
   {
@@ -757,9 +757,9 @@
    "motivo": "Desastre propio < −50%",
    "desde": "2026-11-22",
    "precio_ref": 3174.0,
-   "precio": 3571.0,
+   "precio": 3585.0,
    "dividendos": 0,
-   "rent_eur": 0.1236,
+   "rent_eur": 0.1307,
    "en_cartera": false
   },
   {
@@ -768,9 +768,9 @@
    "motivo": "Desastre propio < −50% y asimetría < 2",
    "desde": "2026-11-22",
    "precio_ref": 24.68,
-   "precio": 21.71,
+   "precio": 21.93,
    "dividendos": 0,
-   "rent_eur": -0.1203,
+   "rent_eur": -0.1114,
    "en_cartera": false
   },
   {
@@ -779,9 +779,9 @@
    "motivo": "TIR propia < 12% (9,4%)",
    "desde": "2026-11-29",
    "precio_ref": 62.5,
-   "precio": 65.3,
+   "precio": 66.0,
    "dividendos": 0,
-   "rent_eur": 0.0405,
+   "rent_eur": 0.0542,
    "en_cartera": false
   },
   {
@@ -790,9 +790,9 @@
    "motivo": "Comité: TIR propia ajustada < 10% (8,9%)",
    "desde": "2026-11-29",
    "precio_ref": 25.21,
-   "precio": 25.06,
+   "precio": 25.19,
    "dividendos": 0,
-   "rent_eur": -0.006,
+   "rent_eur": -0.0008,
    "en_cartera": true
   },
   {
@@ -801,9 +801,9 @@
    "motivo": "Desastre propio < −50%, TIR baja y asimetría < 2",
    "desde": "2026-11-29",
    "precio_ref": 3643.0,
-   "precio": 3665.0,
+   "precio": 3722.5,
    "dividendos": 0,
-   "rent_eur": 0.0019,
+   "rent_eur": 0.0201,
    "en_cartera": false
   },
   {
@@ -812,9 +812,9 @@
    "motivo": "Desastre propio < −50%, TIR baja y asimetría < 2",
    "desde": "2026-11-29",
    "precio_ref": 89.53,
-   "precio": 84.39,
+   "precio": 85.77,
    "dividendos": 0.268,
-   "rent_eur": -0.0457,
+   "rent_eur": -0.0294,
    "en_cartera": false
   },
   {
@@ -823,9 +823,9 @@
    "motivo": "TIR propia < 12% (4,4%)",
    "desde": "2026-12-06",
    "precio_ref": 3068.0,
-   "precio": 2876.0,
+   "precio": 2884.0,
    "dividendos": 0,
-   "rent_eur": -0.0674,
+   "rent_eur": -0.0626,
    "en_cartera": false
   },
   {
@@ -845,9 +845,9 @@
    "motivo": "Desastre propio < −50%, TIR baja y asimetría < 2",
    "desde": "2026-12-06",
    "precio_ref": 2664.0,
-   "precio": 2592.0,
+   "precio": 2612.0,
    "dividendos": 0,
-   "rent_eur": -0.0321,
+   "rent_eur": -0.0223,
    "en_cartera": false
   },
   {
@@ -856,9 +856,9 @@
    "motivo": "TIR propia < 12% (10,1%)",
    "desde": "2026-12-13",
    "precio_ref": 844.5,
-   "precio": 785.5,
+   "precio": 783.0,
    "dividendos": 0,
-   "rent_eur": -0.074,
+   "rent_eur": -0.0747,
    "en_cartera": false
   },
   {
@@ -867,9 +867,42 @@
    "motivo": "TIR propia < 12% (5,3%) y desastre < −50% (−64,1%)",
    "desde": "2026-12-13",
    "precio_ref": 283.8,
-   "precio": 290.0,
+   "precio": 295.2,
    "dividendos": 0,
-   "rent_eur": 0.0173,
+   "rent_eur": 0.0381,
+   "en_cartera": false
+  },
+  {
+   "ticker": "GSK.L",
+   "nombre": "GSK plc",
+   "motivo": "TIR propia < 12% (6,3%)",
+   "desde": "2026-12-20",
+   "precio_ref": 1876.0,
+   "precio": 1876.0,
+   "dividendos": 0,
+   "rent_eur": -0.0,
+   "en_cartera": false
+  },
+  {
+   "ticker": "BWY.L",
+   "nombre": "Bellway plc",
+   "motivo": "Comité: TIR 11,85% < 12% (entra con ≤ ~2.015p)",
+   "desde": "2026-12-20",
+   "precio_ref": 2074.0,
+   "precio": 2096.0,
+   "dividendos": 0,
+   "rent_eur": 0.0106,
+   "en_cartera": false
+  },
+  {
+   "ticker": "GBF.DE",
+   "nombre": "Bilfinger SE",
+   "motivo": "Desastre propio < −50% (−55,2%) y filtro de beneficio operativo 6/10",
+   "desde": "2026-12-20",
+   "precio_ref": 55.6,
+   "precio": 56.7,
+   "dividendos": 0,
+   "rent_eur": 0.0198,
    "en_cartera": false
   }
  ]
