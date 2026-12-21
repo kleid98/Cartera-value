@@ -7,7 +7,7 @@ Subcomandos principales:
   precio TICKER                     último precio, divisa, máximos/mínimos del día
   libro ISIN MERCADO                mejor bid/ask de Equiduct (si cubre el valor)
   orden ...                         crea una orden limitada simulada (PENDIENTE)
-  validar                           comprueba ejecuciones con velas de 1 minuto / caduca órdenes
+  validar                           registra splits, comprueba ejecuciones con velas de 1 minuto / caduca órdenes
   anular ID --motivo ...            anula una orden pendiente
   dividendos                        registra dividendos netos de retención en origen
   estado [--cierre]                 valora la cartera, escribe ledger/cartera.json (+ histórico si --cierre)
@@ -82,7 +82,7 @@ def http_json(url, tries=4):
     raise RuntimeError(f"Fallo al descargar {url}: {last}")
 
 def yahoo_chart(ticker, rng="1d", interval="1m", events=False):
-    q = f"range={rng}&interval={interval}" + ("&events=div" if events else "")
+    q = f"range={rng}&interval={interval}" + ("&events=div%7Csplit" if events else "")
     for host in ("query2", "query1"):
         try:
             d = http_json(f"https://{host}.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}?{q}")
@@ -92,7 +92,7 @@ def yahoo_chart(ticker, rng="1d", interval="1m", events=False):
     raise err
 
 def yahoo_chart_period(ticker, t0, t1, interval="1d", events=False):
-    q = f"period1={int(t0)}&period2={int(t1)}&interval={interval}" + ("&events=div" if events else "")
+    q = f"period1={int(t0)}&period2={int(t1)}&interval={interval}" + ("&events=div%7Csplit" if events else "")
     d = http_json(f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ticker)}?{q}")
     return d["chart"]["result"][0]
 
@@ -104,15 +104,49 @@ def cotizacion(ticker):
             "cierre_anterior": m.get("chartPreviousClose") or m.get("previousClose"),
             "hora": iso(datetime.fromtimestamp(m.get("regularMarketTime", 0), MAD)), "bolsa": m.get("exchangeName")}
 
+def leer_splits(ch):
+    """Splits de una respuesta de Yahoo → (limpios, raros), cada uno lista de (datetime, factor, texto).
+    factor = acciones nuevas por cada antigua (split 2:1 → 2; agrupación 1:10 → 0,1). Yahoo apunta también como «split» el
+    ajuste de una escisión (p. ej. 1253:1000): ahí el número de acciones NO cambia, así que va a «raros» y se mira a mano."""
+    limpios, raros = [], []
+    for _, x in sorted(((ch.get("events") or {}).get("splits") or {}).items(), key=lambda kv: kv[1]["date"]):
+        n, d = float(x["numerator"]), float(x["denominator"]); cuando = datetime.fromtimestamp(x["date"], MAD)
+        if n <= 0 or d <= 0 or n == d: continue
+        ok = n == int(n) and d == int(d) and max(n, d) <= 100
+        (limpios if ok else raros).append((cuando, n / d, f"{n:g}:{d:g}"))
+    return limpios, raros
+
+def eventos_desde(ticker, dia):
+    """(dividendos brutos por acción, factor de split) con fecha POSTERIOR a dia ('AAAA-MM-DD') y hasta hoy.
+    Yahoo ya da los dividendos ajustados por los splits, es decir, por acción de las de ahora."""
+    t0 = datetime.strptime(dia, "%Y-%m-%d").replace(tzinfo=MAD).timestamp()
+    ch = yahoo_chart_period(ticker, t0 - 7 * 86400, time.time(), "1d", events=True)
+    div = sum(d["amount"] for d in ((ch.get("events") or {}).get("dividends") or {}).values()
+              if datetime.fromtimestamp(d["date"], MAD).strftime("%Y-%m-%d") > dia)
+    factor = 1.0
+    for cuando, f, _ in leer_splits(ch)[0]:
+        if cuando.strftime("%Y-%m-%d") > dia: factor *= f
+    return div, factor
+
 _FX = None
+def fx_caducado(rates, ahora):
+    """El BCE publica hacia las 16:00 (días hábiles). Desde esa hora, un tipo de un día anterior está viejo."""
+    return ahora.weekday() < 5 and ahora.hour >= 16 and (rates.get("_fecha") or "") < ahora.strftime("%Y-%m-%d")
+
 def fx_eur():
-    """Unidades de divisa por 1 EUR (BCE vía Frankfurter). Cacheado por día en data/fx."""
+    """Unidades de divisa por 1 EUR (BCE vía Frankfurter). Cacheado por día en data/fx; por la mañana es el del día
+    hábil anterior y desde las 16:00 se vuelve a pedir hasta tener el de hoy (antes el cierre usaba el de la mañana)."""
     global _FX
     if _FX: return _FX
-    path = P("data/fx", now().strftime("%Y-%m-%d") + ".json")
+    ahora = now(); path = P("data/fx", ahora.strftime("%Y-%m-%d") + ".json"); guardado = None
     if os.path.exists(path):
-        _FX = json.load(open(path)); return _FX
-    d = http_json("https://api.frankfurter.dev/v1/latest?base=EUR")
+        guardado = json.load(open(path))
+        if not fx_caducado(guardado, ahora): _FX = guardado; return _FX
+    try: d = http_json("https://api.frankfurter.dev/v1/latest?base=EUR")
+    except Exception as e:
+        if not guardado: raise
+        print(f"⚠️ Sin tipo de cambio nuevo ({e}): sigo con el del {guardado.get('_fecha')}", file=sys.stderr)
+        _FX = guardado; return _FX
     rates = d["rates"]; rates["EUR"] = 1.0; rates["_fecha"] = d.get("date")
     json.dump(rates, open(path, "w"), indent=1); _FX = rates
     return rates
@@ -177,7 +211,7 @@ def derivar(ops=None):
         imp = float(o["importe_divisa"] or 0); cst = float(o["costes_total_divisa"] or 0)
         if t == "APORTACION":
             caja[d] = caja.get(d, 0) + imp
-        elif t == "FX":  # importe_divisa = divisa recibida; importe_eur = EUR pagados (incl. costes)
+        elif t == "FX":  # importe_divisa = divisa recibida; importe_eur = EUR pagados (incl. costes). Negativos: divisa → EUR
             caja[d] = caja.get(d, 0) + imp; caja["EUR"] = caja.get("EUR", 0) - float(o["importe_eur"])
         elif t == "DIVIDENDO":
             caja[d] = caja.get(d, 0) + imp
@@ -198,10 +232,27 @@ def derivar(ops=None):
                 coste_salida += l["coste_eur"] * frac; l["coste_eur"] -= l["coste_eur"] * frac
                 l["cantidad"] -= take; q -= take
             realizado.setdefault(o["ticker"], 0); realizado[o["ticker"]] += ingreso_eur - coste_salida
+        elif t == "SPLIT":  # cantidad = acciones nuevas por cada antigua; importe = pico de acción, pagado en efectivo
+            f = float(o["cantidad"]); ls = [l for l in lotes.get(o["ticker"], []) if l["fecha"] < o["fecha_hora"] and l["cantidad"] > 1e-9]
+            for l in ls: l["cantidad"] = round(l["cantidad"] * f, 8); l["precio"] /= f
+            caja[d] = caja.get(d, 0) + imp
+            total = sum(l["cantidad"] for l in ls); pico = total - math.floor(total + 1e-6); coste_pico = 0.0
+            for l in ls:
+                if pico <= 1e-6: break
+                take = min(pico, l["cantidad"]); c = l["coste_eur"] * take / l["cantidad"]
+                l["cantidad"] = round(l["cantidad"] - take, 8); l["coste_eur"] -= c; coste_pico += c; pico -= take
+            if coste_pico: realizado[o["ticker"]] = realizado.get(o["ticker"], 0) + float(o["importe_eur"] or 0) - coste_pico
     for t in list(lotes):
         lotes[t] = [l for l in lotes[t] if l["cantidad"] > 1e-9]
         if not lotes[t]: del lotes[t]
     return lotes, {k: v for k, v in caja.items() if abs(v) > 1e-6}, info, realizado
+
+def factor_split(ticker, desde, ops=None):
+    """Acciones de hoy por cada acción que hubiera en 'desde' (fecha o fecha y hora), según los SPLIT del libro."""
+    f = 1.0
+    for o in (ops if ops is not None else operaciones()):
+        if o["tipo"] == "SPLIT" and o["ticker"] == ticker and o["fecha_hora"] > desde: f *= float(o["cantidad"])
+    return f
 
 def lotes_fifo_a_cerrar(ticker, cantidad, ops=None):
     lotes, _, _, _ = derivar(ops)
@@ -223,14 +274,50 @@ def tick_size(precio, unidad):
         if precio < tope: return t
     return 5.0
 
-def caja_libre_eur(ords=None, ops=None):
-    """Caja total en EUR menos lo comprometido en órdenes de compra pendientes (valor + costes + FX)."""
+def financiar(caja, div, importe):
+    """Cómo pagar 'importe' en la divisa 'div' con la caja que hay. Primero se usa la propia divisa; lo que falte se compra
+    con euros, y si no hay euros bastantes se venden las otras divisas (de mayor a menor saldo), solo lo necesario.
+    Cada cambio paga su coste. Devuelve (cambios, caja tras pagar, euros que faltan). No modifica 'caja'.
+    Cada cambio = (divisa, importe_divisa, importe_eur, desglose); negativos = divisa vendida y euros cobrados."""
+    caja = dict(caja); cambios = []; compra = None
+    falta = importe - caja.get(div, 0)
+    if div == "EUR": eur = importe
+    elif falta > 0:
+        q = math.ceil(round(falta * 100, 6)) / 100; fx = coste_fx_eur(q, div); eur = r2(fx["total_eur"]); compra = (div, r2(q), eur, fx)
+    else: eur = 0.0
+    hueco = eur - caja.get("EUR", 0)
+    otras = sorted((d for d in caja if d not in ("EUR", div) and caja[d] > 0), key=lambda d: -caja[d] * eur_por(d))
+    for d in otras:
+        if hueco <= 0.005: break
+        fx1 = coste_fx_eur(1.0, d); pct = FISC["fx"]["diferencial_pct"]
+        # euros a cambiar para que, ya pagados diferencial y comisión, lleguen los que faltan
+        base = (hueco + fx1["comision_eur"]) / (1 - pct)
+        base = max(base, hueco / (1 - pct - FISC["fx"]["comision_pct"]))
+        q = min(math.ceil(base / eur_por(d) * 100) / 100, math.floor(caja[d] * 100 + 1e-6) / 100)
+        fx = coste_fx_eur(q, d); neto = r2(fx["eur_base"] - fx["diferencial_eur"] - fx["comision_eur"])
+        if neto <= 0: continue                       # un saldo de céntimos no paga ni la comisión
+        cambios.append((d, -q, -neto, fx)); caja[d] -= q; caja["EUR"] = caja.get("EUR", 0) + neto; hueco -= neto
+    if compra: cambios.append(compra); caja["EUR"] = caja.get("EUR", 0) - compra[2]; caja[div] = caja.get(div, 0) + compra[1]
+    caja[div] = caja.get(div, 0) - importe
+    return cambios, caja, max(0.0, -caja.get("EUR", 0))
+
+def importe_compra(mercado, q, limite, pais):
+    """Lo que cuesta la compra en la divisa del valor (acciones + comisión + tasas + impuesto), sin cambio de divisa."""
+    c = costes("COMPRA", mercado, q, limite, pais); return c["valor"] + c["total"]
+
+def caja_tras_pendientes(ords=None, ops=None):
+    """Caja por divisa después de pagar las órdenes de compra pendientes (con los cambios de divisa que hagan falta)."""
     _, caja, _, _ = derivar(ops)
-    libre = sum(v * eur_por(d) for d, v in caja.items())
     for o in (ords if ords is not None else ordenes()):
         if o["estado"] == "PENDIENTE" and o["lado"] == "COMPRA":
-            libre -= coste_compra_eur(o["mercado"], float(o["cantidad"]), float(o["limite"]), o["pais_emisor"])
-    return libre
+            _, caja, _ = financiar(caja, MERCADOS[o["mercado"]]["divisa"],
+                                   importe_compra(o["mercado"], float(o["cantidad"]), float(o["limite"]), o["pais_emisor"]))
+    return caja
+
+def caja_libre_eur(ords=None, ops=None):
+    """Caja total en EUR menos lo comprometido en órdenes de compra pendientes (valor + costes + FX). Es una suma
+    informativa: si una compra se puede pagar lo decide financiar(), divisa a divisa."""
+    return sum(v * eur_por(d) for d, v in caja_tras_pendientes(ords, ops).items())
 
 def grupo_saturado(ticker, sector, ops=None):
     """Tras la Fase 0 no entra un valor NUEVO de un grupo de riesgo cuyo peso a coste supere su máximo (reglas.json)."""
@@ -280,13 +367,6 @@ def peso_tras_compra(ticker, q, precio_eur, ultimo_eur, ops=None):
         total += val
     return (actual + q * precio_eur) / total if total else 1.0, actual
 
-def coste_compra_eur(mercado, q, limite, pais):
-    m = MERCADOS[mercado]; c = costes("COMPRA", mercado, q, limite, pais)
-    eur = (c["valor"] + c["total"]) * eur_por(m["divisa"])
-    if m["divisa"] != "EUR":
-        fx = coste_fx_eur(c["valor"] + c["total"], m["divisa"]); eur += fx["diferencial_eur"] + fx["comision_eur"]
-    return eur
-
 def cmd_orden(a):
     m = MERCADOS[a.mercado]; ops = operaciones()
     cot = cotizacion(a.ticker); ultimo = cot["precio"]
@@ -334,10 +414,16 @@ def cmd_orden(a):
         aviso_grupo = grupo_saturado(a.ticker, a.sector, ops)
         if aviso_grupo and not a.forzar_grupo: sys.exit(aviso_grupo)
         # Cuenta de contado: no se compra con caja que no existe (ni con la ya comprometida en órdenes pendientes)
-        necesita = coste_compra_eur(a.mercado, q, limite, a.pais); libre = caja_libre_eur(ops=ops)
-        if necesita > libre + 0.005:
-            sys.exit(f"No hay caja suficiente: la orden necesita {necesita:.2f} € y quedan {libre:.2f} € libres "
-                     f"(caja menos órdenes de compra pendientes). Usa --cantidad con menos acciones o libera caja.")
+        # Divisa a divisa: si los euros no llegan se venden otras divisas, pagando el cambio; si ni así, no hay orden
+        libre = caja_tras_pendientes(ops=ops); importe = importe_compra(a.mercado, q, limite, a.pais)
+        cambios, _, faltan = financiar(libre, m["divisa"], importe)
+        if faltan > 0.005:
+            sys.exit(f"No hay caja suficiente: la orden cuesta {importe * eur_por(m['divisa']):.2f} € más el cambio de divisa y faltan "
+                     f"{faltan:.2f} €. Caja libre: " + (" + ".join(f"{v:.2f} {d}" for d, v in libre.items() if abs(v) > 0.005) or "0 €")
+                     + " (ya sin las órdenes de compra pendientes). Usa --cantidad con menos acciones o libera caja.")
+        for d, qd, e, fx in cambios:
+            print(f"ℹ️ Cambio de divisa al ejecutarse: " + (f"{e:.2f} EUR → {qd:.2f} {d}" if qd > 0 else f"{-qd:.2f} {d} → {-e:.2f} EUR")
+                  + f" (coste {fx['diferencial_eur'] + fx['comision_eur']:.2f} €)", file=sys.stderr)
     else:
         q = a.cantidad or tenidas
         if q > tenidas: sys.exit(f"Solo hay {tenidas} acciones")
@@ -375,15 +461,16 @@ def registrar_ejecucion(o, precio, cuando):
     ops = operaciones(); c = costes(o["lado"], o["mercado"], q, precio, o["pais_emisor"])
     lotes, caja, _, _ = derivar(ops)
     nuevas = []
-    if o["lado"] == "COMPRA" and div != "EUR":
-        necesita = c["valor"] + c["total"] - caja.get(div, 0)
-        if necesita > 0:
-            necesita = math.ceil(necesita * 100) / 100 + (0.0 if div != "JPY" else 0)
-            fx = coste_fx_eur(necesita, div)
-            nuevas.append({"tipo": "FX", "divisa": div, "importe_divisa": r2(necesita), "importe_eur": r2(fx["total_eur"]),
+    if o["lado"] == "COMPRA":
+        cambios, _, faltan = financiar(caja, div, c["valor"] + c["total"])
+        for d, qd, e, fx in cambios:
+            sentido = f"EUR→{d}" if qd > 0 else f"{d}→EUR"; signo = "+" if qd > 0 else "−"
+            nuevas.append({"tipo": "FX", "divisa": d, "importe_divisa": r2(qd), "importe_eur": r2(e),
                            "comision_ibkr": r2(fx["comision_eur"]), "costes_total_divisa": 0,
-                           "fx_eur_por_unidad": round(eur_por(div), 6),
-                           "nota": f"EUR→{div} para {o['ticker']}: base {fx['eur_base']:.2f}€ + diferencial {fx['diferencial_eur']:.2f}€ + comisión {fx['comision_eur']:.2f}€"})
+                           "fx_eur_por_unidad": round(eur_por(d), 6),
+                           "nota": f"{sentido} para {o['ticker']}: base {fx['eur_base']:.2f}€ {signo} diferencial {fx['diferencial_eur']:.2f}€ {signo} comisión {fx['comision_eur']:.2f}€"})
+        if faltan > 0.005:  # solo si el precio o el cambio se movieron desde la orden (p. ej. apertura de Tokio)
+            print(f"⚠️ {o['id']}: la caja en euros queda en −{faltan:.2f} €. Anótalo en el diario y repónla con la próxima venta.", file=sys.stderr)
     fxr = eur_por(div)
     if o["lado"] == "COMPRA":
         imp_eur = (c["valor"] + c["total"]) * fxr
@@ -413,7 +500,7 @@ def registrar_prediccion(o, op):
     try:
         import ev as E
         path = P(o.get("tesis") or f"tesis/{o['ticker']}.md")
-        ev = E.extraer(path); r = E.evaluar(ev, float(op["precio"])); c = r.get("comite") or {}; pr = r["propio"]
+        ev = E.extraer(path); r = E.evaluar_hoy(ev, float(op["precio"])); c = r.get("comite") or {}; pr = r["propio"]
         com = ev.get("comite") or {}; vc = com.get("valorador_ciego") or {}; bj = com.get("bajista") or {}
         rets = c.get("retornos_3a") or pr["retornos_3a"]; probs = c.get("probs") or pr["probs"]
         row = {"op_id": op["id"], "fecha": op["fecha_hora"][:10], "ticker": o["ticker"], "precio": op["precio"],
@@ -424,7 +511,7 @@ def registrar_prediccion(o, op):
                "pd_valorador": vc.get("prob_desastre"), "pd_usada": c.get("prob_desastre_usada"),
                "asimetria": c.get("asimetria", pr["asimetria"])}
         for k in ("desastre", "bajista", "base", "alcista"):
-            row[f"ret_{k}"] = rets[k]; row[f"prob_{k}"] = probs[k]; row[f"precio_3a_{k}"] = ev["escenarios"][k]["precio_3a"]
+            row[f"ret_{k}"] = rets[k]; row[f"prob_{k}"] = probs[k]; row[f"precio_3a_{k}"] = r["escenarios"][k]["precio_3a"]
         append_csv("ledger/predicciones.csv", PRED_F, {k: ("" if v is None else v) for k, v in row.items()})
     except BaseException as e:  # incluye SystemExit de ev.py: la compra ya está registrada y no debe fallar por esto
         print(f"⚠️ No se pudo registrar la predicción de {o['ticker']}: {e}", file=sys.stderr)
@@ -440,7 +527,37 @@ def cruce(tipo, lado, lim, velas, desde, cierre):
         if lado == "VENTA" and hi > lim: return (lim, bt)
     return None
 
+def registrar_splits(datos=None):
+    """Añade al libro los splits de los valores en cartera (SPLIT: cantidad = acciones nuevas por cada antigua). El coste no
+    cambia; si sale un pico de acción se cobra en efectivo al precio de cierre anterior. datos: {ticker: respuesta de Yahoo}."""
+    ops = operaciones(); lotes, _, info, _ = derivar(ops); avisos = []
+    hechos = {(o["ticker"], o["nota"][:10]) for o in ops if o["tipo"] == "SPLIT"}
+    for t, ls in lotes.items():
+        t0 = min(parse(l["fecha"]) for l in ls)
+        try: ch = datos[t] if datos is not None else yahoo_chart_period(t, t0.timestamp(), time.time(), "1d", events=True)
+        except Exception as e: avisos.append(f"⚠️ {t}: no se pudo comprobar si hay split ({e})"); continue
+        limpios, raros = leer_splits(ch)
+        for cuando, _, txt in raros:
+            if cuando > t0: avisos.append(f"⚠️ {t}: Yahoo marca un ajuste {txt} el {cuando:%Y-%m-%d} (¿escisión?). No se registra: revísalo a mano.")
+        for cuando, f, txt in limpios:
+            dia = cuando.strftime("%Y-%m-%d"); antes = [l for l in derivar(operaciones())[0][t] if l["fecha"] < iso(cuando)]
+            if (t, dia) in hechos or not antes: continue
+            i = info[t]; q = sum(l["cantidad"] for l in antes); nuevo = q * f; pico = nuevo - math.floor(nuevo + 1e-6)
+            if pico < 1e-6: pico = 0.0
+            # los cierres de Yahoo ya vienen ajustados: el de la víspera está en acciones nuevas
+            previos = [c for x, c in zip(ch.get("timestamp") or [], ch["indicators"]["quote"][0]["close"]) if c is not None and x < cuando.timestamp()]
+            px = previos[-1] if previos else ch["meta"].get("regularMarketPrice")
+            efectivo = r2(a_divisa(px, i["mercado"]) * pico) if pico else 0.0
+            append_csv("ledger/operaciones.csv", OP_F, {"id": next_id(operaciones(), "T-"), "fecha_hora": iso(cuando), "tipo": "SPLIT", "ticker": t,
+                       "nombre": i["nombre"], "isin": i["isin"], "mercado": i["mercado"], "pais_emisor": i["pais_emisor"], "sector": i["sector"],
+                       "divisa": i["divisa"], "cantidad": repr(f), "unidad_precio": i["unidad_precio"], "importe_divisa": efectivo, "costes_total_divisa": 0,
+                       "fx_eur_por_unidad": round(eur_por(i["divisa"]), 6), "importe_eur": r2(efectivo * eur_por(i["divisa"])),
+                       "nota": f"{dia} split {txt}: {q:g} → {math.floor(nuevo + 1e-6)} acciones" + (f"; pico de {pico:.4f} cobrado en efectivo" if pico else "")})
+            avisos.append(f"✂️ {t}: split {txt} el {dia}, {q:g} → {math.floor(nuevo + 1e-6)} acciones (el valor no cambia). Anótalo en el diario.")
+    return avisos
+
 def cmd_validar(a):
+    for x in registrar_splits(): print(x)
     rows = ordenes(); cambios = []
     for o in rows:
         if o["estado"] != "PENDIENTE": continue
@@ -494,11 +611,14 @@ def cmd_dividendos(a):
             exs = ex.strftime("%Y-%m-%d")
             if (t, exs) in hechos_key: continue
             # acciones en cartera al cierre del día anterior al ex-date
-            previas = [o for o in ops if o["ticker"] == t and parse(o["fecha_hora"]).date() < ex.date() and o["tipo"] in ("COMPRA", "VENTA")]
-            q = sum(float(o["cantidad"]) * (1 if o["tipo"] == "COMPRA" else -1) for o in previas)
+            previas = [o for o in ops if o["ticker"] == t and parse(o["fecha_hora"]).date() < ex.date() and o["tipo"] in ("COMPRA", "VENTA", "SPLIT")]
+            q = sum(l["cantidad"] for l in derivar(previas)[0].get(t, []))
             if q <= 0: continue
             info = previas[-1]; m = MERCADOS[info["mercado"]]
             bruto_unidad = dv["amount"]  # en unidad de cotización (GBX en Londres)
+            # Yahoo reescribe los dividendos anteriores a un split por acción nueva: se deshace para casarlo con q
+            for cuando, f, _ in leer_splits(ch)[0]:
+                if cuando.date() > ex.date(): bruto_unidad *= f
             bruto = a_divisa(bruto_unidad, info["mercado"]) * q
             ret = FISC["retencion_dividendos"].get(info["pais_emisor"], 0.0)
             neto = bruto * (1 - ret)
@@ -579,7 +699,10 @@ def seguir_descartadas(en_cartera=()):
             px = ch["meta"].get("regularMarketPrice") or serie[max(serie)]
             divs = sum(d["amount"] for d in ((ch.get("events") or {}).get("dividends") or {}).values()
                        if datetime.fromtimestamp(d["date"], MAD).strftime("%Y-%m-%d") > r["fecha_ref"])
-            rent = (px + divs) * eur_por(unidad) / (float(r["precio_ref"]) * float(r["eur_por_unidad_ref"])) - 1
+            factor = 1.0  # precio_ref está en acciones de entonces; Yahoo, en acciones de ahora
+            for cuando, f, _ in leer_splits(ch)[0]:
+                if cuando.strftime("%Y-%m-%d") > r["fecha_ref"]: factor *= f
+            rent = (px + divs) * eur_por(unidad) / (float(r["precio_ref"]) / factor * float(r["eur_por_unidad_ref"])) - 1
             out.append({"ticker": r["ticker"], "nombre": r["nombre"], "motivo": r["motivo"], "desde": r["fecha_ref"],
                         "precio_ref": float(r["precio_ref"]), "precio": px, "dividendos": round(divs, 4),
                         "rent_eur": round(rent, 4), "en_cartera": r["ticker"] in en_cartera})
@@ -592,12 +715,17 @@ def cmd_estado(a):
     ops = operaciones()
     lotes, caja, info, realizado = derivar(ops)
     pos, total_inv = [], 0.0
+    try: antes = {p["ticker"]: p for p in load("ledger/cartera.json").get("posiciones", [])}
+    except Exception: antes = {}
     for t, ls in lotes.items():
         i = info[t]; q = sum(l["cantidad"] for l in ls); coste = sum(l["coste_eur"] for l in ls)
         try: cot = cotizacion(t); px = cot["precio"]
         except Exception: cot, px = {}, ls[-1]["precio"]
         val = q * px * eur_por(i["unidad_precio"])
         total_inv += val
+        a0 = antes.get(t)
+        if a0 and a0.get("cantidad") == q and a0.get("precio") and not 0.67 < px / a0["precio"] < 1.5:
+            print(f"⚠️ {t}: el precio pasa de {a0['precio']} a {px} desde la última valoración. ¿Split sin registrar? Compruébalo antes de dar la cifra por buena.", file=sys.stderr)
         pos.append({"ticker": t, "nombre": i["nombre"], "mercado": i["mercado"], "sector": i["sector"], "pais": i["pais_emisor"],
                     "cantidad": q, "precio_medio": round(sum(l["precio"] * l["cantidad"] for l in ls) / q, 4), "precio": px,
                     "unidad_precio": i["unidad_precio"], "coste_eur": r2(coste), "valor_eur": r2(val), "pyg_eur": r2(val - coste),
@@ -655,12 +783,15 @@ def cmd_investing(a):
     ops = operaciones(); hechos = set(json.load(open(P("investing/estado.json")))["pasadas"]) if os.path.exists(P("investing/estado.json")) else set()
     bloques, info = [], []
     for o in ops:
-        if o["tipo"] not in ("COMPRA", "VENTA", "DIVIDENDO") or o["id"] in hechos: continue
+        if o["tipo"] not in ("COMPRA", "VENTA", "DIVIDENDO", "SPLIT") or o["id"] in hechos: continue
         f = datetime.strptime(o["fecha_hora"], "%Y-%m-%d %H:%M:%S").strftime("%d/%m/%Y")
         m = MERCADOS[o["mercado"]]; dec = 1 if o["unidad_precio"] == "JPY" else 2 if o["unidad_precio"] == "GBX" else 4 if float(o["precio"]) < 10 else 2
         aviso = "   ⚠️ GBX (peniques)" if o["unidad_precio"] == "GBX" else ""
         if o["tipo"] == "DIVIDENDO":
             info.append(f"- `{o['id']}` {f} · Dividendo {o['nombre']}: {fmt_num(float(o['importe_eur']))} € netos (solo ledger, Investing no lo registra)")
+            continue
+        if o["tipo"] == "SPLIT":
+            info.append(f"- `{o['id']}` {f} · {o['nombre']}: {o['nota'][11:]}. Comprueba que Investing haya ajustado las acciones y el precio de compra")
             continue
         porque = porque_operacion(o)
         if o["tipo"] == "COMPRA":
@@ -680,7 +811,7 @@ Comisión:  {fmt_num(float(o['costes_total_divisa']))} {o['divisa']}
             def com_compra(d, q):
                 """Comisión de compra que corresponde a q acciones del lote abierto el día d (proporcional)."""
                 cs = [x for x in prev if x["tipo"] == "COMPRA" and x["ticker"] == o["ticker"] and x["fecha_hora"][:10] == d]
-                qc = sum(float(x["cantidad"]) for x in cs)
+                qc = sum(float(x["cantidad"]) * factor_split(o["ticker"], x["fecha_hora"], prev) for x in cs)
                 return sum(float(x["costes_total_divisa"]) for x in cs) * q / qc if qc else 0.0
             # En Investing el campo es «Comisión total» y SUSTITUYE a la de compra: hay que poner compra + venta (27/11/2026).
             partes = "\n".join(f"  · Cerrar lote abierto el {datetime.strptime(d,'%Y-%m-%d').strftime('%d/%m/%Y')}: {int(q) if q == int(q) else q} acc. (de {int(t) if t == int(t) else t})"

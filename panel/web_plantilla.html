@@ -349,7 +349,7 @@ function tablaPos() {
     tr.onclick = f; tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }; });
   const tv = P.reduce((s, p) => s + p.valor_eur, 0), tc = P.reduce((s, p) => s + p.coste_eur, 0);
   $("#pos-pie").innerHTML = `${P.length} posiciones · valor ${eur(tv)} · coste ${eur(tc)} · resultado <span class="${cls(tv - tc)}">${eur(tv - tc)}</span>. ` +
-    `TIR esp. = rentabilidad anual esperada de la tesis tras el comité. Al objetivo = distancia al precio del escenario central a 3 años.`;
+    `TIR esp. = rentabilidad anual que queda al precio de hoy, según la tesis y el comité. Al objetivo = distancia al precio del escenario central a 3 años.`;
 }
 
 function detalle(p) {

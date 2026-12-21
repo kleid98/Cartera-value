@@ -34,12 +34,12 @@ def en_pocas_palabras(ticker):
     return out
 
 
-def ev(ticker):
+def ev(ticker, precio):
     p = os.path.join(ROOT, "tesis", f"{ticker}.md")
     if not os.path.exists(p):
         return {}
     try:
-        out = subprocess.run([sys.executable, os.path.join(ROOT, "scripts/ev.py"), p],
+        out = subprocess.run([sys.executable, os.path.join(ROOT, "scripts/ev.py"), p, str(precio), "--precio", "--residual"],
                              capture_output=True, text=True, timeout=120).stdout
         return json.loads(out)
     except Exception:
@@ -55,7 +55,7 @@ def main():
     posiciones = []
     tir_panel = {p["ticker"]: p.get("tir_esperada") for p in panel.get("posiciones", [])}
     for p in est.get("posiciones", []):
-        d = ev(p["ticker"])
+        d = ev(p["ticker"], p["precio"])
         po = d.get("precio_objetivo") or {}
         precio = p.get("precio")
         base = po.get("base_3a")

@@ -26,7 +26,7 @@ Comprueba la hora real (`TZ=Europe/Madrid date`) y qué ejecución te toca (secc
 | `config/reglas.json` | Reglas acordadas (EV, filtros, venta, tamaño y ampliación, Fase 0, ejecución, benchmarks) |
 | `config/mercados.json` | Bolsas: sufijo Yahoo, divisa, unidad (Londres = GBX), horario, comisiones IBKR Tiered |
 | `config/fiscalidad.json` | Impuestos de transacción (stamp duty, TTF…) y retención de dividendos por país emisor; FX |
-| `ledger/operaciones.csv` | **Solo añadir.** APORTACION, FX, COMPRA, VENTA, DIVIDENDO. Nunca editar ni borrar filas |
+| `ledger/operaciones.csv` | **Solo añadir.** APORTACION, FX (negativo = divisa → euros), COMPRA, VENTA, DIVIDENDO, SPLIT. Nunca editar ni borrar filas |
 | `ledger/ordenes.csv` | Órdenes simuladas y su estado (PENDIENTE/EJECUTADA/CADUCADA/ANULADA) |
 | `ledger/cartera.json` | Derivado: posiciones (lotes FIFO), caja por divisa, valoración, benchmarks |
 | `ledger/historico.csv` | Una fila por día (ejecución de cierre): valor cartera y carteras fantasma |
@@ -39,7 +39,7 @@ Comprueba la hora real (`TZ=Europe/Madrid date`) y qué ejecución te toca (secc
 | `panel/` | Panel web (HTML) que se publica cada noche |
 | `config/prompts/*.md` | Prompt de cada ejecución programada (`config/tareas.json` explica cómo se lanzan) |
 | `scripts/cartera.py` | Motor: precios, libro, órdenes, validación, costes, dividendos, estado, Investing |
-| `scripts/ev.py` | Calculadora de EV/TIR/asimetría y reconciliación del comité (`--precio-hoy` antes de cada orden) |
+| `scripts/ev.py` | Calculadora de EV/TIR/asimetría y reconciliación del comité (`--precio-hoy` antes de cada orden; `--precio-hoy --residual` para decidir ventas) |
 | `scripts/ficha.py` | Ficha de entrada/salida: por qué se compra o se vende y precio objetivo (`orden` la genera sola; sección 4.1) |
 | `scripts/comite_registrar.py` | Escribe los informes del comité en la tesis; `--recalcular` si cambian las reglas |
 | `scripts/test_motor.py` | Pruebas del motor con datos fijos: ejecutar tras cualquier cambio en `scripts/` |
@@ -109,8 +109,13 @@ caben en el tope por compra.
 DN/EBITDA ≤ 3x (financieras CET1 ≥ 12%), sin insolvencia. Fallen angels: pueden fallar solo el de beneficios.
 **Compra:** 4 escenarios a 3 años; TIR ≥ 10% (≥ 12% fuera del euro; antes 15%/17%, cambiado con Ale el 09/11/2026); desastre ≥ −50%; asimetría ≥ 2.
 `python3 scripts/ev.py tesis/X.md` es el juez. Probabilidades y precios se escriben antes y no se retocan.
+**Horizonte de la TIR (acordado con Ale el 21/12/2026):** los escenarios son precios a 3 años desde la `fecha` del bloque ```ev```.
+A precio de hoy, `ev.py` reparte lo que queda entre los años que quedan, quita los dividendos ya pagados y ajusta los splits.
+**La `fecha` solo se cambia al reescribir los escenarios (precios a 3 años desde entonces, con comité), nunca por un retoque de
+texto.** Con `--residual` no se descuenta el coste de la compra, que ya está pagado: es la cifra para la regla del 5% y para
+comparar una posición con su posible sustituta (la sustituta, sin `--residual`). Si le queda menos de un año, `ev.py` avisa.
 **Comité (obligatorio en toda compra, ampliación y venta por tesis rota o rotación):** ver sección 3.1.
-**Venta (solo 4 motivos):** TIR residual < 5% (no se aplica a las 🟡 provisionales en sus primeras 8 semanas: ya tienen
+**Venta (solo 4 motivos):** TIR residual < 5% (`ev.py tesis/X.md --precio-hoy --residual`; no se aplica a las 🟡 provisionales en sus primeras 8 semanas: ya tienen
 su regla de rotación; acordado con Ale el 09/11/2026); tesis rota (AGRESIVA); algo mejor ≥ +10 pp (≥ +5 pp si la
 posición es 🟡 provisional en sus primeras 8 semanas); peso > 15% → recorte al 10% (antes > 10% → 7%; cambiado con Ale el
 14/12/2026). Sin stop-loss.
@@ -130,7 +135,9 @@ sector y 6 por país. Tras la Fase 0: máx. 2 compras nuevas por día. La caja o
 **Grupos de riesgo** (`grupos_de_riesgo` en `reglas.json`, acordado con Ale el 09/11/2026): bancos, seguros, financieras y
 gestoras cuentan como un solo grupo financiero. En la Fase 0 se acepta su peso (8 de 20); después no entra ningún valor
 financiero NUEVO mientras el grupo pese > 30% a coste (`cartera.py orden` lo bloquea). Magna y Linamar comparten riesgo
-(arancel del 01/01/2027): se revisan juntas. **Caja:** `orden` rechaza una compra que no quepa en la caja libre.
+(arancel del 01/01/2027): se revisan juntas. **Caja:** `orden` rechaza una compra que no quepa en la caja libre, mirando divisa a divisa
+(21/12/2026): si faltan euros, vende al ejecutarse las libras u otras divisas necesarias y paga ese cambio. Ya no hace falta
+descartar una compra en euros porque la caja esté en libras.
 
 ### 3.1 Comité de inversión (2 subagentes independientes, en paralelo)
 1. Escribe primero tu tesis completa con escenarios y bloque ```ev```.
@@ -172,6 +179,9 @@ python3 scripts/cartera.py anular O-0007 --motivo "..."
   FX manual: 0,20 pb mín. 2 USD + 0,03% de diferencial. Las divisas sobrantes se quedan como caja en esa divisa.
 - **Nunca** registres operaciones con fecha pasada ni edites `operaciones.csv`. Si una ejecución falló,
   la siguiente retoma y lo anota en el diario.
+- **Splits:** `validar` los detecta y los añade al libro (SPLIT) en cada sesión; anótalo en el diario. No edites los precios de la
+  tesis: `ev.py` los ajusta solo. Si avisa de un ajuste raro (escisión), no se registra: investígalo y cuéntaselo a Ale.
+- **Tipo de cambio:** el del BCE; desde las 16:00 se usa el del día y por la mañana, el del día hábil anterior.
 - Dividendos (`dividendos`): netos de retención en origen; sin IRPF español. Plusvalías se reinvierten íntegras.
 
 ### 4.1 Ficha de entrada y de salida (pedido por Ale el 10/11/2026)

@@ -118,7 +118,7 @@ def tesis(ticker, precio):
             if k in nombre: relatos[k] = {"relato": f.get("Relato", ""), "metrica": next((v for c, v in f.items() if c.lower().startswith("métrica")), "")}
     intro = esc_txt.split("|")[0].strip() if "|" in esc_txt else ""
     try:
-        out = subprocess.run([sys.executable, P("scripts/ev.py"), path, str(precio), "--precio"],
+        out = subprocess.run([sys.executable, P("scripts/ev.py"), path, str(precio), "--precio", "--residual"],
                              capture_output=True, text=True, timeout=120).stdout
         ev = json.loads(out)
     except Exception:
@@ -130,16 +130,16 @@ def tesis(ticker, precio):
     fuente = com if com else pro
     escenarios = []
     for k in ("desastre", "bajista", "base", "alcista"):
-        e = escritos.get(k, {})
+        e = escritos.get(k, {}); hoy = (ev.get("escenarios") or {}).get(k, {})  # hoy: sin dividendos pagados y tras splits
         escenarios.append({"clave": k, "prob_tesis": e.get("prob"), "prob": (fuente.get("probs") or {}).get(k, e.get("prob")),
-                           "precio_3a": e.get("precio_3a"), "dividendos_3a": e.get("dividendos_3a"),
+                           "precio_3a": hoy.get("precio_3a", e.get("precio_3a")), "dividendos_3a": hoy.get("dividendos_3a", e.get("dividendos_3a")),
                            "retorno_3a": (fuente.get("retornos_3a") or {}).get(k), **relatos.get(k, {})})
     return {
         "estado": cab.get("Estado", ""), "isin": cab.get("ISIN", ""), "ultima_revision": cab.get("Última revisión", ""),
         "proximos_resultados": cab.get("Próximos resultados", ""),
         "resumen": resumen, "tesis_md": buscar(sec, "Tesis"), "invalidacion_md": buscar(sec, "Condiciones de invalidación"),
         "escenarios_intro": intro, "escenarios": escenarios,
-        "tir_hoy": com.get("tir_final", pro.get("tir")), "tir_propia_hoy": pro.get("tir"),
+        "horizonte_anos": ev.get("horizonte_anos"), "tir_hoy": com.get("tir_final", pro.get("tir")), "tir_propia_hoy": pro.get("tir"),
         "tir_valorador_neta": com.get("tir_valorador_neta"), "asimetria": fuente.get("asimetria"),
         "prob_desastre_comite": com.get("prob_desastre_usada"), "regla_comite": com.get("regla"),
         "retorno_esperado_3a": pro.get("retorno_esperado_3a"),
@@ -168,7 +168,8 @@ def main():
         "rendimientos": rendimientos(),
         "posiciones": pos,
         "reglas": {"peso_max": reglas.get("peso_max_posicion", 0.15), "max_valores": reglas.get("max_valores", 20),
-                   "tir_euro": umbral.get("tir_min_zona_euro"), "tir_fuera": umbral.get("tir_min_fuera_euro")},
+                   "tir_euro": umbral.get("tir_min_zona_euro"), "tir_fuera": umbral.get("tir_min_fuera_euro"),
+                   "tir_residual_min": reglas.get("venta", {}).get("tir_residual_min")},
     }
     os.makedirs(P("panel/app"), exist_ok=True)
     with open(P("panel/app/datos.json"), "w", encoding="utf-8") as f:

@@ -8,10 +8,16 @@ Lee el bloque ```ev ... ``` (JSON) de una tesis (tesis/<TICKER>.md) o un JSON su
   - si cumple las reglas de compra (config/reglas.json)
   - si la tesis tiene comité: reconciliación con los otros dos análisis
 
-Uso: python3 scripts/ev.py tesis/X.md [--precio P | --precio-hoy] [--ciego]
+Uso: python3 scripts/ev.py tesis/X.md [--precio P | --precio-hoy] [--residual] [--ciego]
   --precio P     recalcula con otro precio de partida (escenarios y probabilidades no se tocan)
   --precio-hoy   igual, con el último precio de Yahoo (obligatorio justo antes de lanzar una orden)
+  --residual     TIR de lo que ya se tiene (para decidir ventas): no descuenta el coste de la compra, que ya está pagado
   --ciego        solo retornos y TIR, sin umbrales ni veredicto (para el agente analista)
+
+Horizonte (acordado con Ale el 21/12/2026): los escenarios son precios a 3 años DESDE la "fecha" del bloque ev. Sin precio,
+se calcula en esa fecha (3 años). Con --precio o --precio-hoy se calcula HOY: quedan 3 años menos lo transcurrido, se quitan
+los dividendos ya pagados y, si ha habido un split, los precios de la tesis se pasan a acciones de ahora. Por eso la "fecha"
+solo se cambia cuando se reescriben los escenarios, nunca por un retoque de texto.
 
 Formato del bloque ev:
 {
@@ -33,6 +39,7 @@ Formato del bloque ev:
 Los dividendos se introducen BRUTOS por acción; se aplica la retención en origen del país.
 """
 import json, os, re, sys
+from datetime import date
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import cartera as C
@@ -43,6 +50,29 @@ def extraer(path):
     if not m: sys.exit("No hay bloque ```ev``` en " + path)
     return json.loads(re.sub(r"\s#.*", "", m.group(1)))
 
+HORIZONTE_MIN = 1.0  # con menos de un año por delante la TIR anual se dispara sin significar nada: toca reescribir la tesis
+
+def anos_restantes(ev, hoy=None):
+    """Años que quedan hasta la fecha de los escenarios (3 años desde la fecha de la tesis)."""
+    n = C.REGLAS["ev"]["horizonte_anos"]
+    if not ev.get("fecha"): return float(n)
+    pasados = ((hoy or C.now().date()) - date.fromisoformat(ev["fecha"])).days / 365.25
+    return min(float(n), n - pasados)
+
+def ajustar(ev, precio, pagados=0.0, factor=1.0, hoy=None, residual=False):
+    """Tesis puesta al día: precio de hoy, años que quedan, sin los dividendos ya pagados (pagados: por acción de ahora) y
+    con los precios en acciones de ahora (factor de split). Escenarios y probabilidades no se tocan."""
+    ev = dict(ev, precio_actual=float(precio), _precio_tesis=float(ev["precio_actual"]) / factor, _residual=residual,
+              _pagados=pagados, _anos=max(HORIZONTE_MIN, anos_restantes(ev, hoy)))
+    ev["escenarios"] = {k: dict(v, precio_3a=v["precio_3a"] / factor if factor != 1 else v["precio_3a"],
+                                dividendos_3a=max(0.0, v.get("dividendos_3a", 0) / factor - pagados))
+                        for k, v in ev["escenarios"].items()}
+    vc = (ev.get("comite") or {}).get("valorador_ciego")
+    if vc and factor != 1:
+        vc = dict(vc, **{k: vc[k] / factor for k in ("precio", "dividendos_esperados_3a") if vc.get(k) is not None})
+        ev["comite"] = dict(ev["comite"], valorador_ciego=vc)
+    return ev
+
 def calcular(ev, prob_desastre_override=None):
     R = C.REGLAS["ev"]; mk = ev["mercado"]; m = C.MERCADOS[mk]
     fuera_euro = m["divisa"] != "EUR"
@@ -50,9 +80,10 @@ def calcular(ev, prob_desastre_override=None):
     # costes de ida y vuelta aproximados sobre una orden de ~500 €
     q = max(1, int(500 / (p0 * C.eur_por(m["unidad_precio"])))) if m.get("lote_minimo", 1) == 1 else m["lote_minimo"]
     ce = C.costes("COMPRA", mk, q, p0, ev["pais"]); cs = C.costes("VENTA", mk, q, p0, ev["pais"])
-    coste_pct = (ce["total"] + cs["total"]) / ce["valor"]
+    residual = ev.get("_residual", False)  # lo que ya se tiene: el coste de compra está pagado y no cuenta para decidir
+    coste_pct = ((0 if residual else ce["total"]) + cs["total"]) / ce["valor"]
     if fuera_euro:
-        fx = C.coste_fx_eur(ce["valor"], m["divisa"]); coste_pct += 2 * (fx["comision_eur"] + fx["diferencial_eur"]) / fx["eur_base"]
+        fx = C.coste_fx_eur(ce["valor"], m["divisa"]); coste_pct += (1 if residual else 2) * (fx["comision_eur"] + fx["diferencial_eur"]) / fx["eur_base"]
     esc = {k: dict(v) for k, v in ev["escenarios"].items()}
     if prob_desastre_override is not None and abs(prob_desastre_override - esc["desastre"]["prob"]) > 1e-9:
         extra = prob_desastre_override - esc["desastre"]["prob"]  # puede ser negativo (media < propia)
@@ -66,7 +97,7 @@ def calcular(ev, prob_desastre_override=None):
     for k, v in esc.items():
         rets[k] = (v["precio_3a"] + v.get("dividendos_3a", 0) * (1 - ret_div)) / p0 - 1 - coste_pct
     er = sum(esc[k]["prob"] * rets[k] for k in esc)
-    tir = (1 + er) ** (1 / R["horizonte_anos"]) - 1 if er > -1 else -1
+    tir = (1 + er) ** (1 / ev.get("_anos", R["horizonte_anos"])) - 1 if er > -1 else -1
     gan = sum(esc[k]["prob"] * rets[k] for k in esc if rets[k] > 0)
     per = -sum(esc[k]["prob"] * rets[k] for k in esc if rets[k] < 0)
     asim = gan / per if per > 0 else float("inf")
@@ -82,18 +113,19 @@ def calcular(ev, prob_desastre_override=None):
             "coste_ida_vuelta_pct": round(coste_pct, 4), "umbral_tir": umbral, "cumple": checks, "compra_ok": all(checks.values()),
             "_div_esperado_bruto": div_esp, "_retencion_div": ret_div}
 
-def tir_neta_valorador(vc, ajust, precio, precio_tesis):
+def tir_neta_valorador(vc, ajust, precio, precio_tesis, pagados=0.0, anos=None):
     """TIR del valorador ciego puesta en las mismas condiciones que la propia (regla del 09/11/2026):
     1) se recalcula al precio de hoy (el valorador la dio BRUTA a su precio: valor final = precio_vc × (1+TIR)^3);
-    2) se restan los costes de ida y vuelta y la retención en origen de los dividendos.
+    2) se restan los costes de ida y vuelta y la retención en origen de los dividendos;
+    3) se quitan los dividendos ya pagados y se reparte entre los años que quedan, igual que la propia (21/12/2026).
     Si el informe no trae los dividendos esperados, se usan los de la tesis propia como aproximación."""
     n = C.REGLAS["ev"]["horizonte_anos"]
     p_vc = float(vc.get("precio") or precio_tesis)
     valor_final = p_vc * (1 + vc["tir"]) ** n
     div = vc.get("dividendos_esperados_3a")
-    if div is None: div = ajust["_div_esperado_bruto"]
-    r = valor_final / precio - 1 - ajust["coste_ida_vuelta_pct"] - ajust["_retencion_div"] * div / precio
-    return (1 + r) ** (1 / n) - 1 if r > -1 else -1
+    div = ajust["_div_esperado_bruto"] if div is None else max(0.0, div - pagados)
+    r = (valor_final - pagados) / precio - 1 - ajust["coste_ida_vuelta_pct"] - ajust["_retencion_div"] * div / precio
+    return (1 + r) ** (1 / (anos or n)) - 1 if r > -1 else -1
 
 def limpio(d): return {k: v for k, v in d.items() if not k.startswith("_")}
 
@@ -108,13 +140,24 @@ def precio_objetivo(ev, probs, p0):
             "esperado_3a": round(esp, 2), "potencial_esperado": round(esp / p0 - 1, 4), "dividendos_esperados_3a": round(div, 2),
             "rango_3a": [esc["desastre"]["precio_3a"], esc["alcista"]["precio_3a"]]}
 
-def evaluar(ev, precio=None):
-    """Evaluación completa de una tesis. precio: precio de partida alternativo (p. ej. el de hoy)."""
-    precio_tesis = float(ev["precio_actual"])
-    if precio is not None: ev = dict(ev, precio_actual=float(precio))
+def evaluar_hoy(ev, precio, residual=False):
+    """evaluar() a día de hoy, con los dividendos pagados y los splits que haya habido desde la fecha de la tesis (Yahoo)."""
+    pagados, factor = C.eventos_desde(ev["ticker"], ev["fecha"]) if ev.get("fecha") else (0.0, 1.0)
+    return evaluar(ev, precio, pagados=pagados, factor=factor, residual=residual)
+
+def evaluar(ev, precio=None, pagados=0.0, factor=1.0, hoy=None, residual=False):
+    """Evaluación completa de una tesis. Sin precio: tal como se escribió, a 3 años. Con precio: a día de hoy (ver ajustar);
+    para que cuente también los dividendos pagados y los splits, usa evaluar_hoy."""
+    ev = ajustar(ev, precio, pagados, factor, hoy, residual) if precio is not None else dict(ev)
+    precio_tesis = float(ev.get("_precio_tesis", ev["precio_actual"]))
     p0 = float(ev["precio_actual"])
     propio = calcular(ev)
-    out = {"ticker": ev["ticker"], "precio_usado": p0, "precio_tesis": precio_tesis, "propio": limpio(propio)}
+    out = {"ticker": ev["ticker"], "precio_usado": p0, "precio_tesis": precio_tesis,
+           "horizonte_anos": round(ev.get("_anos", C.REGLAS["ev"]["horizonte_anos"]), 2), "propio": limpio(propio)}
+    if precio is not None and anos_restantes(ev, hoy) < HORIZONTE_MIN:
+        out["aviso"] = "A la tesis le queda menos de un año: reescribe los escenarios antes de decidir con esta TIR."
+    if pagados: out["dividendos_ya_pagados"] = round(pagados, 4)
+    if factor != 1: out["factor_split"] = factor
     com = ev.get("comite") or {}
     vc = com.get("valorador_ciego") or {}; bj = com.get("bajista") or {}
     if vc.get("tir") is not None or vc.get("prob_desastre") is not None or bj.get("prob_desastre") is not None:
@@ -126,7 +169,7 @@ def evaluar(ev, precio=None):
         tir_vc = vc.get("tir"); tir_vc_neta = None
         if tir_vc is None: tir_final = ajust["tir"]; regla = "sin valorador ciego"
         else:
-            tir_vc_neta = tir_neta_valorador(vc, ajust, p0, precio_tesis) if RC.get("tir_valorador_neta", False) else tir_vc
+            tir_vc_neta = tir_neta_valorador(vc, ajust, p0, precio_tesis, pagados, ev.get("_anos")) if RC.get("tir_valorador_neta", False) else tir_vc
             baja, media = min(ajust["tir"], tir_vc_neta), (ajust["tir"] + tir_vc_neta) / 2
             tope = RC.get("tope_sobre_la_mas_baja_pp")
             if abs(ajust["tir"] - tir_vc_neta) < 0.05: tir_final = media; regla = "diferencia < 5 pp → media"
@@ -142,6 +185,12 @@ def evaluar(ev, precio=None):
                          "tir_valorador_neta": round(tir_vc_neta, 4) if tir_vc_neta is not None else None,
                          "tir_final": round(tir_final, 4), "regla": regla, "cumple": checks, "compra_ok": all(checks.values()),
                          "asimetria": ajust["asimetria"], "retornos_3a": ajust["retornos_3a"], "probs": ajust["probs"]}
+    out["escenarios"] = {k: {x: round(v.get(x, 0), 4) for x in ("precio_3a", "dividendos_3a")} for k, v in ev["escenarios"].items()}
+    if residual:
+        t = out["comite"]["tir_final"] if "comite" in out else propio["tir"]; minimo = C.REGLAS["venta"]["tir_residual_min"]
+        out["residual"] = {"tir": t, "minimo": minimo, "por_debajo": t < minimo,
+                           "nota": "La venta por TIR residual no se aplica a las provisionales en sus primeras 8 semanas. "
+                                   "Los umbrales de «cumple» son los de compra: aquí no cuentan."}
     out["precio_objetivo"] = precio_objetivo(ev, (out.get("comite") or out["propio"])["probs"], p0)
     return out
 
@@ -153,7 +202,9 @@ def main():
     precio = None
     if "--precio-hoy" in flags: precio = C.cotizacion(ev["ticker"])["precio"]
     elif "--precio" in flags: precio = float(args[1])
-    out = evaluar(ev, precio)
+    residual = "--residual" in flags
+    if residual and precio is None: sys.exit("--residual necesita --precio-hoy o --precio P")
+    out = evaluar(ev) if precio is None else evaluar_hoy(ev, precio, residual)
     if "--ciego" in flags:
         pr = out["propio"]
         out = {"ticker": out["ticker"], "retornos_3a": pr["retornos_3a"], "probs": pr["probs"],

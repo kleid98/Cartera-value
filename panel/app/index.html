@@ -273,7 +273,7 @@ function ficha(tk) {
       <div><b>${px(p.precio, u)}</b><span>Precio hoy (compra ${px(p.precio_medio, u)})</span></div>
       <div><b class="${cls(p.pyg_eur)}">${p.pyg_eur >= 0 ? '+' : ''}${eur(p.pyg_eur)}</b><span>PyG ${pct(p.pyg_pct, 1)} · ${p.cantidad} acciones</span></div>
       <div><b>${pct(p.peso, 1, false)}</b><span>Peso · ${eur(p.valor_eur, 0)}</span></div>
-      <div><b class="${t.tir_hoy >= umbral ? 'up' : ''}">${pct(t.tir_hoy, 1, false)}</b><span>TIR anual esperada al precio de hoy (umbral ${pct(umbral, 0, false)})</span></div>
+      <div><b class="${t.tir_hoy >= umbral ? 'up' : ''}">${pct(t.tir_hoy, 1, false)}</b><span>TIR anual que queda (comprar: desde ${pct(umbral, 0, false)}; vender: menos del ${pct(D.reglas.tir_residual_min ?? 0.05, 0, false)})</span></div>
     </div>
     <div class="big"><span class="sub" style="margin:0">Precio objetivo a 3 años (escenario base)</span><br><b>${px(o.base_3a, u)}</b> <span class="${cls(o.potencial_base)}" style="font-weight:800;font-size:20px">${pct(o.potencial_base, 0)}</span>
       <p class="sub" style="margin:6px 0 0">Media ponderada de los 4 escenarios: ${px(o.esperado_3a, u)} (${pct(o.potencial_esperado, 0)}) más ${px(o.dividendos_esperados_3a, u)} de dividendos. Rango: ${px(o.rango_3a?.[0], u)} a ${px(o.rango_3a?.[1], u)}.</p>

@@ -49,9 +49,9 @@ def pct(x, dec=1):
     s = C.fmt_num(abs(x) * 100, dec) + "%"
     return ("+" if x >= 0 else "−") + s
 
-def _leer(path, precio):
+def _leer(path, precio, residual=False):
     txt = open(path, encoding="utf-8").read()
-    r = E.evaluar(E.extraer(path), precio)
+    ev = E.extraer(path); r = E.evaluar(ev) if precio is None else E.evaluar_hoy(ev, precio, residual)
     nombre = re.match(r"# (.+?) \(", txt).group(1).strip()
     return txt, r, nombre
 
@@ -72,7 +72,7 @@ def ficha_compra(path, precio=None):
              f"central. Ponderando los cuatro escenarios sale {px(po['esperado_3a'], u)} ({pct(po['potencial_esperado'])}), más unos "
              f"{px(po['dividendos_esperados_3a'], u)} de dividendos brutos por acción.")
     L += ["", "| Escenario | Probabilidad | Precio a 3 años | Retorno total* |", "|---|---|---|---|"]
-    esc = E.extraer(path)["escenarios"]
+    esc = r["escenarios"]
     for k, et in ESC:
         L.append(f"| {et} | {c['probs'][k] * 100:.0f}% | {px(esc[k]['precio_3a'], u)} | {pct(c['retornos_3a'][k])} |")
     L += ["", "*Con dividendos netos de retención y costes de compra y venta, en los 3 años.", ""]
@@ -84,20 +84,21 @@ def ficha_compra(path, precio=None):
 
 def ficha_venta(path, motivo, precio=None, ops=None):
     """Ficha de salida. Usa el libro (precio medio de compra) y, si existe, lo que se predijo al comprar."""
-    txt, r, nombre = _leer(path, precio)
+    txt, r, nombre = _leer(path, precio, residual=precio is not None)
     res = resumen(txt) or {}; po = r["precio_objetivo"]; u = po["unidad"]; p0 = r["precio_usado"]; t = r["ticker"]
     c = r.get("comite") or r["propio"]; tir = c.get("tir_final", c.get("tir"))
     L = [f"#### 🔴 Salida · {nombre} ({t})", f"- **Por qué vendo:** {motivo}"]
-    compras = [o for o in (ops if ops is not None else C.operaciones()) if o["tipo"] == "COMPRA" and o["ticker"] == t]
+    ops = ops if ops is not None else C.operaciones()
+    compras = [o for o in ops if o["tipo"] == "COMPRA" and o["ticker"] == t]
     if compras:
-        q = sum(float(o["cantidad"]) for o in compras); pm = sum(float(o["precio"]) * float(o["cantidad"]) for o in compras) / q
+        q = sum(float(o["cantidad"]) * C.factor_split(t, o["fecha_hora"], ops) for o in compras); pm = sum(float(o["precio"]) * float(o["cantidad"]) for o in compras) / q
         f0 = compras[0]["fecha_hora"][:10]; f0 = f"{f0[8:10]}/{f0[5:7]}/{f0[:4]}"
         L.append(f"- **Resultado:** comprada a {px(pm, u)} de media (primera compra el {f0}) y vendida a {px(p0, u)}: "
                  f"{pct(p0 / pm - 1)} en precio. Sin dividendos, costes ni divisa: la cifra exacta en euros está en el ledger.")
     pred = [p for p in C.read_csv("ledger/predicciones.csv", C.PRED_F) if p["ticker"] == t] if os.path.exists(C.P("ledger/predicciones.csv")) else []
     if pred:
         p = pred[-1]; tc = p.get("tir_comite") or p.get("tir_propia")
-        L.append(f"- **Qué esperaba al comprar:** objetivo de {px(p['precio_3a_base'], u)} a 3 años y una TIR del "
+        L.append(f"- **Qué esperaba al comprar:** objetivo de {px(float(p['precio_3a_base']) / C.factor_split(t, p['fecha'], ops), u)} a 3 años y una TIR del "
                  f"{C.fmt_num(float(tc) * 100, 1)}% anual." + (f" La idea era: {res['Qué espero']}" if res.get("Qué espero") else ""))
     elif res.get("Qué espero"):
         L.append(f"- **Qué esperaba al comprar:** {res['Qué espero']}")

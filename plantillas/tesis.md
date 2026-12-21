@@ -38,6 +38,7 @@ Hechos concretos y verificables que, si ocurren, obligan a vender sin mirar el p
 | ⚖️ Base | | | | | |
 | 🚀 Alcista | | | | | |
 
+<!-- "fecha" = día en que se escriben estos precios a 3 años. Cámbiala solo si reescribes los escenarios. -->
 ```ev
 {
   "ticker": "", "mercado": "", "pais": "", "precio_actual": 0, "fecha": "",

@@ -6,9 +6,9 @@
 Comprueban costes, saltos de precio, validación de órdenes, lotes FIFO, control de caja, la calculadora de EV,
 la reconciliación del comité y el registro de una compra de principio a fin. Si algo falla, no se sube el cambio.
 """
-import copy, os, shutil, sys, tempfile, unittest, warnings
+import contextlib, copy, io, os, shutil, sys, tempfile, unittest, warnings
 warnings.simplefilter("ignore", ResourceWarning)
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import cartera as C, ev as E, comite_registrar as R
@@ -31,6 +31,8 @@ EV = {"ticker": "PRU.PA", "mercado": "PARIS", "pais": "FR", "precio_actual": 100
 class Motor(unittest.TestCase):
     def setUp(self):
         C._FX = dict(FX)
+        real = C.eventos_desde; self.addCleanup(setattr, C, "eventos_desde", real)
+        C.eventos_desde = lambda ticker, dia: (0.0, 1.0)      # sin red: ni dividendos ni splits desde la tesis
 
     def test_costes(self):
         c = C.costes("COMPRA", "PARIS", 5, 100.0, "FR")       # 500 €: mínimo 1,25 + 1 pb + TTF 0,4%
@@ -89,8 +91,84 @@ class Motor(unittest.TestCase):
         pend = [{"estado": "PENDIENTE", "lado": "COMPRA", "mercado": "PARIS", "cantidad": "5", "limite": "100", "pais_emisor": "FR"},
                 {"estado": "CADUCADA", "lado": "COMPRA", "mercado": "PARIS", "cantidad": "5", "limite": "100", "pais_emisor": "FR"}]
         self.assertAlmostEqual(C.caja_libre_eur(pend, ops), 1000 - 503.3)
-        self.assertAlmostEqual(C.coste_compra_eur("LONDRES", 100, 500.0, "GB"),
-                               503.55 / 0.85 + 2 / 1.10 + 503.55 / 0.85 * 0.0003, places=6)
+
+    def test_financiar(self):
+        """Fallo del 21/12/2026: el control sumaba todas las divisas y una compra en euros podía dejar los euros en negativo."""
+        caja = {"EUR": 244.52, "GBP": 508.66, "CAD": 2.45}
+        cambios, fin, faltan = C.financiar(caja, "EUR", 501.30)                      # faltan 256,78 € → se venden libras
+        self.assertEqual(faltan, 0.0); self.assertEqual([c[0] for c in cambios], ["GBP"])
+        self.assertTrue(0 <= fin["EUR"] < 0.05); self.assertAlmostEqual(-cambios[0][2], 256.78, delta=0.05)
+        self.assertAlmostEqual(-cambios[0][1], (256.78 + 2 / 1.10) / (1 - 0.0003) * 0.85, delta=0.05)   # paga diferencial y comisión
+        self.assertEqual(caja["EUR"], 244.52)                                        # no toca la caja de entrada
+        cambios, fin, faltan = C.financiar(caja, "GBP", 503.55)                      # hay libras: ningún cambio
+        self.assertEqual((cambios, faltan), ([], 0.0)); self.assertAlmostEqual(fin["GBP"], 5.11)
+        cambios, fin, faltan = C.financiar({"EUR": 1000.0}, "GBP", 503.55)           # caso de siempre: euros → libras
+        self.assertAlmostEqual(1000 - fin["EUR"], 503.55 / 0.85 * 1.0003 + 2 / 1.10, delta=0.01); self.assertEqual(faltan, 0.0)
+        cambios, fin, faltan = C.financiar({"EUR": 10.0, "GBP": 400.0}, "CAD", 600.0)  # libras → euros → dólares canadienses
+        self.assertEqual([c[0] for c in cambios], ["GBP", "CAD"]); self.assertEqual(faltan, 0.0)
+        self.assertAlmostEqual(fin["CAD"], 0, places=6); self.assertGreaterEqual(fin["EUR"], -0.005)
+        self.assertGreater(C.financiar(caja, "EUR", 1000)[2], 100)                   # no llega ni vendiéndolo todo
+        self.assertGreater(C.financiar({"EUR": 100.0, "CAD": 2.45}, "EUR", 101.0)[2], 0.9)   # 2,45 CAD no pagan la comisión
+        # el total parecía bastar, pero el coste del cambio no cabe: antes pasaba
+        self.assertGreater(C.financiar({"EUR": 0.0, "GBP": 425.0}, "EUR", 499.0)[2], 0.5)
+        # dos órdenes: la pendiente ya se ha comido las libras
+        ops = [op(1, "APORTACION", importe_divisa=300, importe_eur=300), op(2, "APORTACION", divisa="GBP", importe_divisa=430, importe_eur=500)]
+        pend = [{"estado": "PENDIENTE", "lado": "COMPRA", "mercado": "PARIS", "cantidad": "5", "limite": "100", "pais_emisor": "FR"}]
+        self.assertGreater(C.financiar(C.caja_tras_pendientes(pend, ops), "EUR", 503.3)[2], 100)
+
+    def test_ejecucion_en_euros_con_libras(self):
+        tmp = tempfile.mkdtemp(); raiz = C.ROOT
+        try:
+            os.makedirs(os.path.join(tmp, "ledger")); C.ROOT = tmp
+            for i, (d, v) in enumerate((("EUR", 244.52), ("GBP", 508.66)), 1):
+                C.append_csv("ledger/operaciones.csv", C.OP_F, op(i, "APORTACION", divisa=d, importe_divisa=v, importe_eur=v))
+            o = {"id": "O-1", "lado": "COMPRA", "ticker": "PRU.DE", "nombre": "P", "isin": "", "mercado": "XETRA", "pais_emisor": "DE",
+                 "sector": "X", "cantidad": "5", "provisional": "N", "motivo": "prueba", "tesis": "tesis/no.md"}
+            with contextlib.redirect_stderr(io.StringIO()):
+                nuevas = C.registrar_ejecucion(o, 100.0, datetime(2026, 12, 22, 10, 0, tzinfo=C.MAD))
+            self.assertEqual([n["tipo"] for n in nuevas], ["FX", "COMPRA"]); self.assertLess(nuevas[0]["importe_divisa"], 0)
+            _, caja, _, _ = C.derivar()
+            self.assertTrue(-0.005 <= caja.get("EUR", 0) < 0.05, caja); self.assertGreater(caja["GBP"], 280)
+        finally:
+            C.ROOT = raiz; shutil.rmtree(tmp)
+
+    def test_splits(self):
+        base = [op(1, "APORTACION", importe_divisa=2000, importe_eur=2000),
+                op(2, "COMPRA", ticker="AAA.PA", cantidad=10, precio=50, importe_divisa=500, costes_total_divisa=3, importe_eur=503)]
+        lotes, caja, _, real = C.derivar(base + [op(3, "SPLIT", ticker="AAA.PA", cantidad=4)])      # 4:1
+        l = lotes["AAA.PA"][0]
+        self.assertEqual((l["cantidad"], l["precio"], l["coste_eur"]), (40, 12.5, 503.0)); self.assertAlmostEqual(caja["EUR"], 1497)
+        self.assertEqual(real, {}); self.assertEqual(C.factor_split("AAA.PA", "2026-11-17 10:00:00", base + [op(3, "SPLIT", ticker="AAA.PA", cantidad=4)]), 4)
+        lotes, caja, _, real = C.derivar(base + [op(3, "SPLIT", ticker="AAA.PA", cantidad=0.25, importe_divisa=100, importe_eur=100)])  # 1:4
+        l = lotes["AAA.PA"][0]                                                       # 2,5 acciones → 2 y media acción en efectivo (100 €)
+        self.assertAlmostEqual(l["cantidad"], 2); self.assertAlmostEqual(l["coste_eur"], 503 * 0.8); self.assertAlmostEqual(caja["EUR"], 1597)
+        self.assertAlmostEqual(real["AAA.PA"], 100 - 503 * 0.2)
+        # lo comprado después del split no se multiplica, aunque en el libro vaya delante
+        lotes, _, _, _ = C.derivar(base + [op(5, "COMPRA", ticker="AAA.PA", cantidad=30, precio=12.5, importe_divisa=375, importe_eur=375),
+                                           op(4, "SPLIT", ticker="AAA.PA", cantidad=4)])
+        self.assertEqual([x["cantidad"] for x in lotes["AAA.PA"]], [40, 30])
+        # detección con una respuesta de Yahoo; una segunda pasada no lo repite y una escisión (1253:1000) no se registra
+        ts = lambda d: datetime(2026, 12, d, 9, 0, tzinfo=C.MAD).timestamp()
+        ch = {"meta": {}, "timestamp": [ts(9), ts(10)], "indicators": {"quote": [{"close": [12.0, 12.4]}]},
+              "events": {"splits": {"1": {"date": ts(10), "numerator": 4.0, "denominator": 1.0}, "2": {"date": ts(11), "numerator": 1253.0, "denominator": 1000.0}}}}
+        tmp = tempfile.mkdtemp(); raiz = C.ROOT
+        try:
+            os.makedirs(os.path.join(tmp, "ledger")); C.ROOT = tmp
+            for o in base: C.append_csv("ledger/operaciones.csv", C.OP_F, o)
+            avisos = C.registrar_splits({"AAA.PA": ch})
+            self.assertTrue(any("10 → 40" in x for x in avisos)); self.assertTrue(any("escisión" in x for x in avisos))
+            C.registrar_splits({"AAA.PA": ch}); ops = C.operaciones()
+            self.assertEqual([o["tipo"] for o in ops], ["APORTACION", "COMPRA", "SPLIT"])
+            self.assertEqual(C.derivar(ops)[0]["AAA.PA"][0]["cantidad"], 40)
+        finally:
+            C.ROOT = raiz; shutil.rmtree(tmp)
+
+    def test_fx_caducado(self):
+        t = lambda d, h: datetime(2026, 12, d, h, 5, tzinfo=C.MAD)
+        self.assertFalse(C.fx_caducado({"_fecha": "2026-12-18"}, t(21, 9)))           # por la mañana aún no hay otro
+        self.assertTrue(C.fx_caducado({"_fecha": "2026-12-18"}, t(21, 23)))           # en el cierre sí: hay que pedir el de hoy
+        self.assertFalse(C.fx_caducado({"_fecha": "2026-12-21"}, t(21, 23)))
+        self.assertFalse(C.fx_caducado({"_fecha": "2026-12-18"}, t(20, 18)))          # domingo
 
     def test_tamano_compra(self):
         # Regla del 14/12/2026: ~500 € mínimo (acciones enteras, desde el 90%), se puede comprar más; tope 15% por posición
@@ -126,6 +204,30 @@ class Motor(unittest.TestCase):
         self.assertEqual(po["base_3a"], EV["escenarios"]["base"]["precio_3a"])
         self.assertAlmostEqual(po["esperado_3a"], sum(v["prob"] * v["precio_3a"] for v in EV["escenarios"].values()), places=2)
         self.assertAlmostEqual(E.evaluar(EV, 110.0)["precio_objetivo"]["potencial_base"], po["base_3a"] / 110 - 1, places=4)
+
+    def test_horizonte_y_residual(self):
+        """Fallo del 21/12/2026: la TIR repartía siempre entre 3 años y, para vender, descontaba una compra ya pagada."""
+        ev = copy.deepcopy(EV); ev["comite"] = {"valorador_ciego": {"tir": 0.10, "prob_desastre": 0.10, "precio": 100.0}, "bajista": {"prob_desastre": 0.10, "veto": False}}
+        d0 = date(2026, 11, 9); orig = copy.deepcopy(ev)
+        hoy = E.evaluar(ev, 100.0, hoy=d0)                                          # el mismo día: igual que la tesis
+        self.assertEqual(hoy["propio"]["tir"], E.evaluar(ev)["propio"]["tir"]); self.assertEqual(hoy["horizonte_anos"], 3.0)
+        un = E.evaluar(ev, 100.0, hoy=date(2027, 11, 9)); er = un["propio"]["retorno_esperado_3a"]
+        self.assertAlmostEqual(un["propio"]["tir"], (1 + er) ** (1 / 2) - 1, places=3)   # quedan 2 años
+        self.assertGreater(un["comite"]["tir_valorador_neta"], hoy["comite"]["tir_valorador_neta"])
+        self.assertEqual(E.evaluar(ev, 100.0, hoy=date(2030, 1, 1))["horizonte_anos"], 1.0)   # nunca menos de un año, y avisa
+        self.assertIn("aviso", E.evaluar(ev, 100.0, hoy=date(2030, 1, 1)))
+        # dividendos ya pagados: salen de los cuatro escenarios y del valorador
+        pag = E.evaluar(ev, 100.0, pagados=4.0, hoy=d0)
+        self.assertAlmostEqual(pag["propio"]["retorno_esperado_3a"], hoy["propio"]["retorno_esperado_3a"] - 0.04 * 0.872, places=3)
+        self.assertLess(pag["comite"]["tir_valorador_neta"], hoy["comite"]["tir_valorador_neta"])
+        # split 4:1 con el precio a la cuarta parte: nada cambia salvo el redondeo de costes
+        sp = E.evaluar(ev, 25.0, factor=4.0, hoy=d0)
+        self.assertAlmostEqual(sp["comite"]["tir_final"], hoy["comite"]["tir_final"], places=3); self.assertEqual(sp["precio_objetivo"]["base_3a"], 32.5)
+        # residual: solo cuenta el coste de vender
+        res = E.evaluar(ev, 100.0, hoy=d0, residual=True)
+        self.assertAlmostEqual(res["propio"]["coste_ida_vuelta_pct"], 1.3 / 500, places=4); self.assertGreater(res["residual"]["tir"], hoy["comite"]["tir_final"])
+        self.assertTrue(E.evaluar(ev, 140.0, hoy=d0, residual=True)["residual"]["por_debajo"])
+        self.assertEqual(ev, orig)                                                  # la tesis no se modifica
 
     def test_reconciliacion(self):
         ev = copy.deepcopy(EV); propia = E.calcular(EV)

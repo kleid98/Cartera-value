@@ -12,11 +12,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import cartera as C
 
-def tir_tesis(ticker):
+def tir_tesis(ticker, precio):
+    """TIR que le queda a la posición al precio de hoy (la misma cifra que la app y que la regla de venta)."""
     p = os.path.join(ROOT, "tesis", f"{ticker}.md")
     if not os.path.exists(p): return None
     try:
-        out = subprocess.run([sys.executable, os.path.join(ROOT, "scripts/ev.py"), p], capture_output=True, text=True, timeout=120).stdout
+        out = subprocess.run([sys.executable, os.path.join(ROOT, "scripts/ev.py"), p, str(precio), "--precio", "--residual"], capture_output=True, text=True, timeout=120).stdout
         d = json.loads(out)
         return (d.get("comite") or {}).get("tir_final", d["propio"]["tir"])
     except Exception:
@@ -51,7 +52,7 @@ def main():
         posiciones.append({"ticker": p["ticker"], "nombre": p["nombre"], "mercado": p["mercado"], "pais": p["pais"], "sector": p["sector"],
                            "estado": "Provisional" if p["provisional"] else "Definitiva", "cantidad": p["cantidad"],
                            "coste_eur": p["coste_eur"], "valor_eur": p["valor_eur"], "pyg_eur": p["pyg_eur"], "pyg_pct": p["pyg_pct"],
-                           "var_dia_pct": p.get("var_dia_pct"), "peso": p["peso"], "tir_esperada": tir_tesis(p["ticker"])})
+                           "var_dia_pct": p.get("var_dia_pct"), "peso": p["peso"], "tir_esperada": tir_tesis(p["ticker"], p["precio"])})
     operaciones = [{"id": o["id"], "fecha": o["fecha_hora"], "tipo": o["tipo"], "nombre": o["nombre"] or ("Divisa " + o["divisa"] if o["tipo"] == "FX" else "Capital inicial"),
                     "ticker": o["ticker"], "cantidad": float(o["cantidad"]) if o["cantidad"] else None,
                     "precio": float(o["precio"]) if o["precio"] else None, "unidad": o["unidad_precio"],
