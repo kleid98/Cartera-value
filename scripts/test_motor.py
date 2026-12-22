@@ -227,6 +227,10 @@ class Motor(unittest.TestCase):
         res = E.evaluar(ev, 100.0, hoy=d0, residual=True)
         self.assertAlmostEqual(res["propio"]["coste_ida_vuelta_pct"], 1.3 / 500, places=4); self.assertGreater(res["residual"]["tir"], hoy["comite"]["tir_final"])
         self.assertTrue(E.evaluar(ev, 140.0, hoy=d0, residual=True)["residual"]["por_debajo"])
+        # 22/12/2026: entre 0% y 5% hace falta sustituta; por debajo de 0% se vende sin ella
+        flojo, malo = (E.evaluar(ev, p, hoy=d0, residual=True)["residual"] for p in (115.0, 140.0))
+        self.assertTrue(0 < flojo["tir"] < 0.05); self.assertTrue(flojo["por_debajo"]); self.assertFalse(flojo["vender_sin_sustituta"])
+        self.assertLess(malo["tir"], 0); self.assertTrue(malo["vender_sin_sustituta"])
         self.assertEqual(ev, orig)                                                  # la tesis no se modifica
 
     def test_reconciliacion(self):

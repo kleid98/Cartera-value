@@ -115,18 +115,22 @@ A precio de hoy, `ev.py` reparte lo que queda entre los años que quedan, quita 
 texto.** Con `--residual` no se descuenta el coste de la compra, que ya está pagado: es la cifra para la regla del 5% y para
 comparar una posición con su posible sustituta (la sustituta, sin `--residual`). Si le queda menos de un año, `ev.py` avisa.
 **Comité (obligatorio en toda compra, ampliación y venta por tesis rota o rotación):** ver sección 3.1.
-**Venta (solo 4 motivos):** TIR residual < 5% **y con sustituta** (ver abajo; `ev.py tesis/X.md --precio-hoy --residual`; no se aplica a las 🟡 provisionales en sus primeras 8 semanas: ya tienen
+**Venta (solo 4 motivos):** TIR residual < 5% **y con sustituta**, o negativa (ver abajo; `ev.py tesis/X.md --precio-hoy --residual`; no se aplica a las 🟡 provisionales en sus primeras 8 semanas: ya tienen
 su regla de rotación; acordado con Ale el 09/11/2026); tesis rota (AGRESIVA); algo mejor ≥ +10 pp (≥ +5 pp si la
 posición es 🟡 provisional en sus primeras 8 semanas); peso > 15% → recorte al 10% (antes > 10% → 7%; cambiado con Ale el
 14/12/2026). Sin stop-loss.
 **TIR residual < 5%: solo con sustituta (acordado con Ale el 21/12/2026).** Que a un valor le quede menos del 5% ya no basta para
-venderlo: no se vende para dejar el dinero parado ni para pasarlo a un ETF.
+venderlo: mientras quede algo de rentabilidad (0–5%), no se vende para dejar el dinero parado ni para pasarlo a un ETF.
 - **Sustituta** = una compra (valor nuevo o ampliación) con comité que cumple TODAS las reglas de compra al precio del día
   (`ev.py --precio-hoy`), incluidos grupo financiero, 15% por posición y 20 valores.
 - Primero se usa la caja libre y el hueco que haya. Solo si falta dinero o hueco se vende, empezando por la **TIR residual más
   baja** y solo las posiciones necesarias para pagar esa compra. Venta PASIVA; la compra se lanza cuando la venta se ha ejecutado,
   volviendo a comprobar la sustituta a ese precio. Si ya no cumple, no se compra y se anota.
-- En el motivo de la venta, di qué valor la sustituye y las dos TIR. En el informe semanal, lista las que están por debajo del 5%.
+- **Excepción (acordada con Ale el 22/12/2026): TIR residual negativa (< 0%) → se vende aunque no haya sustituta**, porque la caja al
+  menos no pierde. Vale para cualquier posición, también las 🟡 en sus primeras 8 semanas. Venta PASIVA de toda la posición; el
+  dinero queda en caja. `ev.py --residual` lo dice en `vender_sin_sustituta`. Antes de vender, comprueba que el precio es
+  correcto y que no hay noticia que obligue a revisar la tesis.
+- En el motivo de la venta, di qué valor la sustituye (o que la TIR es negativa) y las dos TIR. En el informe semanal, lista las que están por debajo del 5%.
 - Tesis rota, rotación (+10 pp / +5 pp) y recorte por peso no cambian: la tesis rota se vende en el momento, haya o no sustituta.
 **Tamaño y sobreponderar (acordado con Ale el 14/12/2026; sustituye a las reglas de recompra y al tope de 750 €/acción):**
 - Cada compra es de **~500 € como mínimo** (por las comisiones; acciones enteras, `orden` admite desde 450 € y, si a la baja
