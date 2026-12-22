@@ -1,15 +1,15 @@
 {
- "actualizado": "2026-12-21 23:08:47",
- "valor_total_eur": 10084.01,
- "invertido_eur": 9229.81,
- "caja_eur": 854.2,
+ "actualizado": "2026-12-22 16:04:52",
+ "valor_total_eur": 10195.41,
+ "invertido_eur": 9341.9,
+ "caja_eur": 853.51,
  "caja_por_divisa": {
   "EUR": 244.52,
   "GBP": 508.66,
   "CAD": 2.45
  },
  "aportado_eur": 10000.0,
- "rentabilidad": 0.0084,
+ "rentabilidad": 0.01954,
  "n_posiciones": 19,
  "posiciones": [
   {
@@ -20,13 +20,13 @@
    "pais": "DE",
    "cantidad": 20.0,
    "precio_medio": 24.56,
-   "precio": 27.08,
+   "precio": 27.6,
    "unidad_precio": "EUR",
    "coste_eur": 492.5,
-   "valor_eur": 541.6,
-   "pyg_eur": 49.1,
-   "pyg_pct": 0.0997,
-   "var_dia_pct": -0.0146,
+   "valor_eur": 552.0,
+   "pyg_eur": 59.5,
+   "pyg_pct": 0.1208,
+   "var_dia_pct": 0.0192,
    "provisional": true,
    "lotes": [
     {
@@ -39,7 +39,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0537
+   "peso": 0.0541
   },
   {
    "ticker": "SCR.PA",
@@ -49,13 +49,13 @@
    "pais": "FR",
    "cantidad": 14.0,
    "precio_medio": 35.48,
-   "precio": 38.3,
+   "precio": 38.92,
    "unidad_precio": "EUR",
    "coste_eur": 500.01,
-   "valor_eur": 536.2,
-   "pyg_eur": 36.19,
-   "pyg_pct": 0.0724,
-   "var_dia_pct": 0.0047,
+   "valor_eur": 544.88,
+   "pyg_eur": 44.87,
+   "pyg_pct": 0.0897,
+   "var_dia_pct": 0.0162,
    "provisional": true,
    "lotes": [
     {
@@ -68,65 +68,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0532
-  },
-  {
-   "ticker": "LNR.TO",
-   "nombre": "Linamar Corporation",
-   "mercado": "TORONTO",
-   "sector": "Automóvil",
-   "pais": "CA",
-   "cantidad": 9.0,
-   "precio_medio": 85.4,
-   "precio": 90.04,
-   "unidad_precio": "CAD",
-   "coste_eur": 489.18,
-   "valor_eur": 524.4,
-   "pyg_eur": 35.22,
-   "pyg_pct": 0.072,
-   "var_dia_pct": 0.0267,
-   "provisional": true,
-   "lotes": [
-    {
-     "op": "T-0026",
-     "fecha": "2026-11-17 16:11:00",
-     "cantidad": 9.0,
-     "precio": 85.4,
-     "coste_eur": 489.18,
-     "provisional": "S"
-    }
-   ],
-   "dividendos_y_realizado_eur": 1.56,
-   "peso": 0.052
-  },
-  {
-   "ticker": "EN.PA",
-   "nombre": "Bouygues",
-   "mercado": "PARIS",
-   "sector": "Construcción",
-   "pais": "FR",
-   "cantidad": 11.0,
-   "precio_medio": 44.48,
-   "precio": 47.04,
-   "unidad_precio": "EUR",
-   "coste_eur": 492.54,
-   "valor_eur": 517.44,
-   "pyg_eur": 24.9,
-   "pyg_pct": 0.0506,
-   "var_dia_pct": 0.0043,
-   "provisional": true,
-   "lotes": [
-    {
-     "op": "T-0020",
-     "fecha": "2026-11-16 09:43:00",
-     "cantidad": 11.0,
-     "precio": 44.48,
-     "coste_eur": 492.54,
-     "provisional": "S"
-    }
-   ],
-   "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0513
+   "peso": 0.0534
   },
   {
    "ticker": "AYV.PA",
@@ -136,13 +78,13 @@
    "pais": "FR",
    "cantidad": 51.0,
    "precio_medio": 9.74,
-   "precio": 10.11,
+   "precio": 10.45,
    "unidad_precio": "EUR",
    "coste_eur": 500.03,
-   "valor_eur": 515.61,
-   "pyg_eur": 15.58,
-   "pyg_pct": 0.0312,
-   "var_dia_pct": 0.011,
+   "valor_eur": 532.95,
+   "pyg_eur": 32.92,
+   "pyg_pct": 0.0658,
+   "var_dia_pct": 0.0336,
    "provisional": true,
    "lotes": [
     {
@@ -155,36 +97,65 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0511
+   "peso": 0.0523
   },
   {
-   "ticker": "CNA.L",
-   "nombre": "Centrica",
-   "mercado": "LONDRES",
-   "sector": "Utilities",
-   "pais": "GB",
-   "cantidad": 263.0,
-   "precio_medio": 158.35,
-   "precio": 161.35,
-   "unidad_precio": "GBX",
-   "coste_eur": 502.14,
-   "valor_eur": 507.31,
-   "pyg_eur": 5.17,
-   "pyg_pct": 0.0103,
-   "var_dia_pct": 0.0022,
+   "ticker": "EN.PA",
+   "nombre": "Bouygues",
+   "mercado": "PARIS",
+   "sector": "Construcción",
+   "pais": "FR",
+   "cantidad": 11.0,
+   "precio_medio": 44.48,
+   "precio": 47.91,
+   "unidad_precio": "EUR",
+   "coste_eur": 492.54,
+   "valor_eur": 527.01,
+   "pyg_eur": 34.47,
+   "pyg_pct": 0.07,
+   "var_dia_pct": 0.0185,
    "provisional": true,
    "lotes": [
     {
-     "op": "T-0018",
-     "fecha": "2026-11-16 09:37:00",
-     "cantidad": 263.0,
-     "precio": 158.35,
-     "coste_eur": 502.14,
+     "op": "T-0020",
+     "fecha": "2026-11-16 09:43:00",
+     "cantidad": 11.0,
+     "precio": 44.48,
+     "coste_eur": 492.54,
      "provisional": "S"
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0503
+   "peso": 0.0517
+  },
+  {
+   "ticker": "LNR.TO",
+   "nombre": "Linamar Corporation",
+   "mercado": "TORONTO",
+   "sector": "Automóvil",
+   "pais": "CA",
+   "cantidad": 9.0,
+   "precio_medio": 85.4,
+   "precio": 89.11,
+   "unidad_precio": "CAD",
+   "coste_eur": 489.18,
+   "valor_eur": 519.73,
+   "pyg_eur": 30.55,
+   "pyg_pct": 0.0624,
+   "var_dia_pct": -0.0103,
+   "provisional": true,
+   "lotes": [
+    {
+     "op": "T-0026",
+     "fecha": "2026-11-17 16:11:00",
+     "cantidad": 9.0,
+     "precio": 85.4,
+     "coste_eur": 489.18,
+     "provisional": "S"
+    }
+   ],
+   "dividendos_y_realizado_eur": 1.56,
+   "peso": 0.051
   },
   {
    "ticker": "EDEN.PA",
@@ -194,13 +165,13 @@
    "pais": "FR",
    "cantidad": 20.0,
    "precio_medio": 24.3,
-   "precio": 25.19,
+   "precio": 25.49,
    "unidad_precio": "EUR",
    "coste_eur": 489.24,
-   "valor_eur": 503.8,
-   "pyg_eur": 14.56,
-   "pyg_pct": 0.0298,
-   "var_dia_pct": 0.0052,
+   "valor_eur": 509.8,
+   "pyg_eur": 20.56,
+   "pyg_pct": 0.042,
+   "var_dia_pct": 0.0119,
    "provisional": false,
    "lotes": [
     {
@@ -216,6 +187,35 @@
    "peso": 0.05
   },
   {
+   "ticker": "CNA.L",
+   "nombre": "Centrica",
+   "mercado": "LONDRES",
+   "sector": "Utilities",
+   "pais": "GB",
+   "cantidad": 263.0,
+   "precio_medio": 158.35,
+   "precio": 162.28,
+   "unidad_precio": "GBX",
+   "coste_eur": 502.14,
+   "valor_eur": 509.65,
+   "pyg_eur": 7.51,
+   "pyg_pct": 0.015,
+   "var_dia_pct": 0.0058,
+   "provisional": true,
+   "lotes": [
+    {
+     "op": "T-0018",
+     "fecha": "2026-11-16 09:37:00",
+     "cantidad": 263.0,
+     "precio": 158.35,
+     "coste_eur": 502.14,
+     "provisional": "S"
+    }
+   ],
+   "dividendos_y_realizado_eur": 0.0,
+   "peso": 0.05
+  },
+  {
    "ticker": "AD.AS",
    "nombre": "Koninklijke Ahold Delhaize N.V.",
    "mercado": "AMSTERDAM",
@@ -223,13 +223,13 @@
    "pais": "NL",
    "cantidad": 14.0,
    "precio_medio": 34.45,
-   "precio": 35.7,
+   "precio": 35.89,
    "unidad_precio": "EUR",
    "coste_eur": 483.6,
-   "valor_eur": 499.8,
-   "pyg_eur": 16.2,
-   "pyg_pct": 0.0335,
-   "var_dia_pct": 0.0008,
+   "valor_eur": 502.46,
+   "pyg_eur": 18.86,
+   "pyg_pct": 0.039,
+   "var_dia_pct": 0.0053,
    "provisional": true,
    "lotes": [
     {
@@ -242,7 +242,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0496
+   "peso": 0.0493
   },
   {
    "ticker": "BP.L",
@@ -252,13 +252,13 @@
    "pais": "GB",
    "cantidad": 74.0,
    "precio_medio": 562.6,
-   "precio": 557.6,
+   "precio": 566.5,
    "unidad_precio": "GBX",
    "coste_eur": 501.62,
-   "valor_eur": 493.29,
-   "pyg_eur": -8.33,
-   "pyg_pct": -0.0166,
-   "var_dia_pct": 0.0214,
+   "valor_eur": 500.59,
+   "pyg_eur": -1.03,
+   "pyg_pct": -0.0021,
+   "var_dia_pct": 0.016,
    "provisional": true,
    "lotes": [
     {
@@ -271,7 +271,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0489
+   "peso": 0.0491
   },
   {
    "ticker": "NN.AS",
@@ -281,13 +281,13 @@
    "pais": "NL",
    "cantidad": 6.0,
    "precio_medio": 81.44,
-   "precio": 81.42,
+   "precio": 82.66,
    "unidad_precio": "EUR",
    "coste_eur": 489.94,
-   "valor_eur": 488.52,
-   "pyg_eur": -1.42,
-   "pyg_pct": -0.0029,
-   "var_dia_pct": 0.0104,
+   "valor_eur": 495.96,
+   "pyg_eur": 6.02,
+   "pyg_pct": 0.0123,
+   "var_dia_pct": 0.0152,
    "provisional": true,
    "lotes": [
     {
@@ -300,36 +300,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0484
-  },
-  {
-   "ticker": "NWG.L",
-   "nombre": "NatWest Group",
-   "mercado": "LONDRES",
-   "sector": "Bancos",
-   "pais": "GB",
-   "cantidad": 69.0,
-   "precio_medio": 598.2,
-   "precio": 585.6,
-   "unidad_precio": "GBX",
-   "coste_eur": 497.34,
-   "valor_eur": 483.05,
-   "pyg_eur": -14.29,
-   "pyg_pct": -0.0287,
-   "var_dia_pct": 0.0117,
-   "provisional": true,
-   "lotes": [
-    {
-     "op": "T-0003",
-     "fecha": "2026-11-12 13:58:00",
-     "cantidad": 69.0,
-     "precio": 598.2,
-     "coste_eur": 497.34,
-     "provisional": "S"
-    }
-   ],
-   "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0479
+   "peso": 0.0486
   },
   {
    "ticker": "HBR.L",
@@ -339,13 +310,13 @@
    "pais": "GB",
    "cantidad": 155.0,
    "precio_medio": 269.4,
-   "precio": 259.6,
+   "precio": 263.149,
    "unidad_precio": "GBX",
    "coste_eur": 503.12,
-   "valor_eur": 481.04,
-   "pyg_eur": -22.08,
-   "pyg_pct": -0.0439,
-   "var_dia_pct": 0.0285,
+   "valor_eur": 487.06,
+   "pyg_eur": -16.06,
+   "pyg_pct": -0.0319,
+   "var_dia_pct": 0.0137,
    "provisional": true,
    "lotes": [
     {
@@ -358,36 +329,36 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0477
+   "peso": 0.0478
   },
   {
-   "ticker": "NOVO-B.CO",
-   "nombre": "Novo Nordisk",
-   "mercado": "COPENHAGUE",
-   "sector": "Salud",
-   "pais": "DK",
-   "cantidad": 13.0,
-   "precio_medio": 272.7,
-   "precio": 269.6,
-   "unidad_precio": "DKK",
-   "coste_eur": 475.61,
-   "valor_eur": 468.83,
-   "pyg_eur": -6.78,
-   "pyg_pct": -0.0143,
-   "var_dia_pct": -0.0123,
+   "ticker": "NWG.L",
+   "nombre": "NatWest Group",
+   "mercado": "LONDRES",
+   "sector": "Bancos",
+   "pais": "GB",
+   "cantidad": 69.0,
+   "precio_medio": 598.2,
+   "precio": 589.8,
+   "unidad_precio": "GBX",
+   "coste_eur": 497.34,
+   "valor_eur": 485.97,
+   "pyg_eur": -11.37,
+   "pyg_pct": -0.0229,
+   "var_dia_pct": 0.0072,
    "provisional": true,
    "lotes": [
     {
-     "op": "T-0010",
-     "fecha": "2026-11-12 16:08:00",
-     "cantidad": 13.0,
-     "precio": 272.7,
-     "coste_eur": 475.61,
+     "op": "T-0003",
+     "fecha": "2026-11-12 13:58:00",
+     "cantidad": 69.0,
+     "precio": 598.2,
+     "coste_eur": 497.34,
      "provisional": "S"
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0465
+   "peso": 0.0477
   },
   {
    "ticker": "AZM.MI",
@@ -397,13 +368,13 @@
    "pais": "IT",
    "cantidad": 13.0,
    "precio_medio": 37.08,
-   "precio": 35.95,
+   "precio": 37.16,
    "unidad_precio": "EUR",
    "coste_eur": 483.82,
-   "valor_eur": 467.35,
-   "pyg_eur": -16.47,
-   "pyg_pct": -0.034,
-   "var_dia_pct": 0.0045,
+   "valor_eur": 483.08,
+   "pyg_eur": -0.74,
+   "pyg_pct": -0.0015,
+   "var_dia_pct": 0.0337,
    "provisional": true,
    "lotes": [
     {
@@ -416,7 +387,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0463
+   "peso": 0.0474
   },
   {
    "ticker": "BNP.PA",
@@ -426,13 +397,13 @@
    "pais": "FR",
    "cantidad": 5.0,
    "precio_medio": 96.04,
-   "precio": 93.27,
+   "precio": 94.31,
    "unidad_precio": "EUR",
    "coste_eur": 483.42,
-   "valor_eur": 466.35,
-   "pyg_eur": -17.07,
-   "pyg_pct": -0.0353,
-   "var_dia_pct": 0.0106,
+   "valor_eur": 471.55,
+   "pyg_eur": -11.87,
+   "pyg_pct": -0.0246,
+   "var_dia_pct": 0.0112,
    "provisional": true,
    "lotes": [
     {
@@ -441,6 +412,35 @@
      "cantidad": 5.0,
      "precio": 96.04,
      "coste_eur": 483.42,
+     "provisional": "S"
+    }
+   ],
+   "dividendos_y_realizado_eur": 0.0,
+   "peso": 0.0463
+  },
+  {
+   "ticker": "NOVO-B.CO",
+   "nombre": "Novo Nordisk",
+   "mercado": "COPENHAGUE",
+   "sector": "Salud",
+   "pais": "DK",
+   "cantidad": 13.0,
+   "precio_medio": 272.7,
+   "precio": 271.0,
+   "unidad_precio": "DKK",
+   "coste_eur": 475.61,
+   "valor_eur": 471.26,
+   "pyg_eur": -4.35,
+   "pyg_pct": -0.0091,
+   "var_dia_pct": 0.0052,
+   "provisional": true,
+   "lotes": [
+    {
+     "op": "T-0010",
+     "fecha": "2026-11-12 16:08:00",
+     "cantidad": 13.0,
+     "precio": 272.7,
+     "coste_eur": 475.61,
      "provisional": "S"
     }
    ],
@@ -455,13 +455,13 @@
    "pais": "ES",
    "cantidad": 116.0,
    "precio_medio": 4.276,
-   "precio": 3.976,
+   "precio": 4.046,
    "unidad_precio": "EUR",
    "coste_eur": 500.01,
-   "valor_eur": 461.22,
-   "pyg_eur": -38.79,
-   "pyg_pct": -0.0776,
-   "var_dia_pct": 0.0045,
+   "valor_eur": 469.34,
+   "pyg_eur": -30.67,
+   "pyg_pct": -0.0613,
+   "var_dia_pct": 0.0176,
    "provisional": true,
    "lotes": [
     {
@@ -474,7 +474,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 9.31,
-   "peso": 0.0457
+   "peso": 0.046
   },
   {
    "ticker": "ISP.MI",
@@ -484,13 +484,13 @@
    "pais": "IT",
    "cantidad": 80.0,
    "precio_medio": 6.22,
-   "precio": 5.661,
+   "precio": 5.722,
    "unidad_precio": "EUR",
    "coste_eur": 499.4,
-   "valor_eur": 452.88,
-   "pyg_eur": -46.52,
-   "pyg_pct": -0.0932,
-   "var_dia_pct": 0.0089,
+   "valor_eur": 457.76,
+   "pyg_eur": -41.64,
+   "pyg_pct": -0.0834,
+   "var_dia_pct": 0.0108,
    "provisional": true,
    "lotes": [
     {
@@ -513,13 +513,13 @@
    "pais": "CA",
    "cantidad": 8.0,
    "precio_medio": 88.56,
-   "precio": 86.8,
+   "precio": 86.44,
    "unidad_precio": "CAD",
    "coste_eur": 449.4,
-   "valor_eur": 449.36,
-   "pyg_eur": -0.04,
-   "pyg_pct": -0.0001,
-   "var_dia_pct": 0.0127,
+   "valor_eur": 448.14,
+   "pyg_eur": -1.26,
+   "pyg_pct": -0.0028,
+   "var_dia_pct": -0.0041,
    "provisional": true,
    "lotes": [
     {
@@ -532,7 +532,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0446
+   "peso": 0.044
   },
   {
    "ticker": "TEP.PA",
@@ -542,13 +542,13 @@
    "pais": "FR",
    "cantidad": 6.0,
    "precio_medio": 73.18,
-   "precio": 61.96,
+   "precio": 62.12,
    "unidad_precio": "EUR",
    "coste_eur": 442.13,
-   "valor_eur": 371.76,
-   "pyg_eur": -70.37,
-   "pyg_pct": -0.1592,
-   "var_dia_pct": 0.0161,
+   "valor_eur": 372.72,
+   "pyg_eur": -69.41,
+   "pyg_pct": -0.157,
+   "var_dia_pct": 0.0026,
    "provisional": true,
    "lotes": [
     {
@@ -561,7 +561,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0369
+   "peso": 0.0366
   }
  ],
  "realizado_eur": 146.61,
@@ -569,20 +569,20 @@
   "principal": {
    "nombre": "MSCI Europe Value",
    "ticker": "CEMS.DE",
-   "valor_eur": 9834.69,
-   "rent": -0.01653
+   "valor_eur": 9892.04,
+   "rent": -0.0108
   },
   "secundario": {
    "nombre": "MSCI World ex USA",
    "ticker": "EXUS.DE",
-   "valor_eur": 9883.38,
-   "rent": -0.01166
+   "valor_eur": 9919.24,
+   "rent": -0.00808
   },
   "control": {
    "nombre": "MSCI World",
    "ticker": "IWDA.AS",
-   "valor_eur": 10022.42,
-   "rent": 0.00224
+   "valor_eur": 10002.03,
+   "rent": 0.0002
   }
  },
  "descartadas": [
