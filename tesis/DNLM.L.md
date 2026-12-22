@@ -253,12 +253,15 @@ Retorno total esperado a 3 años: +38,1%. Es TIR bruta, sin costes ni retención
 - Reglas del 09/11/2026: TIR del valorador exacta y en neto; si la diferencia es ≥ 5 pp, la más baja + 2,5 pp.
 
 ## Decisión
+**NO COMPRAR: incumple el filtro duro de capitalización** (gestor, 22/12/2026; ver historial). Sustituye a lo que sigue.
+
 **NO COMPRAR por ahora** (gestor, 13/12/2026): TIR propia 10,1% a 844,5p < 12% (umbral fuera del euro); desastre −37,9% y asimetría 12,0 sí cumplen. Con `ev.py --precio`: 12,1% a 800p y 14,6% a 750p → **entra hacia ≤ ~800p**, y entonces se convoca el comité. Comité no convocado hoy. Nota para el gestor: la capitalización (2.042 M€) supera el filtro solo por un 2%; conviene volver a comprobarla el día de la orden.
 
 ## Historial de revisiones
 | Fecha | Evento | TIR antes → después | Cambio en probabilidades | Acción |
 |---|---|---|---|---|
 | 2026-12-13 | Tesis inicial (analista, a ciegas respecto a umbrales) | — → 10,1% (propia, ciega) | Inicial: 0,08 / 0,25 / 0,47 / 0,20 | Gestor: < 12% → no comprar; vigilar ≤ ~800p |
+| 2026-12-22 | **Filtro duro de capitalización incumplido.** Cierre a 778,5p: 201,87 M acciones ≈ 1.572 M£ ≈ **1.880 M€ < 2.000 M€** (0,83609 £/€) | Comité 12,04% al precio de hoy (escenarios sin tocar) | Ninguno | **Deja de ser candidata.** Cumplir el filtro exige ≥ ~828p, y a 828p la TIR del comité es del 9,7% (< 12%): hoy ningún precio cumple las dos cosas. Se anula el límite «≤ ~775p» |
 
 ## Fuentes
 - Resultados FY26 (08/09/2026): [corporate.dunelm.com — FY26 prelim results (PDF)](https://corporate.dunelm.com/media/zeqaant1/dunelm-fy26-prelim-results.pdf) · [Investegate RNS](https://www.investegate.co.uk/announcement/rns/dunelm-group--dnlm/preliminary-results-/9759867)

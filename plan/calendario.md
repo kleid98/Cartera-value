@@ -21,7 +21,7 @@ Bruselas, Lisboa) y Madrid con media sesión (cierre ≈ 13:00–14:00, confirma
 | Hasta el jue 24/12, 17:00 Londres | IMB.L (vendida, en papel) | «Put up or shut up»: Altria y JT presentaron el 16/12 una 3.ª propuesta no vinculante a 3.800p (rechazadas las dos anteriores) | Solo seguimiento en papel (descartadas/realizadas) |
 | Continuo → **vie 01/01/2027** | MG.TO, LNR.TO | Arancel del 50% a coches y piezas canadienses | Sin acuerdo ni aplazamiento. Hacia el 14/12 el embajador Hoekstra vio «alta probabilidad» de subida. Buscar a diario si se publica la orden y si exime a las piezas del T-MEC. Se revisan juntas el 28/12 y el 04/01 |
 | 06–15/01/2027 | 18 🟡 | Fin de la ventana de 8 semanas de las provisionales: desde entonces se les aplica la venta por TIR residual < 5%, **solo si hay sustituta** (regla del 21/12/2026): no hay ventas en bloque | Ver diario del 20/12: hoy quedarían por debajo LNR, AD, SCR, EN, FNTN, CNA y BP |
-| 14/01/2027 | DNLM.L (candidata) | Actualización de Navidad | Si se compra antes, leerla ese día |
+| 14/01/2027 | DNLM.L (ya no es candidata: capitalización < 2.000 M€, 22/12) | Actualización de Navidad | Solo seguimiento en papel |
 
 ## Semana del 14 al 18/12/2026 (revisado el 13/12)
 
