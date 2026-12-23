@@ -31,7 +31,8 @@ Formato del bloque ev:
      "alcista":  {"prob": 0.20, "precio_3a": 7200, "dividendos_3a": 520, "relato": "..."}
   },
   "comite": {                          # opcional, se rellena tras el comité
-     "valorador_ciego": {"tir": 0.112, "prob_desastre": 0.15, "precio": 4930, "dividendos_esperados_3a": 480},
+     "valorador_ciego": {"tir": 0.112, "prob_desastre": 0.15, "precio": 4930, "dividendos_esperados_3a": 480,
+                         "fecha": "2026-11-07"},   # día del informe: sus 3 años cuentan desde aquí (si falta, desde la tesis)
                                        # tir BRUTA y exacta (3 decimales) al precio que vio el valorador
      "bajista": {"prob_desastre": 0.20, "veto": false}
   }
@@ -59,7 +60,7 @@ def anos_restantes(ev, hoy=None):
     pasados = ((hoy or C.now().date()) - date.fromisoformat(ev["fecha"])).days / 365.25
     return min(float(n), n - pasados)
 
-def ajustar(ev, precio, pagados=0.0, factor=1.0, hoy=None, residual=False):
+def ajustar(ev, precio, pagados=0.0, factor=1.0, hoy=None, residual=False, factor_vc=None):
     """Tesis puesta al día: precio de hoy, años que quedan, sin los dividendos ya pagados (pagados: por acción de ahora) y
     con los precios en acciones de ahora (factor de split). Escenarios y probabilidades no se tocan."""
     ev = dict(ev, precio_actual=float(precio), _precio_tesis=float(ev["precio_actual"]) / factor, _residual=residual,
@@ -68,8 +69,9 @@ def ajustar(ev, precio, pagados=0.0, factor=1.0, hoy=None, residual=False):
                                 dividendos_3a=max(0.0, v.get("dividendos_3a", 0) / factor - pagados))
                         for k, v in ev["escenarios"].items()}
     vc = (ev.get("comite") or {}).get("valorador_ciego")
-    if vc and factor != 1:
-        vc = dict(vc, **{k: vc[k] / factor for k in ("precio", "dividendos_esperados_3a") if vc.get(k) is not None})
+    factor_vc = factor if factor_vc is None else factor_vc  # splits desde el informe del valorador, que puede ser posterior
+    if vc and factor_vc != 1:
+        vc = dict(vc, **{k: vc[k] / factor_vc for k in ("precio", "dividendos_esperados_3a") if vc.get(k) is not None})
         ev["comite"] = dict(ev["comite"], valorador_ciego=vc)
     return ev
 
@@ -117,7 +119,8 @@ def tir_neta_valorador(vc, ajust, precio, precio_tesis, pagados=0.0, anos=None):
     """TIR del valorador ciego puesta en las mismas condiciones que la propia (regla del 09/11/2026):
     1) se recalcula al precio de hoy (el valorador la dio BRUTA a su precio: valor final = precio_vc × (1+TIR)^3);
     2) se restan los costes de ida y vuelta y la retención en origen de los dividendos;
-    3) se quitan los dividendos ya pagados y se reparte entre los años que quedan, igual que la propia (21/12/2026).
+    3) se quitan los dividendos ya pagados y se reparte entre los años que quedan, igual que la propia (21/12/2026),
+       contando desde el día del informe del valorador, que puede ser posterior a la tesis (23/12/2026).
     Si el informe no trae los dividendos esperados, se usan los de la tesis propia como aproximación."""
     n = C.REGLAS["ev"]["horizonte_anos"]
     p_vc = float(vc.get("precio") or precio_tesis)
@@ -143,12 +146,21 @@ def precio_objetivo(ev, probs, p0):
 def evaluar_hoy(ev, precio, residual=False):
     """evaluar() a día de hoy, con los dividendos pagados y los splits que haya habido desde la fecha de la tesis (Yahoo)."""
     pagados, factor = C.eventos_desde(ev["ticker"], ev["fecha"]) if ev.get("fecha") else (0.0, 1.0)
-    return evaluar(ev, precio, pagados=pagados, factor=factor, residual=residual)
+    f_vc = fecha_valorador(ev)
+    desde_vc = C.eventos_desde(ev["ticker"], f_vc) if f_vc and f_vc != ev.get("fecha") else (pagados, factor)
+    return evaluar(ev, precio, pagados=pagados, factor=factor, residual=residual, desde_vc=desde_vc)
 
-def evaluar(ev, precio=None, pagados=0.0, factor=1.0, hoy=None, residual=False):
+def fecha_valorador(ev):
+    """Día del informe del valorador. Si el comité se repite sin reescribir los escenarios, es posterior a la tesis."""
+    return ((ev.get("comite") or {}).get("valorador_ciego") or {}).get("fecha") or ev.get("fecha")
+
+def evaluar(ev, precio=None, pagados=0.0, factor=1.0, hoy=None, residual=False, desde_vc=None):
     """Evaluación completa de una tesis. Sin precio: tal como se escribió, a 3 años. Con precio: a día de hoy (ver ajustar);
-    para que cuente también los dividendos pagados y los splits, usa evaluar_hoy."""
-    ev = ajustar(ev, precio, pagados, factor, hoy, residual) if precio is not None else dict(ev)
+    para que cuente también los dividendos pagados y los splits, usa evaluar_hoy.
+    desde_vc: (dividendos pagados, factor de split) desde el informe del valorador, si es de otro día que la tesis."""
+    pagados_vc, factor_vc = desde_vc or (pagados, factor)
+    anos_vc = max(HORIZONTE_MIN, anos_restantes({"fecha": fecha_valorador(ev)}, hoy)) if precio is not None else None
+    ev = ajustar(ev, precio, pagados, factor, hoy, residual, factor_vc) if precio is not None else dict(ev)
     precio_tesis = float(ev.get("_precio_tesis", ev["precio_actual"]))
     p0 = float(ev["precio_actual"])
     propio = calcular(ev)
@@ -169,7 +181,7 @@ def evaluar(ev, precio=None, pagados=0.0, factor=1.0, hoy=None, residual=False):
         tir_vc = vc.get("tir"); tir_vc_neta = None
         if tir_vc is None: tir_final = ajust["tir"]; regla = "sin valorador ciego"
         else:
-            tir_vc_neta = tir_neta_valorador(vc, ajust, p0, precio_tesis, pagados, ev.get("_anos")) if RC.get("tir_valorador_neta", False) else tir_vc
+            tir_vc_neta = tir_neta_valorador(vc, ajust, p0, precio_tesis, pagados_vc, anos_vc) if RC.get("tir_valorador_neta", False) else tir_vc
             baja, media = min(ajust["tir"], tir_vc_neta), (ajust["tir"] + tir_vc_neta) / 2
             tope = RC.get("tope_sobre_la_mas_baja_pp")
             if abs(ajust["tir"] - tir_vc_neta) < 0.05: tir_final = media; regla = "diferencia < 5 pp → media"
@@ -181,7 +193,7 @@ def evaluar(ev, precio=None, pagados=0.0, factor=1.0, hoy=None, residual=False):
         umbral = ajust["umbral_tir"]
         checks = dict(ajust["cumple"]); checks[f"TIR comité ≥ {umbral:.0%}"] = tir_final >= umbral
         checks["sin veto del bajista"] = not veto
-        out["comite"] = {"prob_desastre_usada": pd, "tir_ajustada_propia": ajust["tir"], "tir_valorador_ciego": tir_vc,
+        out["comite"] = {"fecha": fecha_valorador(ev), "prob_desastre_usada": pd, "tir_ajustada_propia": ajust["tir"], "tir_valorador_ciego": tir_vc,
                          "tir_valorador_neta": round(tir_vc_neta, 4) if tir_vc_neta is not None else None,
                          "tir_final": round(tir_final, 4), "regla": regla, "cumple": checks, "compra_ok": all(checks.values()),
                          "asimetria": ajust["asimetria"], "retornos_3a": ajust["retornos_3a"], "probs": ajust["probs"]}
@@ -192,6 +204,7 @@ def evaluar(ev, precio=None, pagados=0.0, factor=1.0, hoy=None, residual=False):
                            "vender_sin_sustituta": t < C.REGLAS["venta"]["tir_residual_vender_sin_sustituta_por_debajo_de"],
                            "nota": "Por debajo del mínimo solo se vende si hay sustituta que cumpla las reglas de compra (21/12/2026); eso no se "
                                    "aplica a las provisionales en sus primeras 8 semanas. Si es negativa se vende siempre, sin sustituta (22/12/2026). "
+                                   "En los dos casos, antes hace falta comité de hace 30 días o menos (ver comite.fecha; 23/12/2026). "
                                    "Los umbrales de «cumple» son los de compra: aquí no cuentan."}
     out["precio_objetivo"] = precio_objetivo(ev, (out.get("comite") or out["propio"])["probs"], p0)
     return out

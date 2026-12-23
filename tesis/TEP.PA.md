@@ -111,7 +111,8 @@ Métrica del año 3 = **BPA ajustado diluido 2029e** (definición de la compañ�
       "prob_desastre": 0.15,
       "precio": 62.5,
       "dividendos_esperados_3a": 11.55,
-      "tir_declarada": 0.055
+      "tir_declarada": 0.055,
+      "fecha": "2026-12-22"
     },
     "bajista": {
       "prob_desastre": 0.35,

@@ -16,6 +16,8 @@ Teleperformance al cruzar la frontera de los 5 pp.
 la subsección "### Reconciliación" y devuelve el resultado. Para cuando cambian las reglas.
 """
 import json, os, re, subprocess, sys
+from datetime import datetime
+from zoneinfo import ZoneInfo
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EV_RE = r"```ev\s*\n(.*?)\n```"
 
@@ -100,6 +102,8 @@ def recalcular(tpath, vpath=None):
     ev = leer_ev(tpath)
     if vpath:
         nuevo = leer_valorador(open(vpath, encoding="utf-8").read(), ev)
+        antes = ((ev.get("comite") or {}).get("valorador_ciego") or {}).get("fecha")
+        if antes: nuevo["fecha"] = antes  # es el mismo informe: conserva su día
         ev["comite"]["valorador_ciego"] = nuevo; escribir_ev(tpath, ev)
     c = evaluar(tpath).get("comite", {})
     txt = open(tpath, encoding="utf-8").read()
@@ -117,7 +121,7 @@ def main():
         pd_b = num(r"PROB_DESASTRE\**\s*[:=]\s*\**\s*([0-9]+[.,]?[0-9]*)", bj)
         veto = bool(re.search(r"VETO\**\s*[:=]\s*\**\s*S[IÍ]\b", bj, re.I))
         ev = leer_ev(tpath)
-        ev["comite"] = {"valorador_ciego": leer_valorador(vc, ev), "bajista": {"prob_desastre": pd_b, "veto": veto}}
+        ev["comite"] = {"valorador_ciego": dict(leer_valorador(vc, ev), fecha=datetime.now(ZoneInfo("Europe/Madrid")).strftime("%Y-%m-%d")), "bajista": {"prob_desastre": pd_b, "veto": veto}}
         if len(sys.argv) > 4: ev["comite"]["error_documentado_valorador"] = sys.argv[4]
         escribir_ev(tpath, ev)
         c = evaluar(tpath).get("comite", {})

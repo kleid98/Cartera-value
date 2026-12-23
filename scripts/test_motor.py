@@ -227,6 +227,14 @@ class Motor(unittest.TestCase):
         res = E.evaluar(ev, 100.0, hoy=d0, residual=True)
         self.assertAlmostEqual(res["propio"]["coste_ida_vuelta_pct"], 1.3 / 500, places=4); self.assertGreater(res["residual"]["tir"], hoy["comite"]["tir_final"])
         self.assertTrue(E.evaluar(ev, 140.0, hoy=d0, residual=True)["residual"]["por_debajo"])
+        # 23/12/2026: comité repetido un año después de la tesis: sus 3 años cuentan desde su informe, no desde la tesis
+        nuevo = copy.deepcopy(ev); nuevo["comite"]["valorador_ciego"].update(fecha="2027-11-09", dividendos_esperados_3a=11.0); h = date(2027, 11, 9)
+        a, b = E.evaluar(ev, 100.0, hoy=h)["comite"], E.evaluar(nuevo, 100.0, hoy=h)["comite"]
+        self.assertAlmostEqual(b["tir_valorador_neta"], hoy["comite"]["tir_valorador_neta"], places=2)
+        self.assertLess(b["tir_valorador_neta"], a["tir_valorador_neta"]); self.assertEqual(a["tir_ajustada_propia"], b["tir_ajustada_propia"])
+        self.assertEqual(b["fecha"], "2027-11-09")
+        c = E.evaluar(nuevo, 100.0, hoy=h, pagados=4.0, desde_vc=(0.0, 1.0))["comite"]   # lo pagado antes del informe no se le resta
+        self.assertEqual(c["tir_valorador_neta"], b["tir_valorador_neta"])
         # 22/12/2026: entre 0% y 5% hace falta sustituta; por debajo de 0% se vende sin ella
         flojo, malo = (E.evaluar(ev, p, hoy=d0, residual=True)["residual"] for p in (115.0, 140.0))
         self.assertTrue(0 < flojo["tir"] < 0.05); self.assertTrue(flojo["por_debajo"]); self.assertFalse(flojo["vender_sin_sustituta"])

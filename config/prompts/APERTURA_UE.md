@@ -16,7 +16,7 @@ EJECUCIÓN: APERTURA_UE (30 min después de la apertura europea; operas en Europ
    están en config/reglas.json: no las cambies. Si existe plan/fase0.md, síguelo.
 3. Comprueba la hora real (`TZ=Europe/Madrid date`) y si hay festivo en las bolsas.
 4. El comité (2 subagentes: bajista y valorador ciego, prompts en comite/) es obligatorio para toda compra, ampliación y
-   venta por tesis rota o rotación.
+   venta por tesis rota, rotación o TIR, y cuando una posición publica resultados (CLAUDE.md, sección 3.2).
 5. Escribe el diario, haz commit y push a main. Comprueba que el push ha funcionado (`git status -sb` no debe decir "ahead"). Si falla por
    red, reintenta (2 s, 4 s, 8 s, 16 s). Si falla por permisos (error 403), no insistas: envía una PushNotification a Ale con
    «⚠️ Cartera VALUE: <ejecución> no ha podido guardar en GitHub (403)» y dilo en la primera línea del mensaje final.

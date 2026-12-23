@@ -114,7 +114,8 @@ A precio de hoy, `ev.py` reparte lo que queda entre los años que quedan, quita 
 **La `fecha` solo se cambia al reescribir los escenarios (precios a 3 años desde entonces, con comité), nunca por un retoque de
 texto.** Con `--residual` no se descuenta el coste de la compra, que ya está pagado: es la cifra para la regla del 5% y para
 comparar una posición con su posible sustituta (la sustituta, sin `--residual`). Si le queda menos de un año, `ev.py` avisa.
-**Comité (obligatorio en toda compra, ampliación y venta por tesis rota o rotación):** ver sección 3.1.
+**Comité (obligatorio en toda compra, ampliación y venta por tesis rota, rotación o TIR, y tras los resultados de cada
+posición):** ver secciones 3.1 y 3.2.
 **Venta (solo 4 motivos):** TIR residual < 5% **y con sustituta**, o negativa (ver abajo; `ev.py tesis/X.md --precio-hoy --residual`; no se aplica a las 🟡 provisionales en sus primeras 8 semanas: ya tienen
 su regla de rotación; acordado con Ale el 09/11/2026); tesis rota (AGRESIVA); algo mejor ≥ +10 pp (≥ +5 pp si la
 posición es 🟡 provisional en sus primeras 8 semanas); peso > 15% → recorte al 10% (antes > 10% → 7%; cambiado con Ale el
@@ -130,6 +131,7 @@ venderlo: mientras quede algo de rentabilidad (0–5%), no se vende para dejar e
   menos no pierde. Vale para cualquier posición, también las 🟡 en sus primeras 8 semanas. Venta PASIVA de toda la posición; el
   dinero queda en caja. `ev.py --residual` lo dice en `vender_sin_sustituta`. Antes de vender, comprueba que el precio es
   correcto y que no hay noticia que obligue a revisar la tesis.
+- **Antes de vender por TIR (en los dos casos) hace falta comité reciente:** ver sección 3.2.
 - En el motivo de la venta, di qué valor la sustituye (o que la TIR es negativa) y las dos TIR. En el informe semanal, lista las que están por debajo del 5%.
 - Tesis rota, rotación (+10 pp / +5 pp) y recorte por peso no cambian: la tesis rota se vende en el momento, haya o no sustituta.
 **Tamaño y sobreponderar (acordado con Ale el 14/12/2026; sustituye a las reglas de recompra y al tope de 750 €/acción):**
@@ -170,6 +172,18 @@ descartar una compra en euros porque la caja esté en libras.
 5. No se convoca para el seguimiento diario ni en la ejecución de cierre.
 6. Tesis nuevas: las redacta un agente con `comite/analista.md`, que trabaja **a ciegas respecto a los umbrales** (no lee
    `reglas.json` y usa `ev.py --ciego`). El gestor aplica los umbrales después con `ev.py` completo.
+
+### 3.2 Revisar la tesis antes de decidir (acordado con Ale el 23/12/2026)
+El 22/12 un comité nuevo bajó la TIR de Teleperformance del 13,9% al 7,1%: las tesis de noviembre se quedan viejas. Se revisa con
+comité, sin rehacerlas todas de golpe:
+- **Antes de vender por TIR** (< 5% con sustituta, o negativa). Sirve el último comité si es de hace 30 días o menos
+  (`ev.py --residual` → `comite.fecha`) y desde entonces no ha habido resultados ni noticia relevante. Se decide con la TIR que
+  salga: si vuelve al 5% o más, no se vende; si con sustituta otra posición pasa a ser la más baja, se revisa esa.
+- **Cuando una posición publica resultados** (en la siguiente apertura). Si los resultados cambian los números, reescribe primero los
+  escenarios a 3 años desde hoy y pon la `fecha` nueva; si no, déjalos y repite solo el comité.
+- Antes de ampliar, como siempre. La tesis rota no espera a nada de esto: tiene su propio comité y se vende en el momento.
+- `comite_registrar.py` guarda el día del informe del valorador: sus 3 años cuentan desde ahí. Anota la TIR antes → después en el
+  historial de la tesis y en el diario. No se convoca por mirar: sin decisión que tomar ni resultados, no hay comité.
 
 ## 4. Órdenes y ejecución simulada
 
