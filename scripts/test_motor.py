@@ -300,5 +300,44 @@ class Motor(unittest.TestCase):
         finally:
             C.ROOT = raiz; shutil.rmtree(tmp)
 
+class Vigilancia(unittest.TestCase):
+    def test_precio_de_entrada_es_el_mas_alto_que_cumple(self):
+        import vigilancia as V
+        ev = {"ticker": "X.PA", "mercado": "PARIS", "pais": "FR", "precio_actual": 100, "fecha": C.now().strftime("%Y-%m-%d"), "escenarios": {
+              k: {"prob": p, "precio_3a": x, "dividendos_3a": 0} for k, p, x in (("desastre", .15, 60), ("bajista", .25, 100), ("base", .4, 130), ("alcista", .2, 160))}}
+        d = {"pagados": 0.0, "factor": 1.0}
+        self.assertFalse(V.cumple(ev, 100, d)); e = V.precio_entrada(ev, 100, d)
+        self.assertTrue(50 < e < 100); self.assertTrue(V.cumple(ev, e, d)); self.assertFalse(V.cumple(ev, e * 1.005, d))
+        self.assertEqual(V.precio_entrada(ev, 70, d), 70)                             # ya cumple: el de hoy
+
+    def test_filtro_duro_fallido_en_la_decision(self):
+        import vigilancia as V
+        t = lambda x: f"# X\n## Decisión\n{x}\n## Historial\nfalla el filtro\n"
+        for x in ("NO COMPRAR: incumple el filtro duro de capitalización", "Falla el filtro de beneficio", "incumple literalmente el filtro duro"): self.assertTrue(V.falla_en_tesis(t(x)), x)
+        for x in ("Cumple todos los filtros", "Falla las tres reglas. Los filtros, bien"): self.assertFalse(V.falla_en_tesis(t(x)), x)
+
+class Estimacion(unittest.TestCase):
+    F = {"ticker": "A.PA", "nombre": "A", "mercado": "PARIS", "pais": "FR", "sector": "Industria", "precio": "100", "lote_eur": "100", "filtros_ko": "", "error": ""}
+
+    def test_elegir(self):
+        import estimacion as S
+        f = lambda **k: self.F | k
+        filas = [f(ticker="T"), f(ticker="KO", filtros_ko="deuda"), f(ticker="B", sector="Bancos"), f(ticker="J", pais="JP", lote_eur="2000"),
+                 f(ticker="E1"), f(ticker="E2", precio="80"), f(ticker="N1"), f(ticker="N2"), f(ticker="N3", sector="Salud")]
+        hechas = [{"ticker": "E1", "fecha": "2026-12-01", "precio": "100"}, {"ticker": "E2", "fecha": "2026-12-01", "precio": "100"}]
+        el = S.elegir(filas, hechas, {"T"}, lambda t, s: s == "Bancos", 1500, 10, date(2026, 12, 27))
+        self.assertEqual([x["ticker"] for x in el], ["E2", "N1", "N3"])                # E2 cayó un 20%; N2 sería la 3.ª de Industria
+        self.assertIn("E1", [x["ticker"] for x in S.elegir(filas, hechas, {"T"}, lambda t, s: False, 1500, 10, date(2027, 6, 30))])
+
+    def test_evaluar_y_ordenar(self):
+        import estimacion as S
+        esc = {k: {"prob": p, "precio_3a": x, "dividendos_3a": 5} for k, p, x in (("desastre", .15, 55), ("bajista", .25, 95), ("base", .4, 140), ("alcista", .2, 170))}
+        a = S.evaluar({"ticker": "A.PA", "filtros": "OK", "escenarios": esc}, self.F)
+        self.assertAlmostEqual(a["desastre"], -0.40, delta=0.02); self.assertEqual(a["umbral"], 0.10)
+        b = a | {"ticker": "B.L", "tir": a["tir"] + 0.01, "umbral": 0.12}; c = S.evaluar({"ticker": "A.PA", "filtros": "FALLA"}, self.F)
+        self.assertEqual([x["ticker"] for x in S.mejores([b, c, a])], ["A.PA", "B.L"])  # manda la distancia al umbral
+        for malo in ({"base": esc["base"] | {"prob": .9}}, {"base": esc["base"] | {"precio_3a": 1.4}}):
+            self.assertRaises(ValueError, S.evaluar, {"ticker": "A.PA", "filtros": "OK", "escenarios": esc | malo}, self.F)
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

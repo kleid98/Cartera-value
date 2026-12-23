@@ -49,6 +49,8 @@ Comprueba la hora real (`TZ=Europe/Madrid date`) y qué ejecución te toca (secc
 | `scripts/app.py` | Genera `panel/app/datos.json` para la app interactiva (`panel/app/index.html`; URL en `config/panel.json` → `app`) |
 | `scripts/web.py` | Genera `panel/web.html` (web de seguimiento, plantilla `panel/web_plantilla.html`; URL en `config/panel.json` → `web`) |
 | `scripts/cribado.py` | Cribado del universo `config/universo.csv` → `plan/cribado.csv` y `plan/candidatos.md` |
+| `scripts/vigilancia.py` | Cada mañana recalcula TODAS las tesis al precio del día → `plan/vigilancia.md` (qué entra en precio, qué está cerca, posiciones por debajo del 5%) |
+| `scripts/estimacion.py` | Domingo: elige ~10 empresas del cribado sin tesis para una estimación rápida (`comite/estimacion.md`) → `plan/estimaciones.csv` |
 | `scripts/comite.py` | Genera los prompts ciegos del comité para una tesis |
 
 ## 2. Tipos de ejecución
@@ -66,6 +68,11 @@ Viernes CIERRE: además **informe semanal** en `informes/semana-AAAA-WW.md`. Úl
 
 ### 2.1 APERTURA_UE y APERTURA_US
 1. Arranque (sección 0). Si `validar` ejecuta órdenes → hay operaciones (aviso push al final).
+   **Solo en APERTURA_UE: `python3 scripts/vigilancia.py`** (acordado con Ale el 23/12/2026; ~10 segundos). Recalcula todas las tesis,
+   también las descartadas, al precio de hoy. Es un aviso, no una orden. Si algo sale en 🔔 y hay caja y hueco (o sería sustituta de una
+   posición < 5%), trátalo como candidata hoy: busca noticias, comprueba los filtros duros y sigue el paso 5. Si no tiene comité, o es
+   de hace más de 30 días, o ha publicado resultados desde entonces, convócalo antes de comprar. Sin caja ni hueco, solo anótalo. Lleva
+   al diario lo que esté en 🔔 y los cambios respecto a ayer, no la tabla entera.
 2. Revisa noticias y resultados de cada posición y de las tesis candidatas del plan (búsqueda web).
    Si algo toca una **condición de invalidación** → venta por tesis rota (orden AGRESIVA) con comité.
 3. Revisa pesos: posición > 15% del valor de la cartera → recorte al 10% (orden PASIVA). Regla del 14/12/2026.
@@ -96,7 +103,13 @@ Viernes CIERRE: además **informe semanal** en `informes/semana-AAAA-WW.md`. Úl
 ### 2.3 DOMINGO
 1. `python3 scripts/cribado.py` (filtros duros medibles + ranking value) → `plan/candidatos.md`. Amplía `config/universo.csv` si encuentras empresas que encajen.
 2. Calendario de resultados de la semana para posiciones y candidatos (`plan/calendario.md`).
-3. Tesis nuevas para los mejores candidatos (con comité) para que entre semana solo haya que ejecutar.
+3. **Búsqueda ampliada (acordada con Ale el 23/12/2026):** estimación rápida de ~10 empresas y tesis completa solo para las 3 mejores.
+   - `python3 scripts/estimacion.py elegir <dir_temporal>` elige las siguientes del cribado (máx. 2 por sector) y escribe dos prompts.
+     Lanza en paralelo un agente (`general-purpose`) con cada uno; trabajan a ciegas respecto a los umbrales.
+   - `python3 scripts/estimacion.py registrar <dir_temporal>` calcula la TIR, guarda `plan/estimaciones.csv` y marca las 3 mejores.
+     Comprueba tú los filtros en duda; si una no los pasa, entra la siguiente. Puedes cambiar una de las 3 si lo explicas en el diario.
+   - Tesis completa para esas 3 (sección 3.1, punto 6), con comité si cumplen las reglas de compra o se quedan cerca. **No le pases la estimación al analista.**
+   - Una estimación nunca permite comprar. Pega la tabla en el diario y, si la tesis acaba lejos de la estimación, di por qué.
 4. Revisa provisionales 🟡: ¿pasan ya a 🟢 (TIR ≥ umbral tras revisión a fondo) o rotar (+5 pp, 8 semanas)?
 5. Commit y push. Sin aviso push.
 

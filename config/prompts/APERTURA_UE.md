@@ -14,6 +14,7 @@ EJECUCIÓN: APERTURA_UE (30 min después de la apertura europea; operas en Europ
 1. Arranque: sección 0 de CLAUDE.md (`git fetch origin main && git checkout main && git pull --ff-only origin main`, etc.).
 2. Lee CLAUDE.md completo y sigue al pie de la letra la sección de la ejecución APERTURA_UE (sección 2). Las reglas numéricas
    están en config/reglas.json: no las cambies. Si existe plan/fase0.md, síguelo.
+   Incluye `python3 scripts/vigilancia.py` después de `validar` (sección 2.1, paso 1): todas las tesis al precio de hoy.
 3. Comprueba la hora real (`TZ=Europe/Madrid date`) y si hay festivo en las bolsas.
 4. El comité (2 subagentes: bajista y valorador ciego, prompts en comite/) es obligatorio para toda compra, ampliación y
    venta por tesis rota, rotación o TIR, y cuando una posición publica resultados (CLAUDE.md, sección 3.2).
@@ -28,4 +29,5 @@ EJECUCIÓN: APERTURA_UE (30 min después de la apertura europea; operas en Europ
    cada valor en el que se entra o del que se sale, dos o tres líneas con el porqué (de la ficha que imprime `cartera.py
    orden`), su precio objetivo y la TIR esperada; la ficha completa va en el diario. Luego la lista para Investing (Londres:
    precio en GBX y comisión en GBP) y el enlace al panel https://claude.ai/artifact/46h4ity964Kmw8rMaB8dxR. Si NO hubo
-   operaciones, el mensaje final es solo «Sin operaciones.» y una línea de estado.
+   operaciones, el mensaje final es solo «Sin operaciones.» y una línea de estado; si la vigilancia ha sacado algo en 🔔, añade otra línea
+   con el valor, su TIR y por qué no se ha comprado.
