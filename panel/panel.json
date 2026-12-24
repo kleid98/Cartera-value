@@ -1,16 +1,16 @@
 {
  "resumen": [
   {
-   "actualizado": "2026-12-23 23:04:55",
-   "valor_total_eur": 10260.25,
+   "actualizado": "2026-12-24 23:05:02",
+   "valor_total_eur": 10270.76,
    "aportado_eur": 10000.0,
-   "rentabilidad": 0.02602,
-   "caja_eur": 854.05,
-   "invertido_eur": 9406.19,
+   "rentabilidad": 0.02708,
+   "caja_eur": 853.7,
+   "invertido_eur": 9417.06,
    "n_posiciones": 19,
    "max_posiciones": 20,
    "rent_bench_principal": 0.00067,
-   "alfa": 0.02535,
+   "alfa": 0.02641,
    "n_provisionales": 18,
    "pendientes_investing": 0
   }
@@ -232,6 +232,13 @@
    "principal": 0.00067,
    "secundario": -0.00068,
    "control": 0.00703
+  },
+  {
+   "fecha": "2026-12-24",
+   "cartera": 0.02708,
+   "principal": 0.00067,
+   "secundario": -0.00068,
+   "control": 0.01258
   }
  ],
  "posiciones": [
@@ -248,7 +255,7 @@
    "pyg_eur": 63.5,
    "pyg_pct": 0.1289,
    "var_dia_pct": 0.008,
-   "peso": 0.0542,
+   "peso": 0.0541,
    "tir_esperada": 0.0246
   },
   {
@@ -260,12 +267,12 @@
    "estado": "Provisional",
    "cantidad": 14.0,
    "coste_eur": 500.01,
-   "valor_eur": 548.52,
-   "pyg_eur": 48.51,
-   "pyg_pct": 0.097,
-   "var_dia_pct": 0.0088,
+   "valor_eur": 549.92,
+   "pyg_eur": 49.91,
+   "pyg_pct": 0.0998,
+   "var_dia_pct": 0.0026,
    "peso": 0.0535,
-   "tir_esperada": 0.0147
+   "tir_esperada": 0.0138
   },
   {
    "ticker": "AYV.PA",
@@ -276,12 +283,12 @@
    "estado": "Provisional",
    "cantidad": 51.0,
    "coste_eur": 500.03,
-   "valor_eur": 532.44,
-   "pyg_eur": 32.41,
-   "pyg_pct": 0.0648,
-   "var_dia_pct": 0.0136,
-   "peso": 0.0519,
-   "tir_esperada": 0.0617
+   "valor_eur": 536.52,
+   "pyg_eur": 36.49,
+   "pyg_pct": 0.073,
+   "var_dia_pct": 0.0077,
+   "peso": 0.0522,
+   "tir_esperada": 0.059
   },
   {
    "ticker": "EN.PA",
@@ -292,12 +299,12 @@
    "estado": "Provisional",
    "cantidad": 11.0,
    "coste_eur": 492.54,
-   "valor_eur": 530.97,
-   "pyg_eur": 38.43,
-   "pyg_pct": 0.078,
-   "var_dia_pct": 0.0096,
-   "peso": 0.0518,
-   "tir_esperada": 0.0186
+   "valor_eur": 534.05,
+   "pyg_eur": 41.51,
+   "pyg_pct": 0.0843,
+   "var_dia_pct": 0.0058,
+   "peso": 0.052,
+   "tir_esperada": 0.0165
   },
   {
    "ticker": "LNR.TO",
@@ -308,12 +315,12 @@
    "estado": "Provisional",
    "cantidad": 9.0,
    "coste_eur": 489.18,
-   "valor_eur": 524.43,
-   "pyg_eur": 35.25,
-   "pyg_pct": 0.0721,
-   "var_dia_pct": 0.0056,
-   "peso": 0.0511,
-   "tir_esperada": 0.0331
+   "valor_eur": 523.82,
+   "pyg_eur": 34.64,
+   "pyg_pct": 0.0708,
+   "var_dia_pct": -0.0008,
+   "peso": 0.051,
+   "tir_esperada": 0.0335
   },
   {
    "ticker": "CNA.L",
@@ -324,28 +331,12 @@
    "estado": "Provisional",
    "cantidad": 263.0,
    "coste_eur": 502.14,
-   "valor_eur": 510.16,
-   "pyg_eur": 8.02,
-   "pyg_pct": 0.016,
-   "var_dia_pct": 0.0025,
-   "peso": 0.0497,
-   "tir_esperada": 0.0475
-  },
-  {
-   "ticker": "EDEN.PA",
-   "nombre": "Edenred SE",
-   "mercado": "PARIS",
-   "pais": "FR",
-   "sector": "Servicios",
-   "estado": "Definitiva",
-   "cantidad": 20.0,
-   "coste_eur": 489.24,
-   "valor_eur": 508.0,
-   "pyg_eur": 18.76,
-   "pyg_pct": 0.0383,
-   "var_dia_pct": 0.0004,
-   "peso": 0.0495,
-   "tir_esperada": 0.1051
+   "valor_eur": 511.75,
+   "pyg_eur": 9.61,
+   "pyg_pct": 0.0191,
+   "var_dia_pct": 0.0037,
+   "peso": 0.0498,
+   "tir_esperada": 0.0462
   },
   {
    "ticker": "AD.AS",
@@ -356,12 +347,28 @@
    "estado": "Provisional",
    "cantidad": 14.0,
    "coste_eur": 483.6,
-   "valor_eur": 507.22,
-   "pyg_eur": 23.62,
-   "pyg_pct": 0.0488,
-   "var_dia_pct": 0.0072,
-   "peso": 0.0494,
-   "tir_esperada": 0.0304
+   "valor_eur": 511.28,
+   "pyg_eur": 27.68,
+   "pyg_pct": 0.0572,
+   "var_dia_pct": 0.008,
+   "peso": 0.0498,
+   "tir_esperada": 0.0276
+  },
+  {
+   "ticker": "EDEN.PA",
+   "nombre": "Edenred SE",
+   "mercado": "PARIS",
+   "pais": "FR",
+   "sector": "Servicios",
+   "estado": "Definitiva",
+   "cantidad": 20.0,
+   "coste_eur": 489.24,
+   "valor_eur": 510.2,
+   "pyg_eur": 20.96,
+   "pyg_pct": 0.0428,
+   "var_dia_pct": 0.0043,
+   "peso": 0.0497,
+   "tir_esperada": 0.1036
   },
   {
    "ticker": "NN.AS",
@@ -372,12 +379,12 @@
    "estado": "Provisional",
    "cantidad": 6.0,
    "coste_eur": 489.94,
-   "valor_eur": 505.44,
-   "pyg_eur": 15.5,
-   "pyg_pct": 0.0316,
-   "var_dia_pct": 0.0152,
+   "valor_eur": 505.92,
+   "pyg_eur": 15.98,
+   "pyg_pct": 0.0326,
+   "var_dia_pct": 0.0009,
    "peso": 0.0493,
-   "tir_esperada": 0.0529
+   "tir_esperada": 0.0526
   },
   {
    "ticker": "BP.L",
@@ -388,12 +395,12 @@
    "estado": "Provisional",
    "cantidad": 74.0,
    "coste_eur": 501.62,
-   "valor_eur": 498.91,
-   "pyg_eur": -2.71,
-   "pyg_pct": -0.0054,
-   "var_dia_pct": -0.0041,
-   "peso": 0.0486,
-   "tir_esperada": 0.0374
+   "valor_eur": 496.5,
+   "pyg_eur": -5.12,
+   "pyg_pct": -0.0102,
+   "var_dia_pct": -0.0043,
+   "peso": 0.0483,
+   "tir_esperada": 0.0389
   },
   {
    "ticker": "NWG.L",
@@ -404,12 +411,12 @@
    "estado": "Provisional",
    "cantidad": 69.0,
    "coste_eur": 497.34,
-   "valor_eur": 492.66,
-   "pyg_eur": -4.68,
-   "pyg_pct": -0.0094,
-   "var_dia_pct": 0.0129,
+   "valor_eur": 492.87,
+   "pyg_eur": -4.47,
+   "pyg_pct": -0.009,
+   "var_dia_pct": 0.001,
    "peso": 0.048,
-   "tir_esperada": 0.1003
+   "tir_esperada": 0.1
   },
   {
    "ticker": "AZM.MI",
@@ -436,12 +443,12 @@
    "estado": "Provisional",
    "cantidad": 155.0,
    "coste_eur": 503.12,
-   "valor_eur": 482.02,
-   "pyg_eur": -21.1,
-   "pyg_pct": -0.0419,
-   "var_dia_pct": -0.0174,
-   "peso": 0.047,
-   "tir_esperada": 0.0901
+   "valor_eur": 478.42,
+   "pyg_eur": -24.7,
+   "pyg_pct": -0.0491,
+   "var_dia_pct": -0.0069,
+   "peso": 0.0466,
+   "tir_esperada": 0.0929
   },
   {
    "ticker": "BNP.PA",
@@ -452,12 +459,12 @@
    "estado": "Provisional",
    "cantidad": 5.0,
    "coste_eur": 483.42,
-   "valor_eur": 476.5,
-   "pyg_eur": -6.92,
-   "pyg_pct": -0.0143,
-   "var_dia_pct": 0.0139,
-   "peso": 0.0464,
-   "tir_esperada": 0.091
+   "valor_eur": 477.55,
+   "pyg_eur": -5.87,
+   "pyg_pct": -0.0121,
+   "var_dia_pct": 0.0022,
+   "peso": 0.0465,
+   "tir_esperada": 0.0902
   },
   {
    "ticker": "NOVO-B.CO",
@@ -468,12 +475,12 @@
    "estado": "Provisional",
    "cantidad": 13.0,
    "coste_eur": 475.61,
-   "valor_eur": 476.4,
-   "pyg_eur": 0.79,
-   "pyg_pct": 0.0017,
+   "valor_eur": 476.45,
+   "pyg_eur": 0.84,
+   "pyg_pct": 0.0018,
    "var_dia_pct": 0.0018,
    "peso": 0.0464,
-   "tir_esperada": 0.0723
+   "tir_esperada": 0.0724
   },
   {
    "ticker": "MAP.MC",
@@ -484,12 +491,12 @@
    "estado": "Provisional",
    "cantidad": 116.0,
    "coste_eur": 500.01,
-   "valor_eur": 475.14,
-   "pyg_eur": -24.87,
-   "pyg_pct": -0.0497,
-   "var_dia_pct": 0.0114,
-   "peso": 0.0463,
-   "tir_esperada": 0.0564
+   "valor_eur": 476.3,
+   "pyg_eur": -23.71,
+   "pyg_pct": -0.0474,
+   "var_dia_pct": 0.0024,
+   "peso": 0.0464,
+   "tir_esperada": 0.0555
   },
   {
    "ticker": "ISP.MI",
@@ -505,7 +512,7 @@
    "pyg_pct": -0.0733,
    "var_dia_pct": 0.014,
    "peso": 0.0451,
-   "tir_esperada": 0.082
+   "tir_esperada": 0.0821
   },
   {
    "ticker": "MG.TO",
@@ -516,12 +523,12 @@
    "estado": "Provisional",
    "cantidad": 8.0,
    "coste_eur": 449.4,
-   "valor_eur": 459.23,
-   "pyg_eur": 9.83,
-   "pyg_pct": 0.0219,
-   "var_dia_pct": 0.0163,
-   "peso": 0.0448,
-   "tir_esperada": 0.0794
+   "valor_eur": 455.2,
+   "pyg_eur": 5.8,
+   "pyg_pct": 0.0129,
+   "var_dia_pct": -0.0084,
+   "peso": 0.0443,
+   "tir_esperada": 0.0827
   },
   {
    "ticker": "TEP.PA",
@@ -532,12 +539,12 @@
    "estado": "Provisional",
    "cantidad": 6.0,
    "coste_eur": 442.13,
-   "valor_eur": 376.8,
-   "pyg_eur": -65.33,
-   "pyg_pct": -0.1478,
-   "var_dia_pct": 0.0185,
-   "peso": 0.0367,
-   "tir_esperada": 0.0702
+   "valor_eur": 378.96,
+   "pyg_eur": -63.17,
+   "pyg_pct": -0.1429,
+   "var_dia_pct": 0.0057,
+   "peso": 0.0369,
+   "tir_esperada": 0.0682
   }
  ],
  "operaciones": [
@@ -993,7 +1000,7 @@
    "clave": "control",
    "nombre": "MSCI World",
    "ticker": "IWDA.AS",
-   "rent": 0.00702
+   "rent": 0.01258
   }
  ]
 }
