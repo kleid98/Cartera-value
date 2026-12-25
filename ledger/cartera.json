@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24 23:05:02",
+ "actualizado": "2026-12-25 23:04:58",
  "valor_total_eur": 10270.76,
  "invertido_eur": 9417.06,
  "caja_eur": 853.7,
@@ -592,9 +592,9 @@
    "motivo": "Veto del bajista (condición 5)",
    "desde": "2026-11-11",
    "precio_ref": 1143.5,
-   "precio": 1090.0,
+   "precio": 1082.5,
    "dividendos": 0,
-   "rent_eur": -0.0249,
+   "rent_eur": -0.0316,
    "en_cartera": false
   },
   {
