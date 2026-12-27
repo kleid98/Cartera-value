@@ -1,379 +1,385 @@
-# Candidatos (cribado 2026-12-20 18:14)
+# Candidatos (cribado 2026-12-27 18:15)
 
-Universo: 580 · con datos: 575 · pasan filtros medibles: 369.
+Universo: 580 · con datos: 575 · pasan filtros medibles: 375.
 Puntuación = percentiles de rendimiento del beneficio, FCF yield, EV/EBITDA y caída desde máximos (financieras: beneficio, ROE/P-VC y dividendo).
 
 | # | Empresa | Ticker | Sector | País | Cap. (bn€) | PER fwd | EV/EBITDA | FCF yield | Div. | DN/EBITDA | vs máx. 52s | Punt. |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Crédit Agricole | ACA.PA | Bancos | FR | 46.08 | 6.2 | — | — | 11.4% | — | -25.3% | 0.975 |
-| 2 | Mazda Motor | 7261.T | Automóvil | JP | 3.62 | 3.6 | 0.9 | 36.3% | 5.6% | -1.32 | -28.9% | 0.97 |
-| 3 | Harbour Energy | HBR.L | Energía | GB | 4.43 | 4.0 | 1.7 | 100.9% | 4.8% | 0.81 | -21.4% | 0.953 |
-| 4 | Valeo | FR.PA | Automóvil | FR | 2.73 | 5.9 | 3.4 | 21.6% | 4.0% | 1.76 | -35.2% | 0.95 |
-| 5 | BNP Paribas | BNP.PA | Bancos | FR | 101.15 | 7.1 | — | — | 7.1% | — | -18.9% | 0.946 |
-| 6 | Teleperformance | TEP.PA | Servicios | FR | 3.57 | 4.5 | 4.8 | 32.4% | 7.6% | 2.53 | -26.3% | 0.93 |
-| 7 | Endeavour Mining | EDV.L | Materias primas | GB | 10.26 | 7.9 | 3.0 | 15.6% | 4.0% | -0.04 | -34.0% | 0.917 |
-| 8 | Ayvens | AYV.PA | Financieras | FR | 7.57 | 7.4 | 13.3 | — | 6.1% | 10.85 | -20.9% | 0.915 |
-| 9 | Norsk Hydro | NHY.OL | Materias primas | NO | 12.02 | 8.9 | 2.7 | 16.9% | 4.6% | 0.28 | -45.6% | 0.911 |
-| 10 | JD Sports Fashion | JD.L | Distribución | GB | 4.37 | 7.2 | 5.7 | 31.5% | 1.6% | 2.32 | -21.8% | 0.888 |
-| 11 | Intesa Sanpaolo | ISP.MI | Bancos | IT | 97.08 | 8.6 | — | — | 7.9% | — | -19.1% | 0.885 |
-| 12 | Neste | NESTE.HE | Energía | FI | 16.68 | 7.5 | 5.0 | 10.9% | 0.9% | 0.72 | -39.6% | 0.885 |
-| 13 | Galp Energia | GALP.LS | Energía | PT | 13.28 | 7.6 | 4.2 | 18.4% | 3.8% | 0.58 | -20.8% | 0.884 |
-| 14 | Linamar | LNR.TO | Automóvil | CA | 3.32 | 6.9 | 3.6 | 13.0% | 1.4% | 0.48 | -20.7% | 0.883 |
-| 15 | UniCredit | UCG.MI | Bancos | IT | 118.69 | 8.9 | — | — | 7.7% | — | -8.3% | 0.87 |
-| 16 | Cenovus Energy | CVE.TO | Energía | CA | 44.43 | 7.9 | 4.3 | 15.0% | 2.4% | 0.35 | -21.3% | 0.866 |
-| 17 | BP | BP.L | Energía | GB | 100.86 | 7.4 | 2.7 | 15.8% | 4.7% | 0.56 | -14.5% | 0.864 |
-| 18 | OMV | OMV.VI | Energía | AT | 21.85 | 7.3 | 4.4 | 36.5% | 4.7% | 0.66 | -12.0% | 0.863 |
-| 19 | Mapfre | MAP.MC | Seguros | ES | 12.15 | 9.4 | 3.6 | — | 4.8% | 0.22 | -14.3% | 0.86 |
-| 20 | Umicore | UMI.BR | Químicas | BE | 4.16 | 9.4 | 4.1 | 12.9% | 2.9% | 1.06 | -36.0% | 0.859 |
-| 21 | Azimut | AZM.MI | Gestión de activos | IT | 4.87 | 9.3 | 7.0 | 2.0% | 5.7% | -0.31 | -11.4% | 0.854 |
-| 22 | ING Groep | INGA.AS | Bancos | NL | 74.51 | 8.8 | — | — | 4.4% | — | -18.6% | 0.851 |
-| 23 | Bankinter | BKT.MC | Bancos | ES | 11.6 | 8.9 | — | — | 5.1% | — | -24.2% | 0.843 |
-| 24 | Société Générale | GLE.PA | Bancos | FR | 48.28 | 7.2 | — | — | 2.7% | — | -20.6% | 0.841 |
-| 25 | Methanex | MX.TO | Químicas | CA | 4.22 | 7.9 | 6.3 | 26.2% | 1.3% | 1.52 | -16.5% | 0.84 |
-| 26 | Whitecap Resources | WCP.TO | Energía | CA | 12.52 | 8.9 | 4.9 | 11.0% | 4.7% | 0.51 | -23.5% | 0.832 |
-| 27 | Eiffage | FGR.PA | Construcción | FR | 10.92 | 9.5 | 6.0 | 18.7% | 4.4% | 2.81 | -23.8% | 0.83 |
-| 28 | Aegon | AGN.AS | Seguros | NL | 11.32 | 7.9 | — | -38.1% | 5.5% | — | -7.2% | 0.828 |
-| 29 | BBVA | BBVA.MC | Bancos | ES | 113.96 | 8.9 | — | — | 4.6% | — | -18.2% | 0.826 |
-| 30 | Vallourec | VK.PA | Energía | FR | 4.2 | 9.9 | 5.3 | 10.4% | 0.0% | 0.15 | -42.8% | 0.826 |
-| 31 | Centrica | CNA.L | Utilities | GB | 8.72 | 12.2 | 1.5 | 29.4% | 3.6% | -0.15 | -26.9% | 0.822 |
-| 32 | Banco BPM | BAMI.MI | Bancos | IT | 20.8 | 10.0 | — | — | 7.7% | — | -20.8% | 0.819 |
-| 33 | SpareBank 1 SMN | MING.OL | Bancos | NO | 2.94 | 11.0 | — | — | 6.2% | — | -3.2% | 0.818 |
-| 34 | AIB Group | A5G.IR | Bancos | IE | 21.41 | 10.2 | — | — | 6.4% | — | -12.2% | 0.809 |
-| 35 | Magna International | MG.TO | Automóvil | CA | 14.33 | 7.8 | 6.3 | 15.2% | 3.3% | 1.15 | -15.2% | 0.807 |
-| 36 | Shell | SHEL.L | Energía | GB | 245.46 | 8.3 | 3.7 | 11.1% | 3.4% | 0.59 | -10.8% | 0.804 |
-| 37 | Nordea | NDA-FI.HE | Bancos | FI | 52.94 | 10.0 | — | — | 8.3% | — | -13.9% | 0.803 |
-| 38 | ITV | ITV.L | Medios | GB | 2.81 | 8.7 | 6.0 | 9.0% | 7.7% | 1.24 | -25.2% | 0.802 |
-| 39 | Suncor Energy | SU.TO | Energía | CA | 70.92 | 8.9 | 5.0 | 11.1% | 2.9% | 0.28 | -15.6% | 0.801 |
-| 40 | BPER Banca | BPE.MI | Bancos | IT | 25.21 | 9.3 | — | — | 7.4% | — | -19.3% | 0.801 |
-| 41 | NN Group | NN.AS | Seguros | NL | 20.78 | 9.0 | -6.5 | -15.7% | 5.1% | -10.7 | -3.4% | 0.799 |
-| 42 | Vår Energi | VAR.OL | Energía | NO | 11.1 | 7.4 | 10.9 | 50.3% | 12.7% | 0.33 | -27.0% | 0.799 |
-| 43 | SCOR | SCR.PA | Seguros | FR | 6.81 | 8.3 | 6.3 | -5.2% | 5.1% | -0.29 | -0.5% | 0.791 |
-| 44 | Sofina | SOF.BR | Holding | BE | 10.0 | — | — | 4.5% | 1.3% | — | -0.7% | 0.785 |
-| 45 | CaixaBank | CABK.MC | Bancos | ES | 72.58 | 9.7 | — | — | 4.9% | — | -22.8% | 0.782 |
-| 46 | KBC Group | KBC.BR | Bancos | BE | 41.15 | 9.3 | — | — | 4.9% | — | -23.2% | 0.782 |
-| 47 | TotalEnergies | TTE.PA | Energía | FR | 166.95 | 7.3 | 4.1 | 7.8% | 4.8% | 0.52 | -10.9% | 0.773 |
-| 48 | Raiffeisen Bank International | RBI.VI | Bancos | AT | 19.23 | 8.8 | — | — | 2.7% | — | -12.3% | 0.773 |
-| 49 | Aisin | 7259.T | Automóvil | JP | 8.83 | 9.8 | 4.1 | 6.7% | 3.4% | 0.34 | -28.4% | 0.772 |
-| 50 | Japan Post Insurance | 7181.T | Seguros | JP | 10.82 | 7.5 | 6.4 | -36.9% | 2.7% | 3.85 | -10.3% | 0.771 |
-| 51 | Repsol | REP.MC | Energía | ES | 28.39 | 5.5 | 3.4 | 6.2% | 4.1% | 0.32 | -13.8% | 0.768 |
-| 52 | ABN AMRO | ABN.AS | Bancos | NL | 30.16 | 9.6 | — | — | 3.8% | — | -16.6% | 0.767 |
-| 53 | Airtel Africa | AAF.L | Telecomunicaciones | GB | 12.5 | 11.3 | 5.3 | 9.2% | 1.9% | 1.84 | -33.5% | 0.765 |
-| 54 | Julius Baer | BAER.SW | Bancos | CH | 13.62 | 10.4 | — | — | 4.2% | — | -21.4% | 0.758 |
-| 55 | Banco Santander | SAN.MC | Bancos | ES | 147.69 | 8.3 | — | — | 2.5% | — | -21.9% | 0.757 |
-| 56 | ORIX | 8591.T | Financieras | JP | 32.5 | 11.1 | 9.5 | 37.3% | 3.3% | 4.36 | -21.3% | 0.757 |
-| 57 | Bank of Ireland | BIRG.IR | Bancos | IE | 16.49 | 9.4 | — | — | 4.8% | — | -15.0% | 0.753 |
-| 58 | Coface | COFA.PA | Seguros | FR | 2.44 | 10.6 | 18.3 | -14.5% | 7.9% | 10.91 | -7.4% | 0.753 |
-| 59 | Eni | ENI.MI | Energía | IT | 67.11 | 8.0 | 6.2 | 8.7% | 4.8% | 1.35 | -14.9% | 0.752 |
-| 60 | Mitsubishi Chemical | 4188.T | Químicas | JP | 8.3 | 11.6 | 5.4 | 14.1% | 3.0% | 2.1 | -19.0% | 0.752 |
-| 61 | Bellway | BWY.L | Construcción residencial | GB | 2.73 | 11.7 | 6.8 | 14.1% | 3.6% | -0.43 | -28.2% | 0.751 |
-| 62 | BAWAG Group | BG.VI | Bancos | AT | 11.34 | 9.1 | — | — | 4.2% | — | -20.2% | 0.748 |
-| 63 | Edenred | EDEN.PA | Servicios | FR | 5.72 | 10.6 | 7.2 | 17.4% | 5.4% | 1.65 | -18.8% | 0.745 |
-| 64 | Poste Italiane | PST.MI | Seguros | IT | 38.44 | 12.5 | 34.7 | 6.1% | 5.4% | 25.42 | -18.2% | 0.745 |
-| 65 | Bilfinger | GBF.DE | Servicios | DE | 2.05 | 10.2 | 6.0 | 6.4% | 5.2% | -0.2 | -57.0% | 0.745 |
-| 66 | Haseko | 1808.T | Construcción residencial | JP | 3.83 | 11.7 | 6.8 | 12.5% | 4.0% | 1.37 | -29.3% | 0.743 |
-| 67 | Unicaja | UNI.MC | Bancos | ES | 7.71 | 10.5 | — | — | 5.0% | — | -18.6% | 0.734 |
-| 68 | voestalpine | VOE.VI | Materias primas | AT | 5.6 | 6.8 | 5.4 | 3.5% | 2.3% | 1.05 | -33.8% | 0.731 |
-| 69 | Barratt Redrow | BTRW.L | Construcción residencial | GB | 4.48 | 10.0 | 6.3 | 6.4% | 2.1% | -1.43 | -30.9% | 0.73 |
-| 70 | Commerzbank | CBK.DE | Bancos | DE | 34.48 | 8.2 | — | — | 3.5% | — | -26.4% | 0.73 |
-| 71 | Danske Bank | DANSKE.CO | Bancos | DK | 37.92 | 10.6 | — | — | 4.8% | — | -7.8% | 0.729 |
-| 72 | Johnson Matthey | JMAT.L | Químicas | GB | 3.79 | 10.4 | 9.8 | 38.3% | 3.7% | 1.96 | -20.1% | 0.728 |
-| 73 | Munich Re | MUV2.DE | Seguros | DE | 72.75 | 11.2 | — | — | 4.2% | — | -4.1% | 0.726 |
-| 74 | DNB Bank | DNB.OL | Bancos | NO | 41.79 | 11.0 | — | — | 5.7% | — | -4.8% | 0.726 |
-| 75 | IG Group | IGG.L | Financieras | GB | 4.07 | 7.5 | — | — | 4.6% | — | -50.8% | 0.726 |
-| 76 | Arkema | AKE.PA | Químicas | FR | 4.16 | 11.2 | 6.1 | 10.0% | 6.7% | 2.35 | -18.8% | 0.725 |
-| 77 | Vicat | VCT.PA | Materiales de construcción | FR | 2.85 | 9.1 | 6.3 | 6.3% | 3.1% | 1.88 | -21.7% | 0.714 |
-| 78 | Canadian Natural Resources | CNQ.TO | Energía | CA | 84.42 | 10.7 | 6.5 | 9.3% | 4.0% | 0.67 | -18.4% | 0.712 |
-| 79 | Berkeley Group | BKG.L | Construcción residencial | GB | 3.09 | 13.9 | 5.9 | 10.8% | 0.0% | -0.87 | -35.3% | 0.71 |
-| 80 | Saint-Gobain | SGO.PA | Materiales de construcción | FR | 34.61 | 11.0 | 7.1 | 9.0% | 3.3% | 1.75 | -22.1% | 0.703 |
-| 81 | Swiss Re | SREN.SW | Seguros | CH | 46.83 | 11.7 | 6.9 | — | 4.2% | 0.53 | -8.0% | 0.702 |
-| 82 | Yamaha Motor | 7272.T | Automóvil | JP | 9.65 | 9.1 | 6.9 | 8.8% | 4.1% | 1.61 | -13.5% | 0.702 |
-| 83 | Volvo Car | VOLCAR-B.ST | Automóvil | SE | 2.32 | 4.5 | 2.5 | -35.5% | 0.0% | 0.89 | -74.1% | 0.699 |
-| 84 | Krones | KRN.DE | Industria | DE | 3.31 | 10.1 | 5.3 | 4.9% | 2.7% | -0.6 | -27.3% | 0.698 |
-| 85 | Mitsubishi Motors | 7211.T | Automóvil | JP | 2.08 | 2.9 | 3.1 | -24.5% | 3.7% | 0.83 | -41.3% | 0.698 |
-| 86 | Bouygues | EN.PA | Construcción | FR | 18.06 | 12.1 | 6.2 | 16.8% | 4.6% | 1.93 | -12.4% | 0.695 |
-| 87 | Banca Mediolanum | BMED.MI | Bancos | IT | 15.45 | 12.8 | — | — | 5.4% | — | -16.0% | 0.69 |
-| 88 | AXA | CS.PA | Seguros | FR | 95.66 | 10.5 | — | -27.6% | 5.0% | — | -1.9% | 0.689 |
-| 89 | Inpex | 1605.T | Energía | JP | 21.15 | 12.1 | 3.8 | — | 3.4% | 0.88 | -34.4% | 0.682 |
-| 90 | Taylor Wimpey | TW.L | Construcción residencial | GB | 2.83 | 16.2 | 6.0 | 11.7% | 5.9% | -0.33 | -40.2% | 0.677 |
-| 91 | Technip Energies | TE.PA | Energía | FR | 6.1 | 12.3 | 7.3 | 20.4% | 2.8% | -7.93 | -14.8% | 0.676 |
-| 92 | Baytex Energy | BTE.TO | Energía | CA | 2.42 | 7.6 | 3.7 | -2.6% | 1.7% | -0.58 | -29.6% | 0.676 |
-| 93 | Colruyt | COLR.BR | Distribución alimentaria | BE | 4.35 | 13.1 | 5.5 | 17.5% | 3.8% | 0.17 | -8.2% | 0.673 |
-| 94 | Equinor | EQNR.OL | Energía | NO | 83.12 | 7.9 | 18.7 | 36.4% | 4.2% | 0.12 | -17.2% | 0.67 |
-| 95 | Investec | INVP.L | Bancos | GB | 4.11 | 5.8 | — | — | 7.2% | — | -20.4% | 0.667 |
-| 96 | Boliden | BOL.ST | Materias primas | SE | 11.11 | 9.0 | 5.0 | 0.5% | 2.5% | 0.62 | -39.4% | 0.666 |
-| 97 | Capgemini | CAP.PA | Tecnología | FR | 20.89 | 9.2 | 9.6 | 9.1% | 2.8% | 2.56 | -16.3% | 0.665 |
-| 98 | Bank of Nova Scotia | BNS.TO | Bancos | CA | 89.01 | 10.9 | — | — | 4.0% | — | -16.1% | 0.664 |
-| 99 | GSK | GSK.L | Salud | GB | 90.4 | 10.0 | 8.3 | 7.3% | 3.6% | 1.81 | -17.8% | 0.661 |
-| 100 | Yara | YAR.OL | Químicas | NO | 9.39 | 9.6 | 35.8 | 22.1% | 5.6% | 1.02 | -34.2% | 0.661 |
-| 101 | Imperial Brands | IMB.L | Tabaco | GB | 31.94 | 9.0 | 8.6 | 10.0% | 4.6% | 2.15 | -4.7% | 0.659 |
-| 102 | Pirelli | PIRC.MI | Automóvil | IT | 6.78 | 11.3 | 6.7 | 8.9% | 3.8% | 1.69 | -12.8% | 0.659 |
-| 103 | Hannover Rück | HNR1.DE | Seguros | DE | 35.12 | 11.9 | 9.4 | 13.2% | 4.4% | -1.26 | -5.8% | 0.658 |
-| 104 | Credito Emiliano | CE.MI | Bancos | IT | 6.79 | 11.8 | — | — | 3.8% | — | -8.2% | 0.657 |
-| 105 | Nomura Holdings | 8604.T | Financieras | JP | 23.29 | 15.1 | — | — | 5.1% | — | -18.4% | 0.653 |
-| 106 | SpareBank 1 Sør-Norge | SB1NO.OL | Bancos | NO | 7.68 | 11.9 | — | — | 5.4% | — | -7.3% | 0.65 |
-| 107 | Morgan Sindall | MGNS.L | Construcción | GB | 2.45 | 12.2 | 6.5 | 6.9% | 3.7% | -1.36 | -24.4% | 0.649 |
-| 108 | Bayer | BAYN.DE | Salud | DE | 53.44 | 11.1 | 7.6 | 10.9% | 0.2% | 2.69 | -7.1% | 0.646 |
-| 109 | Rio Tinto | RIO.L | Materias primas | GB | 116.73 | 10.7 | 5.1 | 2.9% | 5.9% | 0.58 | -34.2% | 0.645 |
-| 110 | NatWest | NWG.L | Bancos | GB | 54.6 | 7.3 | — | — | 6.1% | — | -26.6% | 0.642 |
-| 111 | freenet | FNTN.DE | Telecomunicaciones | DE | 3.24 | 11.9 | 10.4 | 17.5% | 7.7% | 1.89 | -19.0% | 0.642 |
-| 112 | TUI | TUI1.DE | Consumo discrecional | DE | 3.58 | 4.8 | 5.6 | -13.1% | 2.6% | 1.45 | -26.2% | 0.641 |
-| 113 | Stella-Jones | SJ.TO | Materias primas | CA | 2.32 | 11.9 | 9.9 | 8.9% | 2.1% | 2.8 | -35.1% | 0.641 |
-| 114 | Erste Group | EBS.VI | Bancos | AT | 40.23 | 9.1 | — | — | 0.7% | — | -18.3% | 0.638 |
-| 115 | ASR Nederland | ASRNL.AS | Seguros | NL | 15.98 | 12.1 | -7.3 | 37.1% | 4.5% | -9.46 | -5.3% | 0.638 |
-| 116 | Idemitsu Kosan | 5019.T | Energía | JP | 7.52 | 8.3 | 4.4 | -32.9% | 4.0% | 2.68 | -36.2% | 0.638 |
-| 117 | Drax Group | DRX.L | Utilities | GB | 3.35 | 13.9 | 5.1 | 9.8% | 3.6% | 1.35 | -11.4% | 0.637 |
-| 118 | Sopra Steria | SOP.PA | Tecnología | FR | 3.87 | 10.0 | 9.0 | 10.9% | 2.7% | 2.02 | -4.8% | 0.637 |
-| 119 | Banca Monte dei Paschi | BMPS.MI | Bancos | IT | 32.58 | 11.8 | — | — | 8.1% | — | -11.3% | 0.633 |
-| 120 | Huhtamäki | HUH1V.HE | Materias primas | FI | 2.75 | 10.6 | 8.1 | 6.3% | 4.4% | 2.39 | -20.0% | 0.633 |
-| 121 | Evonik | EVK.DE | Químicas | DE | 8.62 | 12.5 | 7.8 | 9.6% | 5.4% | 2.15 | -17.9% | 0.632 |
-| 122 | Kobe Steel | 5406.T | Materias primas | JP | 4.41 | 6.9 | 5.5 | -1.5% | 4.2% | 2.29 | -19.6% | 0.632 |
-| 123 | Brembo | BRE.MI | Automóvil | IT | 3.05 | 11.3 | 6.8 | 5.9% | 3.2% | 1.31 | -20.4% | 0.631 |
-| 124 | Hugo Boss | BOSS.DE | Lujo | DE | 2.6 | 13.6 | 6.9 | 20.3% | 0.1% | 1.45 | -6.7% | 0.629 |
-| 125 | BRP | DOO.TO | Consumo discrecional | CA | 3.56 | 15.3 | 9.0 | 18.0% | 1.2% | 2.4 | -25.9% | 0.623 |
-| 126 | NSK | 6471.T | Automóvil | JP | 2.9 | 17.6 | 6.7 | 13.6% | 3.3% | 1.75 | -27.7% | 0.621 |
-| 127 | SEB | SEB-A.ST | Bancos | SE | 34.67 | 12.7 | — | — | 4.3% | — | -15.6% | 0.62 |
-| 128 | Isuzu Motors | 7202.T | Automóvil | JP | 8.05 | 8.1 | 6.0 | -14.1% | 4.5% | 1.84 | -29.3% | 0.62 |
-| 129 | Talanx | TLX.DE | Seguros | DE | 35.25 | 11.4 | — | — | 2.7% | 0.0 | -2.4% | 0.618 |
-| 130 | Ahold Delhaize | AD.AS | Distribución alimentaria | NL | 31.14 | 12.3 | 8.6 | 9.6% | 3.5% | 2.97 | -16.1% | 0.615 |
-| 131 | Seiko Epson | 6724.T | Tecnología | JP | 5.29 | 14.4 | 5.0 | 7.9% | 2.8% | -0.36 | -16.2% | 0.615 |
-| 132 | Kingfisher | KGF.L | Distribución | GB | 6.89 | 12.2 | 7.6 | 10.6% | 3.5% | 1.85 | -9.7% | 0.613 |
-| 133 | Banco Comercial Português | BCP.LS | Bancos | PT | 15.17 | 10.7 | — | — | 3.3% | — | -15.5% | 0.611 |
-| 134 | Jyske Bank | JYSK.CO | Bancos | DK | 7.82 | 10.5 | — | — | 2.4% | — | -8.8% | 0.61 |
-| 135 | Teck Resources | TECK-B.TO | Materias primas | CA | 24.19 | 14.1 | 5.4 | 6.2% | 0.7% | 0.4 | -23.8% | 0.609 |
-| 136 | Sumitomo Rubber | 5110.T | Automóvil | JP | 2.97 | 10.5 | 4.7 | -1.4% | 4.0% | 1.62 | -30.1% | 0.609 |
-| 137 | Vontobel | VONN.SW | Gestión de activos | CH | 5.09 | 13.1 | — | — | 3.6% | — | -11.6% | 0.608 |
-| 138 | Buzzi | BZU.MI | Materiales de construcción | IT | 7.57 | 9.0 | 6.1 | 0.3% | 1.6% | -0.61 | -21.0% | 0.603 |
-| 139 | Svenska Handelsbanken | SHB-A.ST | Bancos | SE | 27.53 | 13.6 | — | — | 5.3% | — | -6.3% | 0.602 |
-| 140 | Telecom Italia | TIT.MI | Telecomunicaciones | IT | 12.5 | 21.2 | 6.5 | 14.5% | 0.0% | 2.91 | -28.4% | 0.599 |
-| 141 | Hafnia | HAFNI.OL | Transporte | NO | 4.15 | 8.4 | 57.9 | 8.9% | 12.9% | 0.87 | -21.7% | 0.593 |
-| 142 | UBS | UBSG.SW | Bancos | CH | 121.4 | 10.1 | — | — | 2.3% | — | -17.3% | 0.592 |
-| 143 | Aurubis | NDA.DE | Materias primas | DE | 5.19 | 11.7 | 3.2 | -6.8% | 1.8% | 0.1 | -47.2% | 0.592 |
-| 144 | Lloyds Banking Group | LLOY.L | Bancos | GB | 62.26 | 8.2 | — | — | 4.5% | — | -25.4% | 0.589 |
-| 145 | Zalando | ZAL.DE | Distribución | DE | 6.36 | 13.2 | 9.5 | 13.1% | 0.0% | 0.07 | -14.4% | 0.589 |
-| 146 | TP ICAP | TCAP.L | Financieras | GB | 2.75 | 8.6 | — | — | 5.4% | — | -9.0% | 0.587 |
-| 147 | Sanofi | SAN.PA | Salud | FR | 116.38 | 10.2 | 8.8 | 7.1% | 4.3% | 0.94 | -5.3% | 0.585 |
-| 148 | Amundi | AMUN.PA | Gestión de activos | FR | 19.63 | 11.8 | 8.0 | — | 4.4% | -2.28 | -3.6% | 0.585 |
-| 149 | CAF | CAF.MC | Industria | ES | 2.4 | 10.8 | 7.9 | — | 2.2% | 0.85 | -14.9% | 0.585 |
-| 150 | Associated British Foods | ABF.L | Consumo básico | GB | 15.28 | 11.2 | 7.2 | 4.9% | 3.5% | 1.31 | -16.5% | 0.584 |
-| 151 | CIE Automotive | CIE.MC | Automóvil | ES | 3.43 | 9.1 | — | — | 3.3% | 1.23 | -12.3% | 0.583 |
-| 152 | Deutsche Lufthansa | LHA.DE | Transporte | DE | 10.51 | 7.0 | 5.1 | -46.5% | 3.8% | 1.82 | -15.0% | 0.582 |
-| 153 | Aker | AKER.OL | Holding | NO | 6.89 | 38.1 | 4.2 | 16.4% | 5.8% | 1.47 | -38.9% | 0.581 |
-| 154 | ENEOS Holdings | 5020.T | Energía | JP | 17.74 | 11.8 | 4.3 | 1.6% | 3.2% | 1.33 | -24.3% | 0.58 |
-| 155 | Manulife | MFC.TO | Seguros | CA | 61.24 | 11.4 | 8.9 | 5.3% | 3.4% | -0.53 | -11.1% | 0.58 |
-| 156 | Banco Sabadell | SAB.MC | Bancos | ES | 15.63 | 10.0 | — | — | 2.1% | — | -12.0% | 0.58 |
-| 157 | DWS Group | DWS.DE | Gestión de activos | DE | 13.21 | 12.0 | 6.8 | — | 4.6% | -2.34 | -16.1% | 0.578 |
-| 158 | Man Group | EMG.L | Gestión de activos | GB | 3.86 | 7.9 | 6.6 | -2.4% | 4.4% | -0.02 | -16.5% | 0.576 |
-| 159 | Kemira | KEMIRA.HE | Químicas | FI | 2.25 | 12.2 | 7.4 | 4.5% | 4.9% | 1.64 | -27.4% | 0.576 |
-| 160 | Michelin | ML.PA | Automóvil | FR | 21.34 | 9.2 | — | — | 0.0% | — | -10.8% | 0.575 |
-| 161 | UPM-Kymmene | UPM.HE | Materias primas | FI | 10.86 | 12.9 | 10.7 | 8.1% | 7.3% | 2.31 | -26.3% | 0.575 |
-| 162 | Air France-KLM | AF.PA | Transporte | FR | 4.13 | 3.2 | 4.0 | -22.9% | 0.0% | 2.53 | -4.1% | 0.571 |
-| 163 | Eurazeo | RF.PA | Gestión de activos | FR | 3.23 | 5.9 | -1608.8 | -3.4% | 5.8% | — | -4.3% | 0.571 |
-| 164 | Banca Generali | BGN.MI | Bancos | IT | 6.42 | 14.7 | — | — | 5.2% | — | -19.4% | 0.57 |
-| 165 | Aozora Bank | 8304.T | Bancos | JP | 2.18 | 14.6 | — | — | 3.6% | — | -24.4% | 0.57 |
-| 166 | Glanbia | GL9.IR | Consumo básico | IE | 4.47 | 12.0 | 10.9 | 7.0% | 2.4% | 1.71 | -26.3% | 0.569 |
-| 167 | Elis | ELIS.PA | Servicios | FR | 6.13 | 11.8 | 6.5 | 5.7% | 1.0% | 2.86 | -9.6% | 0.569 |
-| 168 | Alten | ATE.PA | Tecnología | FR | 3.3 | 11.1 | 9.1 | 10.0% | 1.6% | -0.08 | -0.8% | 0.567 |
-| 169 | DCC | DCC.L | Distribución | GB | 6.62 | 12.0 | 8.8 | 9.4% | 3.3% | 1.68 | -3.9% | 0.563 |
-| 170 | Lundin Mining | LUN.TO | Materias primas | CA | 14.34 | 13.6 | 10.0 | 6.6% | 0.4% | -0.02 | -42.8% | 0.562 |
-| 171 | Clariant | CLN.SW | Químicas | CH | 3.54 | 11.6 | 8.8 | 6.5% | 4.2% | 2.64 | -10.3% | 0.559 |
-| 172 | Royal Unibrew | RBREW.CO | Bebidas | DK | 3.02 | 12.8 | 9.6 | 6.2% | 3.3% | 2.03 | -26.4% | 0.559 |
-| 173 | Barclays | BARC.L | Bancos | GB | 63.36 | 6.4 | — | — | 2.9% | — | -25.5% | 0.558 |
-| 174 | Generali | G.MI | Seguros | IT | 66.95 | 13.0 | 12.9 | 6.1% | 3.7% | 4.18 | -3.5% | 0.556 |
-| 175 | Ipsen | IPN.PA | Salud | FR | 14.24 | 11.7 | 8.9 | 7.3% | 0.9% | -0.68 | -5.9% | 0.553 |
-| 176 | Strabag | STR.VI | Construcción | AT | 12.95 | 13.1 | 6.4 | 8.5% | 2.6% | -1.53 | -1.8% | 0.553 |
-| 177 | Nexans | NEX.PA | Industria | FR | 4.5 | 11.0 | 7.5 | -0.1% | 2.8% | 1.39 | -38.9% | 0.552 |
-| 178 | NOS | NOS.LS | Telecomunicaciones | PT | 3.12 | 13.1 | 7.3 | 9.7% | 7.5% | 2.45 | -1.9% | 0.552 |
-| 179 | Ricoh | 7752.T | Tecnología | JP | 5.14 | 13.9 | 7.7 | 7.5% | 2.7% | 2.05 | -14.4% | 0.552 |
-| 180 | Fluidra | FDR.MC | Industria | ES | 3.48 | 12.0 | 11.9 | 6.4% | 3.6% | 2.95 | -29.4% | 0.551 |
-| 181 | Novo Nordisk | NOVO-B.CO | Salud | DK | 160.76 | 12.1 | 7.1 | 2.7% | 4.3% | 0.49 | -33.4% | 0.549 |
-| 182 | Nordex | NDX1.DE | Industria | DE | 9.29 | 14.0 | 7.8 | 5.8% | 0.0% | -1.87 | -24.1% | 0.547 |
-| 183 | Swedbank | SWED-A.ST | Bancos | SE | 38.63 | 15.2 | — | — | 5.4% | — | -8.7% | 0.543 |
-| 184 | Daiwa Securities | 8601.T | Financieras | JP | 13.33 | 16.9 | — | — | 4.7% | — | -12.6% | 0.541 |
-| 185 | Unipol | UNI.MI | Seguros | IT | 20.25 | 12.8 | 6.8 | — | 4.1% | 0.8 | -6.8% | 0.539 |
-| 186 | Ackermans & van Haaren | ACKB.BR | Holding | BE | 8.24 | 12.5 | 8.0 | 6.2% | 1.8% | -0.17 | -15.9% | 0.534 |
-| 187 | Grafton Group | GFTU.L | Distribución | GB | 2.18 | 11.8 | 10.8 | 8.2% | 3.9% | 1.57 | -8.6% | 0.533 |
-| 188 | Valmet | VALMT.HE | Industria | FI | 5.19 | 11.8 | 9.3 | 6.8% | 4.8% | 1.75 | -7.2% | 0.531 |
-| 189 | A2A | A2A.MI | Utilities | IT | 6.63 | 10.6 | 6.4 | -3.3% | 4.7% | 2.91 | -18.9% | 0.525 |
-| 190 | Allianz | ALV.DE | Seguros | DE | 172.75 | 13.9 | 7.6 | — | 3.8% | -1.28 | -3.3% | 0.522 |
-| 191 | Uniqa | UQA.VI | Seguros | AT | 6.68 | 13.2 | 14.8 | — | 3.3% | 1.96 | -0.7% | 0.521 |
-| 192 | Rockwool | ROCK-B.CO | Materiales de construcción | DK | 4.72 | 12.7 | 38.6 | 9.7% | 2.4% | -0.13 | -27.6% | 0.52 |
-| 193 | Wendel | MF.PA | Holding | FR | 3.32 | 17.1 | 8.9 | -10.6% | 7.2% | 3.95 | -6.3% | 0.516 |
-| 194 | Hikma Pharmaceuticals | HIK.L | Salud | GB | 4.18 | 9.3 | 6.1 | 0.3% | 3.9% | 1.9 | -4.1% | 0.515 |
-| 195 | ARC Resources | ARX.TO | Energía | CA | 12.42 | 12.1 | 6.3 | 5.4% | 2.5% | 0.94 | -1.4% | 0.511 |
-| 196 | Nutrien | NTR.TO | Químicas | CA | 29.16 | 13.0 | 10.5 | 6.3% | 3.4% | 2.38 | -18.7% | 0.509 |
-| 197 | Rentokil Initial | RTO.L | Servicios | GB | 11.21 | 16.6 | 10.5 | 8.8% | 2.5% | 2.93 | -26.0% | 0.507 |
-| 198 | Ericsson | ERIC-B.ST | Tecnología | SE | 31.33 | 15.3 | 9.2 | 8.1% | 2.8% | -0.36 | -14.9% | 0.506 |
-| 199 | Smith & Nephew | SN.L | Salud | GB | 12.16 | 14.1 | 9.7 | 8.1% | 2.4% | 2.19 | -12.2% | 0.503 |
-| 200 | EQB | EQB.TO | Bancos | CA | 2.92 | 8.5 | — | — | 2.4% | — | -29.1% | 0.503 |
-| 201 | Zurich Insurance | ZURN.SW | Seguros | CH | 108.17 | 15.2 | 7.4 | -0.4% | 4.5% | -1.5 | -0.4% | 0.502 |
-| 202 | Element Fleet | EFN.TO | Financieras | CA | 5.64 | 10.8 | 15.1 | 23.9% | 2.7% | 7.88 | -39.6% | 0.501 |
-| 203 | Tosoh | 4042.T | Químicas | JP | 4.47 | 11.5 | 6.5 | -2.5% | 4.0% | 0.68 | -18.1% | 0.5 |
-| 204 | M&G | MNG.L | Gestión de activos | GB | 8.85 | 10.0 | 3.5 | 10.3% | 6.7% | 0.43 | -15.4% | 0.499 |
-| 205 | Mitie | MTO.L | Servicios | GB | 3.26 | 12.9 | 11.3 | 11.1% | 2.1% | 1.45 | -1.8% | 0.497 |
-| 206 | Maire | MAIRE.MI | Construcción | IT | 4.76 | 14.3 | 11.6 | 9.7% | 4.0% | 0.67 | -12.3% | 0.493 |
-| 207 | SKF | SKF-B.ST | Industria | SE | 10.78 | 14.9 | 11.6 | 15.3% | 3.0% | 0.79 | -6.2% | 0.489 |
-| 208 | D'Ieteren | DIE.BR | Holding | BE | 8.88 | 11.0 | 21.9 | 6.9% | 1.2% | 4.54 | -15.6% | 0.488 |
-| 209 | Andritz | ANDR.VI | Industria | AT | 8.22 | 14.0 | 9.4 | 8.5% | 3.2% | -0.9 | -4.3% | 0.488 |
-| 210 | Serco | SRP.L | Servicios | GB | 3.32 | 14.1 | 13.5 | 13.0% | 1.6% | 2.7 | -10.1% | 0.487 |
-| 211 | JTEKT | 6473.T | Automóvil | JP | 3.83 | 16.6 | 5.1 | 5.6% | 3.4% | 0.42 | -8.1% | 0.487 |
-| 212 | Aviva | AV.L | Seguros | GB | 26.43 | 10.6 | 2.4 | -10.3% | 5.5% | -4.9 | -3.8% | 0.484 |
-| 213 | Persimmon | PSN.L | Construcción residencial | GB | 4.5 | 11.6 | 7.9 | -5.5% | 5.0% | 0.33 | -24.4% | 0.483 |
-| 214 | Reckitt Benckiser | RKT.L | Consumo básico | GB | 41.03 | 15.3 | 12.2 | 9.0% | 4.0% | 2.61 | -16.8% | 0.479 |
-| 215 | Anglo American | AAL.L | Materias primas | GB | 43.42 | 19.4 | 7.5 | 5.6% | 0.9% | 1.23 | -27.0% | 0.476 |
-| 216 | AAK | AAK.ST | Consumo básico | SE | 4.31 | 13.2 | 9.5 | 2.7% | 2.9% | 0.6 | -31.1% | 0.476 |
-| 217 | Viscofan | VIS.MC | Consumo básico | ES | 2.34 | 13.9 | 9.9 | — | 6.2% | 1.11 | -16.4% | 0.473 |
-| 218 | Jerónimo Martins | JMT.LS | Distribución alimentaria | PT | 11.54 | 14.2 | 8.1 | 3.9% | 3.5% | 2.18 | -19.0% | 0.47 |
-| 219 | DHL Group | DHL.DE | Transporte | DE | 63.2 | 14.3 | 9.9 | 7.4% | 3.4% | 2.63 | -7.6% | 0.466 |
-| 220 | Aalberts | AALB.AS | Industria | NL | 4.32 | 11.9 | 10.6 | 5.2% | 2.9% | 2.08 | -9.9% | 0.465 |
-| 221 | Kawasaki Kisen | 9107.T | Transporte | JP | 10.39 | 8.7 | 12.1 | 0.9% | 3.9% | 0.4 | -15.4% | 0.465 |
-| 222 | Fielmann | FIE.DE | Distribución | DE | 3.4 | 14.8 | 9.0 | — | 3.4% | 1.4 | -15.5% | 0.464 |
-| 223 | Telenor | TEL.OL | Telecomunicaciones | NO | 17.42 | 15.0 | 9.5 | 4.7% | 7.0% | 1.86 | -23.0% | 0.463 |
-| 224 | British American Tobacco | BATS.L | Tabaco | GB | 113.87 | 11.5 | 11.5 | 3.7% | 5.5% | 2.9 | -17.3% | 0.462 |
-| 225 | Howden Joinery | HWDN.L | Distribución | GB | 5.07 | 14.0 | 11.3 | 5.4% | 2.8% | 0.93 | -20.0% | 0.46 |
-| 226 | Tesco | TSCO.L | Distribución alimentaria | GB | 39.34 | 15.5 | 9.5 | 6.5% | 2.8% | 2.25 | -14.2% | 0.458 |
-| 227 | BASF | BAS.DE | Químicas | DE | 42.56 | 15.6 | 9.9 | 7.1% | 4.6% | 2.96 | -12.6% | 0.457 |
-| 228 | Legal & General | LGEN.L | Seguros | GB | 18.57 | 11.9 | 22.5 | 49.5% | 7.5% | 9.49 | -7.5% | 0.451 |
-| 229 | Japan Post Holdings | 6178.T | Seguros | JP | 34.8 | 17.7 | — | — | 2.7% | — | -15.5% | 0.451 |
-| 230 | Tate & Lyle | TATE.L | Consumo básico | GB | 3.01 | 14.0 | 9.0 | 6.8% | 3.5% | 2.49 | -2.1% | 0.448 |
-| 231 | Tenaris | TEN.MI | Energía | LU | 28.22 | 12.9 | 9.5 | 6.4% | 3.9% | -0.9 | -0.9% | 0.447 |
-| 232 | QinetiQ | QQ.L | Industria | GB | 3.16 | 14.1 | 8.6 | 4.6% | 2.1% | 0.8 | -9.5% | 0.441 |
-| 233 | thyssenkrupp | TKA.DE | Industria | DE | 6.17 | 8.7 | 21.3 | -5.8% | 1.5% | -27.73 | -37.6% | 0.441 |
-| 234 | Aker BP | AKRBP.OL | Energía | NO | 17.84 | 9.7 | 17.5 | 2.2% | 8.1% | 0.62 | -23.5% | 0.439 |
-| 235 | Brenntag | BNR.DE | Químicas | DE | 7.9 | 13.5 | 10.0 | 3.8% | 3.6% | 2.7 | -18.2% | 0.437 |
-| 236 | Japan Post Bank | 7182.T | Bancos | JP | 56.85 | 23.6 | — | — | 7.2% | — | -21.4% | 0.437 |
-| 237 | Securitas | SECU-B.ST | Servicios | SE | 8.39 | 13.2 | 9.8 | 6.0% | 3.3% | 2.48 | -3.8% | 0.435 |
-| 238 | Rubis | RUI.PA | Energía | FR | 3.76 | 10.5 | 8.5 | 0.4% | 9.9% | 2.66 | -3.5% | 0.434 |
-| 239 | Finning International | FTT.TO | Industria | CA | 7.26 | 16.5 | 11.8 | 5.9% | 1.5% | 2.11 | -25.1% | 0.428 |
-| 240 | Tryg | TRYG.CO | Seguros | DK | 13.6 | 15.7 | 15.0 | 4.1% | 5.0% | 0.4 | -1.7% | 0.426 |
-| 241 | Mandatum | MANTA.HE | Seguros | FI | 2.88 | 15.9 | 0.4 | 24.1% | 14.8% | -13.79 | -23.2% | 0.425 |
-| 242 | Mebuki Financial | 7167.T | Bancos | JP | 7.12 | 33.6 | — | — | 4.0% | — | -24.5% | 0.423 |
-| 243 | Naturgy | NTGY.MC | Utilities | ES | 29.18 | 14.4 | 8.5 | — | 7.5% | 2.42 | -2.8% | 0.422 |
-| 244 | Kyushu Financial | 7180.T | Bancos | JP | 3.09 | 17.0 | — | — | 3.0% | — | -27.8% | 0.422 |
-| 245 | Concordia Financial | 7186.T | Bancos | JP | 9.77 | 20.7 | — | — | 3.9% | — | -23.1% | 0.421 |
-| 246 | FinecoBank | FBK.MI | Bancos | IT | 12.98 | 16.4 | — | — | 3.8% | — | -15.3% | 0.418 |
-| 247 | Hochtief | HOT.DE | Construcción | DE | 26.13 | 18.4 | 16.0 | 7.6% | 1.9% | 1.05 | -37.3% | 0.417 |
-| 248 | Canon | 7751.T | Tecnología | JP | 23.66 | 13.5 | 6.9 | 2.6% | 3.3% | 1.0 | -4.4% | 0.416 |
-| 249 | Power Corporation | POW.TO | Seguros | CA | 38.1 | 13.4 | -13.0 | -62.9% | 2.8% | -23.98 | -4.2% | 0.414 |
-| 250 | St James's Place | STJ.L | Gestión de activos | GB | 6.36 | 10.1 | 3.1 | 25.7% | 1.7% | 0.06 | -31.7% | 0.412 |
-| 251 | Onex | ONEX.TO | Holding | CA | 5.63 | 17.0 | 15.1 | 11.7% | 0.3% | -0.07 | -6.4% | 0.412 |
-| 252 | Marks and Spencer | MKS.L | Distribución | GB | 10.38 | 11.6 | 10.4 | 1.8% | 1.1% | 2.28 | -11.7% | 0.411 |
-| 253 | Aixtron | AIXA.DE | Tecnología | DE | 3.6 | 20.2 | 23.9 | 9.0% | 0.5% | -4.58 | -49.0% | 0.41 |
-| 254 | iA Financial | IAG.TO | Seguros | CA | 11.85 | 13.0 | 12.8 | 4.1% | 2.2% | 1.56 | -6.6% | 0.41 |
-| 255 | Bunzl | BNZL.L | Industria | GB | 10.83 | 14.8 | 11.7 | 7.7% | 2.6% | 2.2 | -3.9% | 0.408 |
-| 256 | SalMar | SALM.OL | Consumo básico | NO | 6.87 | 15.3 | 13.0 | 6.7% | 1.8% | 2.76 | -13.4% | 0.408 |
-| 257 | Informa | INF.L | Medios | GB | 14.73 | 13.8 | 14.1 | 7.3% | 2.5% | 2.8 | -3.8% | 0.404 |
-| 258 | Holmen | HOLM-B.ST | Materias primas | SE | 3.73 | 13.1 | 15.6 | 3.6% | 3.5% | 2.01 | -28.0% | 0.404 |
-| 259 | Subsea 7 | SUBC.OL | Energía | NO | 10.67 | 13.7 | 72.0 | 15.3% | 3.4% | -0.47 | -1.6% | 0.404 |
-| 260 | Syensqo | SYENS.BR | Químicas | BE | 8.04 | 18.8 | 8.8 | 6.7% | 2.0% | 1.71 | -5.5% | 0.401 |
-| 261 | Elisa | ELISA.HE | Telecomunicaciones | FI | 5.66 | 14.3 | 10.1 | 2.4% | 6.8% | 2.14 | -22.1% | 0.4 |
-| 262 | GBL | GBLB.BR | Holding | BE | 9.47 | 25.4 | 14.3 | — | 6.3% | 3.83 | -5.1% | 0.398 |
-| 263 | Aberdeen Group | ABDN.L | Gestión de activos | GB | 4.83 | 14.6 | 11.8 | 24.0% | 6.5% | -2.82 | -14.6% | 0.398 |
-| 264 | Pearson | PSON.L | Medios | GB | 9.32 | 16.4 | 15.6 | 10.8% | 2.0% | 2.35 | -6.7% | 0.397 |
-| 265 | Asahi Kasei | 3407.T | Químicas | JP | 12.42 | 16.1 | 6.2 | -0.9% | 3.0% | 1.74 | -15.5% | 0.397 |
-| 266 | Storebrand | STB.OL | Seguros | NO | 7.82 | 14.8 | 1.6 | 52.2% | 2.7% | 0.6 | -3.7% | 0.396 |
-| 267 | Panasonic | 6752.T | Tecnología | JP | 39.83 | 17.5 | 8.4 | -0.4% | 1.6% | 0.88 | -40.8% | 0.393 |
-| 268 | Pandora | PNDORA.CO | Consumo discrecional | DK | 9.13 | 19.6 | 9.6 | 7.8% | 2.4% | 1.9 | -6.1% | 0.39 |
-| 269 | Interpump | IP.MI | Industria | IT | 4.24 | 16.8 | 10.0 | 3.9% | 0.9% | 0.61 | -21.3% | 0.389 |
-| 270 | Danone | BN.PA | Consumo básico | FR | 42.16 | 15.6 | 11.4 | 4.9% | 3.4% | 2.01 | -15.5% | 0.388 |
-| 271 | Toray | 3402.T | Químicas | JP | 12.19 | 21.4 | 8.9 | 7.3% | 1.4% | 1.82 | -5.1% | 0.387 |
-| 272 | A.P. Møller-Mærsk | MAERSK-B.CO | Transporte | DK | 40.94 | 15.7 | 41.6 | 8.3% | 2.2% | -0.35 | -15.9% | 0.384 |
-| 273 | Konecranes | KCR.HE | Industria | FI | 6.99 | 14.5 | 11.3 | 4.1% | 7.6% | -0.17 | -14.4% | 0.384 |
-| 274 | Hachijuni Bank | 8359.T | Bancos | JP | 5.42 | 39.1 | — | — | 3.1% | — | -28.5% | 0.378 |
-| 275 | Yamaguchi Financial | 8418.T | Bancos | JP | 3.1 | 24.5 | — | — | 3.9% | — | -26.6% | 0.378 |
-| 276 | Plus500 | PLUS.L | Financieras | GB | 2.89 | 11.3 | — | — | 2.0% | — | -37.3% | 0.375 |
-| 277 | Computacenter | CCC.L | Tecnología | GB | 6.24 | 16.0 | 13.8 | 5.5% | 1.6% | -0.36 | -17.8% | 0.375 |
-| 278 | Mizuho Financial | 8411.T | Bancos | JP | 102.51 | 21.8 | — | — | 2.7% | — | -17.4% | 0.374 |
-| 279 | bioMérieux | BIM.PA | Salud | FR | 11.02 | 20.0 | 10.3 | 5.3% | 1.0% | -0.22 | -19.4% | 0.374 |
-| 280 | Vidrala | VID.MC | Materias primas | ES | 3.3 | 14.0 | 8.7 | 2.6% | 1.8% | 0.71 | -5.1% | 0.374 |
-| 281 | Kirin Holdings | 2503.T | Bebidas | JP | 13.79 | 17.6 | 9.3 | 5.8% | 2.5% | 1.95 | -6.4% | 0.374 |
-| 282 | Wärtsilä | WRT1V.HE | Industria | FI | 15.56 | 20.2 | 15.2 | 6.1% | 2.0% | -2.15 | -35.3% | 0.367 |
-| 283 | Greggs | GRG.L | Consumo discrecional | GB | 2.73 | 17.0 | 8.9 | 4.4% | 3.1% | 1.43 | -7.9% | 0.366 |
-| 284 | Philips | PHIA.AS | Salud | NL | 26.19 | 15.4 | 14.3 | 7.1% | 3.2% | 2.45 | -4.9% | 0.365 |
-| 285 | H&M | HM-B.ST | Distribución | SE | 24.1 | 19.2 | 13.0 | 7.3% | 4.2% | 2.12 | -12.3% | 0.364 |
-| 286 | Tele2 | TEL2-B.ST | Telecomunicaciones | SE | 10.33 | 25.4 | 11.7 | 7.2% | 6.3% | 2.07 | -15.4% | 0.36 |
-| 287 | FLSmidth | FLS.CO | Industria | DK | 3.35 | 14.0 | 11.0 | -1.5% | 0.8% | 0.94 | -22.7% | 0.359 |
-| 288 | Tourmaline Oil | TOU.TO | Energía | CA | 15.42 | 13.4 | — | -5.1% | 3.5% | 0.55 | -12.9% | 0.357 |
-| 289 | Air Canada | AC.TO | Transporte | CA | 3.91 | 19.2 | 6.9 | -5.5% | 0.0% | 2.52 | -24.1% | 0.355 |
-| 290 | Smiths Group | SMIN.L | Industria | GB | 8.91 | 19.6 | 15.1 | 15.5% | 1.8% | -3.97 | -2.3% | 0.352 |
-| 291 | Wallenius Wilhelmsen | WAWI.OL | Transporte | NO | 6.91 | 8.5 | 80.1 | -3.1% | 5.2% | 2.23 | -9.7% | 0.349 |
-| 292 | Recordati | REC.MI | Salud | IT | 10.98 | 13.9 | 11.6 | 4.7% | 2.7% | 1.56 | -2.0% | 0.348 |
-| 293 | KPN | KPN.AS | Telecomunicaciones | NL | 17.83 | 17.6 | 10.3 | 6.2% | 4.1% | 2.87 | -3.7% | 0.345 |
-| 294 | Babcock International | BAB.L | Industria | GB | 6.87 | 16.4 | 17.1 | 4.7% | 0.7% | 0.82 | -22.6% | 0.344 |
-| 295 | Henkel (pref.) | HEN3.DE | Consumo básico | DE | 34.69 | 14.4 | 11.4 | 4.0% | 2.4% | 0.72 | -5.8% | 0.343 |
-| 296 | Orkla | ORK.OL | Consumo básico | NO | 9.62 | 15.9 | 14.2 | 4.4% | 3.6% | 2.45 | -16.4% | 0.338 |
-| 297 | Temenos | TEMN.SW | Tecnología | CH | 5.06 | 16.3 | 17.3 | 4.9% | 2.0% | 2.52 | -19.7% | 0.338 |
-| 298 | Schroders | SDR.L | Gestión de activos | GB | 10.98 | 14.2 | 4.7 | 6.7% | 3.7% | -4.67 | -1.8% | 0.336 |
-| 299 | De'Longhi | DLG.MI | Consumo discrecional | IT | 7.12 | 16.7 | 11.3 | 6.0% | 1.8% | -0.65 | -2.8% | 0.334 |
-| 300 | Swiss Life | SLHN.SW | Seguros | CH | 28.82 | 18.7 | -22.7 | -36.9% | 3.8% | -36.17 | -4.8% | 0.334 |
-| 301 | Chiba Bank | 8331.T | Bancos | JP | 9.08 | 20.8 | — | — | 2.6% | — | -20.6% | 0.334 |
-| 302 | Knorr-Bremse | KBX.DE | Industria | DE | 15.48 | 18.0 | 12.7 | 4.6% | 2.0% | 0.79 | -17.0% | 0.332 |
-| 303 | Wolters Kluwer | WKL.AS | Medios | NL | 21.11 | 15.2 | 13.0 | 5.9% | 2.8% | 2.08 | -1.8% | 0.329 |
-| 304 | Shimizu | 1803.T | Construcción | JP | 8.92 | 28.0 | 9.1 | 0.4% | 4.1% | 1.35 | -36.5% | 0.329 |
-| 305 | Unilever | ULVR.L | Consumo básico | GB | 129.0 | 17.1 | 12.5 | 5.2% | 3.1% | 2.41 | -9.3% | 0.327 |
-| 306 | Weir Group | WEIR.L | Industria | GB | 7.27 | 16.6 | 14.4 | 2.0% | 1.8% | 2.78 | -34.5% | 0.325 |
-| 307 | Quilter | QLT.L | Gestión de activos | GB | 3.05 | 13.5 | 2.2 | -64.7% | 3.4% | -3.25 | -8.4% | 0.325 |
-| 308 | Balfour Beatty | BBY.L | Construcción | GB | 5.21 | 16.5 | 18.8 | 8.0% | 1.5% | -5.35 | -3.6% | 0.32 |
-| 309 | Nokia | NOKIA.HE | Tecnología | FI | 43.55 | 18.1 | 15.3 | 3.0% | 1.8% | -0.59 | -48.7% | 0.319 |
-| 310 | Peab | PEAB-B.ST | Construcción | SE | 2.57 | 17.2 | 10.2 | 5.2% | 3.2% | 2.8 | -3.1% | 0.319 |
-| 311 | TGS | TGS.OL | Energía | NO | 2.67 | 11.5 | 51.6 | 2.4% | 4.0% | 1.05 | -9.1% | 0.317 |
-| 312 | Ryanair | RYA.IR | Transporte | IE | 27.2 | 17.3 | 7.5 | -3.7% | 2.1% | -0.59 | -12.5% | 0.314 |
-| 313 | Bucher Industries | BUCN.SW | Industria | CH | 3.48 | 17.1 | 12.1 | 3.5% | 3.3% | -1.13 | -15.8% | 0.311 |
-| 314 | Telia Company | TELIA.ST | Telecomunicaciones | SE | 18.05 | 26.6 | 10.6 | 7.9% | 4.1% | 2.94 | -0.6% | 0.311 |
-| 315 | Flughafen Zürich | FHZN.SW | Transporte | CH | 6.63 | 22.3 | 9.9 | 1.6% | 4.2% | 1.97 | -24.8% | 0.308 |
-| 316 | Randstad | RAND.AS | Servicios | NL | 7.54 | 14.7 | 13.7 | 5.1% | 3.8% | 2.36 | -1.6% | 0.307 |
-| 317 | Novartis | NOVN.SW | Salud | CH | 264.28 | 15.7 | 11.9 | 4.0% | 2.8% | 1.64 | -5.1% | 0.307 |
-| 318 | Resona Holdings | 8308.T | Bancos | JP | 24.61 | 21.8 | — | — | 1.9% | — | -26.8% | 0.301 |
-| 319 | Leonardo | LDO.MI | Industria | IT | 32.84 | 19.5 | 13.7 | 5.0% | 1.1% | 1.23 | -14.1% | 0.297 |
-| 320 | Kingspan | KRX.IR | Materiales de construcción | IE | 16.65 | 15.6 | 15.7 | 3.7% | 0.6% | 1.74 | -14.4% | 0.295 |
-| 321 | Porsche AG | P911.DE | Automóvil | DE | 41.1 | 27.2 | 8.9 | 3.3% | 2.2% | 0.68 | -10.9% | 0.294 |
-| 322 | Ørsted | ORSTED.CO | Utilities | DK | 27.24 | 16.0 | 9.3 | -7.2% | 0.0% | 1.4 | -10.5% | 0.286 |
-| 323 | Essity | ESSITY-B.ST | Consumo básico | SE | 17.36 | 22.0 | 9.4 | 4.7% | 3.0% | 1.34 | -2.2% | 0.283 |
-| 324 | Endesa | ELE.MC | Utilities | ES | 44.24 | 17.9 | 10.1 | 3.3% | 3.6% | 2.1 | -5.4% | 0.281 |
-| 325 | Melrose Industries | MRO.L | Industria | GB | 10.31 | 15.6 | 16.4 | 5.2% | 1.1% | 2.9 | -3.2% | 0.281 |
-| 326 | Hiscox | HSX.L | Seguros | GB | 7.8 | 13.6 | 8.4 | 5.4% | 1.9% | -0.32 | 0.0% | 0.279 |
-| 327 | Helvetia Baloise | HBAN.SW | Seguros | CH | 24.27 | 17.8 | -2.7 | -46.1% | 3.4% | -21.28 | -2.9% | 0.277 |
-| 328 | RS Group | RS1.L | Distribución | GB | 4.37 | 16.7 | 14.1 | 4.5% | 2.9% | 1.28 | -3.9% | 0.274 |
-| 329 | Holcim | HOLN.SW | Materiales de construcción | CH | 42.0 | 16.2 | 15.8 | 2.7% | 2.4% | 2.46 | -14.5% | 0.267 |
-| 330 | Metso | METSO.HE | Industria | FI | 12.53 | 17.2 | 15.8 | 2.5% | 2.6% | 1.37 | -20.3% | 0.267 |
-| 331 | Logista | LOG.MC | Distribución | ES | 5.25 | 15.7 | 13.5 | 3.1% | 5.1% | 0.6 | -4.6% | 0.262 |
-| 332 | Akzo Nobel | AKZA.AS | Químicas | NL | 11.31 | 15.6 | 14.1 | 3.6% | 3.0% | 2.99 | -3.2% | 0.26 |
-| 333 | Merck KGaA | MRK.DE | Salud | DE | 66.72 | 16.9 | 12.3 | 3.3% | 1.5% | 1.27 | -4.0% | 0.255 |
-| 334 | Siemens Healthineers | SHL.DE | Salud | DE | 49.27 | 16.9 | 15.1 | 3.8% | 2.3% | 2.99 | -6.6% | 0.253 |
-| 335 | Laboratorios Rovi | ROVI.MC | Salud | ES | 3.41 | 20.2 | 17.7 | 2.9% | 1.4% | 0.15 | -23.1% | 0.249 |
-| 336 | Beazley | BEZ.L | Seguros | GB | 9.33 | 14.4 | -2.8 | -0.1% | 1.9% | -8.99 | -0.1% | 0.248 |
-| 337 | Puig Brands | PUIG.MC | Consumo discrecional | ES | 12.34 | 18.0 | 14.3 | 4.1% | 1.9% | 1.63 | -5.0% | 0.248 |
-| 338 | Loomis | LOOMIS.ST | Servicios | SE | 3.4 | 17.0 | 8.3 | -5.9% | 2.7% | 1.86 | -2.1% | 0.247 |
-| 339 | easyJet | EZJ.L | Transporte | GB | 6.12 | 12.5 | 12.7 | -17.7% | 1.9% | -0.65 | -1.0% | 0.243 |
-| 340 | Fortum | FORTUM.HE | Utilities | FI | 19.98 | 19.5 | 17.0 | 4.0% | 3.3% | 1.36 | -13.8% | 0.242 |
-| 341 | NKT | NKT.CO | Industria | DK | 5.54 | 18.1 | 60.0 | 0.3% | 0.0% | -0.69 | -31.7% | 0.237 |
-| 342 | IMI | IMI.L | Industria | GB | 8.34 | 19.7 | 14.4 | 4.5% | 1.2% | 1.2 | -4.8% | 0.235 |
-| 343 | GEA Group | G1A.DE | Industria | DE | 11.45 | 18.4 | 14.9 | 3.9% | 1.9% | -0.15 | -5.5% | 0.234 |
-| 344 | Sage Group | SGE.L | Tecnología | GB | 12.51 | 17.6 | 18.0 | 4.8% | 1.9% | 2.36 | -3.8% | 0.233 |
-| 345 | Saputo | SAP.TO | Consumo básico | CA | 11.14 | 18.7 | 11.3 | 1.2% | 1.9% | 1.43 | -5.4% | 0.228 |
-| 346 | ConvaTec | CTEC.L | Salud | GB | 6.58 | 16.9 | 12.6 | 2.6% | 1.9% | 2.83 | -1.6% | 0.223 |
-| 347 | DKSH | DKSH.SW | Distribución | CH | 5.58 | 19.5 | 14.9 | 4.6% | 3.1% | 0.7 | -2.3% | 0.217 |
-| 348 | Skanska | SKA-B.ST | Construcción | SE | 11.64 | 18.8 | 13.8 | 3.8% | 2.7% | -0.37 | -2.4% | 0.214 |
-| 349 | Sulzer | SUN.SW | Industria | CH | 6.67 | 16.8 | 12.6 | 1.1% | 2.6% | 0.68 | -2.6% | 0.211 |
-| 350 | Mowi | MOWI.OL | Consumo básico | NO | 10.83 | 14.3 | 94.9 | -1.3% | 3.8% | 2.83 | -10.6% | 0.209 |
-| 351 | Emmi | EMMN.SW | Consumo básico | CH | 5.87 | 21.1 | 13.2 | 3.7% | 1.7% | 1.79 | -1.4% | 0.192 |
-| 352 | Dassault Aviation | AM.PA | Industria | FR | 26.78 | 18.9 | 18.2 | 3.9% | 1.4% | -10.51 | -2.8% | 0.185 |
-| 353 | Bombardier | BBD-B.TO | Industria | CA | 22.9 | 24.2 | 29.2 | 4.3% | 0.0% | 2.24 | -5.6% | 0.177 |
-| 354 | UCB | UCB.BR | Salud | BE | 55.41 | 18.1 | 18.6 | 1.8% | 0.5% | 0.9 | -7.2% | 0.176 |
-| 355 | Eurofins Scientific | ERF.PA | Salud | FR | 15.83 | 19.5 | 13.0 | 2.1% | 0.8% | 2.51 | -1.3% | 0.176 |
-| 356 | Rémy Cointreau | RCO.PA | Bebidas | FR | 3.0 | 26.2 | 16.7 | 3.5% | 1.3% | 2.96 | -6.2% | 0.174 |
-| 357 | Getinge | GETI-B.ST | Salud | SE | 7.03 | 26.6 | 14.5 | 4.3% | 1.6% | 1.33 | -0.2% | 0.172 |
-| 358 | Trelleborg | TREL-B.ST | Industria | SE | 9.19 | 24.1 | 14.6 | 3.0% | 1.7% | 1.18 | -3.3% | 0.167 |
-| 359 | Sandoz | SDZ.SW | Salud | CH | 38.04 | 21.4 | 25.2 | 3.4% | 1.0% | 2.51 | -6.0% | 0.163 |
-| 360 | Bureau Veritas | BVI.PA | Servicios | FR | 14.21 | 20.0 | 13.4 | -0.1% | 2.8% | 1.71 | -3.5% | 0.16 |
-| 361 | Spirax Group | SPX.L | Industria | GB | 6.85 | 21.3 | 16.6 | 2.8% | 2.2% | 1.83 | -3.6% | 0.156 |
-| 362 | Indra | IDR.MC | Industria | ES | 11.81 | 20.1 | 13.5 | -0.9% | 0.4% | -1.44 | -3.0% | 0.148 |
-| 363 | Kerry Group | KRZ.IR | Consumo básico | IE | 17.16 | 18.8 | 17.0 | 1.6% | 1.3% | 1.95 | -2.4% | 0.145 |
-| 364 | Orion | ORNBV.HE | Salud | FI | 14.65 | 20.7 | 16.5 | 1.9% | 1.7% | -0.02 | -3.5% | 0.142 |
-| 365 | Hensoldt | HAG.DE | Industria | DE | 10.41 | 35.1 | 27.1 | 2.6% | 0.6% | 2.77 | -6.8% | 0.136 |
-| 366 | Rotork | ROR.L | Industria | GB | 4.86 | 26.6 | 20.1 | 2.6% | 1.7% | -0.13 | -0.9% | 0.11 |
-| 367 | Swatch Group | UHR.SW | Lujo | CH | 12.25 | 27.9 | 20.9 | 2.3% | 2.1% | -2.27 | -2.4% | 0.107 |
-| 368 | Tecan | TECN.SW | Salud | CH | 3.58 | 33.7 | 43.6 | 1.5% | 1.1% | -0.13 | -2.8% | 0.084 |
-| 369 | Sonova | SOON.SW | Salud | CH | 20.04 | 24.2 | 22.1 | 0.3% | 1.5% | 1.21 | 0.0% | 0.08 |
+| 1 | Crédit Agricole | ACA.PA | Bancos | FR | 47.54 | 6.4 | — | — | 10.8% | — | -22.9% | 0.974 |
+| 2 | Mazda Motor | 7261.T | Automóvil | JP | 3.94 | 3.9 | 1.1 | 33.3% | 5.1% | -1.32 | -22.4% | 0.956 |
+| 3 | Harbour Energy | HBR.L | Energía | GB | 4.54 | 4.1 | 1.7 | 98.8% | 4.6% | 0.81 | -19.5% | 0.954 |
+| 4 | Valeo | FR.PA | Automóvil | FR | 2.89 | 6.3 | 3.4 | 20.4% | 3.7% | 1.76 | -31.4% | 0.949 |
+| 5 | BNP Paribas | BNP.PA | Bancos | FR | 104.68 | 7.4 | — | — | 6.8% | — | -16.1% | 0.943 |
+| 6 | Teleperformance | TEP.PA | Servicios | FR | 3.7 | 4.7 | 4.9 | 31.2% | 7.1% | 2.53 | -23.6% | 0.928 |
+| 7 | Norsk Hydro | NHY.OL | Materias primas | NO | 12.29 | 9.1 | 2.8 | 16.6% | 4.5% | 0.28 | -44.6% | 0.917 |
+| 8 | Endeavour Mining | EDV.L | Materias primas | GB | 10.5 | 8.1 | 3.1 | 15.2% | 3.9% | -0.04 | -32.4% | 0.916 |
+| 9 | Ayvens | AYV.PA | Financieras | FR | 7.92 | 7.8 | 13.5 | — | 5.6% | 10.85 | -16.8% | 0.9 |
+| 10 | JD Sports Fashion | JD.L | Distribución | GB | 4.37 | 7.2 | 5.7 | 31.5% | 1.6% | 2.32 | -21.7% | 0.898 |
+| 11 | Cenovus Energy | CVE.TO | Energía | CA | 45.23 | 7.3 | 4.3 | 14.8% | 2.3% | 0.35 | -20.4% | 0.891 |
+| 12 | Neste | NESTE.HE | Energía | FI | 16.84 | 7.6 | 5.1 | 10.8% | 0.9% | 0.72 | -39.0% | 0.888 |
+| 13 | Linamar | LNR.TO | Automóvil | CA | 3.41 | 7.0 | 3.7 | 12.8% | 1.4% | 0.48 | -19.1% | 0.886 |
+| 14 | Intesa Sanpaolo | ISP.MI | Bancos | IT | 100.09 | 8.9 | — | — | 7.6% | — | -16.6% | 0.882 |
+| 15 | Galp Energia | GALP.LS | Energía | PT | 13.76 | 7.9 | 4.3 | 17.7% | 3.6% | 0.58 | -17.9% | 0.878 |
+| 16 | UniCredit | UCG.MI | Bancos | IT | 122.51 | 9.1 | — | — | 7.3% | — | -5.4% | 0.872 |
+| 17 | BP | BP.L | Energía | GB | 103.69 | 7.7 | 2.8 | 15.4% | 4.5% | 0.56 | -12.0% | 0.862 |
+| 18 | Mapfre | MAP.MC | Seguros | ES | 12.6 | 9.7 | 3.8 | — | 4.6% | 0.22 | -11.0% | 0.856 |
+| 19 | Umicore | UMI.BR | Químicas | BE | 4.35 | 9.8 | 4.3 | 12.3% | 2.8% | 1.06 | -33.0% | 0.856 |
+| 20 | OMV | OMV.VI | Energía | AT | 22.67 | 7.6 | 4.6 | 35.2% | 4.5% | 0.66 | -8.7% | 0.852 |
+| 21 | Azimut | AZM.MI | Gestión de activos | IT | 5.05 | 9.6 | 7.2 | 1.9% | 5.4% | -0.31 | -8.1% | 0.851 |
+| 22 | Bankinter | BKT.MC | Bancos | ES | 11.89 | 9.1 | — | — | 4.9% | — | -22.2% | 0.846 |
+| 23 | Eiffage | FGR.PA | Construcción | FR | 11.0 | 9.6 | 6.0 | 18.6% | 4.2% | 2.81 | -23.3% | 0.843 |
+| 24 | ING Groep | INGA.AS | Bancos | NL | 77.5 | 9.2 | — | — | 4.1% | — | -15.3% | 0.842 |
+| 25 | Whitecap Resources | WCP.TO | Energía | CA | 12.78 | 9.0 | 5.0 | 10.8% | 4.6% | 0.51 | -22.4% | 0.84 |
+| 26 | K+S | SDF.DE | Químicas | DE | 2.3 | 11.0 | 1.8 | 11.8% | 0.5% | 0.13 | -31.2% | 0.838 |
+| 27 | Methanex | MX.TO | Químicas | CA | 4.41 | 8.1 | 6.4 | 25.1% | 1.2% | 1.52 | -13.3% | 0.83 |
+| 28 | Centrica | CNA.L | Utilities | GB | 8.81 | 12.3 | 1.5 | 29.0% | 3.5% | -0.15 | -26.1% | 0.829 |
+| 29 | Société Générale | GLE.PA | Bancos | FR | 50.15 | 7.5 | — | — | 2.5% | — | -17.5% | 0.827 |
+| 30 | BBVA | BBVA.MC | Bancos | ES | 118.87 | 9.3 | — | — | 4.4% | — | -14.7% | 0.822 |
+| 31 | SpareBank 1 SMN | MING.OL | Bancos | NO | 2.98 | 11.1 | — | — | 6.1% | — | -2.1% | 0.82 |
+| 32 | Vallourec | VK.PA | Energía | FR | 4.41 | 10.4 | 5.6 | 9.9% | 0.0% | 0.15 | -40.0% | 0.816 |
+| 33 | Aegon | AGN.AS | Seguros | NL | 11.87 | 8.3 | — | -36.4% | 5.2% | — | -2.7% | 0.815 |
+| 34 | Magna International | MG.TO | Automóvil | CA | 14.7 | 7.9 | 6.4 | 14.8% | 3.2% | 1.15 | -13.5% | 0.813 |
+| 35 | AIB Group | A5G.IR | Bancos | IE | 21.92 | 10.5 | — | — | 6.2% | — | -10.0% | 0.811 |
+| 36 | Banco BPM | BAMI.MI | Bancos | IT | 21.72 | 10.5 | — | — | 7.2% | — | -17.3% | 0.809 |
+| 37 | Suncor Energy | SU.TO | Energía | CA | 72.84 | 9.1 | 5.1 | 10.8% | 2.7% | 0.28 | -13.8% | 0.804 |
+| 38 | Nordea | NDA-FI.HE | Bancos | FI | 54.25 | 10.2 | — | — | 8.1% | — | -11.7% | 0.803 |
+| 39 | Vår Energi | VAR.OL | Energía | NO | 11.35 | 7.5 | 11.1 | 49.2% | 12.4% | 0.33 | -25.7% | 0.801 |
+| 40 | ITV | ITV.L | Medios | GB | 2.89 | 9.0 | 6.1 | 8.8% | 7.4% | 1.24 | -23.0% | 0.799 |
+| 41 | Shell | SHEL.L | Energía | GB | 256.52 | 8.7 | 3.9 | 10.6% | 3.1% | 0.59 | -6.7% | 0.788 |
+| 42 | BPER Banca | BPE.MI | Bancos | IT | 26.39 | 9.7 | — | — | 7.0% | — | -15.6% | 0.788 |
+| 43 | SCOR | SCR.PA | Seguros | FR | 7.02 | 8.5 | 6.5 | -5.1% | 4.8% | -0.29 | -0.2% | 0.787 |
+| 44 | NN Group | NN.AS | Seguros | NL | 21.75 | 9.4 | -6.3 | -15.0% | 4.8% | -10.7 | -0.5% | 0.785 |
+| 45 | CaixaBank | CABK.MC | Bancos | ES | 75.07 | 10.0 | — | — | 4.8% | — | -20.1% | 0.784 |
+| 46 | Sofina | SOF.BR | Holding | BE | 10.3 | — | — | 4.4% | 1.3% | — | -0.3% | 0.784 |
+| 47 | KBC Group | KBC.BR | Bancos | BE | 44.83 | 9.7 | — | — | 4.8% | — | -20.5% | 0.783 |
+| 48 | Repsol | REP.MC | Energía | ES | 29.1 | 5.6 | 3.4 | 6.1% | 4.0% | 0.32 | -11.7% | 0.776 |
+| 49 | Mitsubishi Chemical | 4188.T | Químicas | JP | 8.3 | 11.6 | 5.4 | 14.0% | 3.0% | 2.1 | -18.9% | 0.77 |
+| 50 | TotalEnergies | TTE.PA | Energía | FR | 172.01 | 7.5 | 4.2 | 7.6% | 4.6% | 0.52 | -8.2% | 0.768 |
+| 51 | Japan Post Insurance | 7181.T | Seguros | JP | 11.13 | 7.8 | 6.5 | -35.8% | 2.6% | 3.85 | -7.5% | 0.767 |
+| 52 | ORIX | 8591.T | Financieras | JP | 33.1 | 11.3 | 9.6 | 36.5% | 3.3% | 4.36 | -19.6% | 0.762 |
+| 53 | BAWAG Group | BG.VI | Bancos | AT | 11.57 | 9.3 | — | — | 4.2% | — | -18.6% | 0.76 |
+| 54 | Airtel Africa | AAF.L | Telecomunicaciones | GB | 12.99 | 11.8 | 5.4 | 8.8% | 1.8% | 1.84 | -30.9% | 0.756 |
+| 55 | Julius Baer | BAER.SW | Bancos | CH | 14.08 | 10.7 | — | — | 4.1% | — | -19.1% | 0.756 |
+| 56 | Edenred | EDEN.PA | Servicios | FR | 5.85 | 10.8 | 7.3 | 17.0% | 5.2% | 1.65 | -17.3% | 0.755 |
+| 57 | ABN AMRO | ABN.AS | Bancos | NL | 31.31 | 10.0 | — | — | 3.6% | — | -13.5% | 0.755 |
+| 58 | Raiffeisen Bank International | RBI.VI | Bancos | AT | 20.28 | 9.3 | — | — | 2.6% | — | -7.5% | 0.754 |
+| 59 | Banco Santander | SAN.MC | Bancos | ES | 154.72 | 8.7 | — | — | 2.4% | — | -18.1% | 0.749 |
+| 60 | Eni | ENI.MI | Energía | IT | 69.49 | 8.3 | 6.4 | 8.4% | 4.6% | 1.35 | -11.9% | 0.748 |
+| 61 | Bank of Ireland | BIRG.IR | Bancos | IE | 17.18 | 9.8 | — | — | 4.6% | — | -11.5% | 0.746 |
+| 62 | Bellway | BWY.L | Construcción residencial | GB | 2.79 | 12.0 | 7.0 | 13.8% | 3.5% | -0.43 | -26.6% | 0.745 |
+| 63 | Bilfinger | GBF.DE | Servicios | DE | 2.13 | 10.6 | 6.2 | 6.2% | 4.9% | -0.2 | -55.4% | 0.743 |
+| 64 | Arkema | AKE.PA | Químicas | FR | 4.21 | 11.3 | 6.2 | 9.9% | 6.5% | 2.35 | -17.9% | 0.737 |
+| 65 | Poste Italiane | PST.MI | Seguros | IT | 39.83 | 12.9 | 35.0 | 5.9% | 5.1% | 25.42 | -15.3% | 0.737 |
+| 66 | Johnson Matthey | JMAT.L | Químicas | GB | 3.85 | 10.5 | 9.9 | 37.7% | 3.6% | 1.96 | -18.7% | 0.737 |
+| 67 | DNB Bank | DNB.OL | Bancos | NO | 42.37 | 11.1 | — | — | 5.6% | — | -3.8% | 0.733 |
+| 68 | Coface | COFA.PA | Seguros | FR | 2.49 | 11.4 | 18.4 | -14.2% | 7.5% | 10.91 | -5.4% | 0.73 |
+| 69 | Danske Bank | DANSKE.CO | Bancos | DK | 39.2 | 10.9 | — | — | 4.6% | — | -4.7% | 0.729 |
+| 70 | Haseko | 1808.T | Construcción residencial | JP | 3.97 | 12.2 | 7.0 | 12.1% | 3.9% | 1.37 | -26.6% | 0.728 |
+| 71 | IG Group | IGG.L | Financieras | GB | 4.13 | 7.6 | — | — | 4.3% | — | -50.0% | 0.725 |
+| 72 | Unicaja | UNI.MC | Bancos | ES | 8.01 | 10.9 | — | — | 4.8% | — | -15.4% | 0.721 |
+| 73 | voestalpine | VOE.VI | Materias primas | AT | 5.97 | 7.5 | 5.6 | 3.3% | 2.1% | 1.05 | -29.5% | 0.72 |
+| 74 | Commerzbank | CBK.DE | Bancos | DE | 36.18 | 8.6 | — | — | 3.3% | — | -22.8% | 0.716 |
+| 75 | Aisin | 7259.T | Automóvil | JP | 9.74 | 10.8 | 4.4 | 6.0% | 3.0% | 0.34 | -20.9% | 0.716 |
+| 76 | Munich Re | MUV2.DE | Seguros | DE | 74.96 | 11.5 | — | — | 4.0% | — | -1.2% | 0.715 |
+| 77 | Yamaha Motor | 7272.T | Automóvil | JP | 9.86 | 9.3 | 7.0 | 8.6% | 4.0% | 1.61 | -11.5% | 0.714 |
+| 78 | Berkeley Group | BKG.L | Construcción residencial | GB | 3.15 | 14.2 | 6.1 | 10.6% | 0.0% | -0.87 | -33.9% | 0.71 |
+| 79 | Vicat | VCT.PA | Materiales de construcción | FR | 2.96 | 9.5 | 6.5 | 6.1% | 3.0% | 1.88 | -18.7% | 0.71 |
+| 80 | Barratt Redrow | BTRW.L | Construcción residencial | GB | 4.68 | 10.4 | 6.7 | 6.1% | 2.0% | -1.43 | -27.8% | 0.708 |
+| 81 | Canadian Natural Resources | CNQ.TO | Energía | CA | 87.48 | 11.0 | 6.7 | 9.1% | 3.8% | 0.67 | -16.0% | 0.707 |
+| 82 | Swiss Re | SREN.SW | Seguros | CH | 48.34 | 12.0 | 7.1 | — | 4.1% | 0.53 | -5.5% | 0.705 |
+| 83 | Krones | KRN.DE | Industria | DE | 3.38 | 10.3 | 5.4 | 4.8% | 2.6% | -0.6 | -25.8% | 0.7 |
+| 84 | Teck Resources | TECK-B.TO | Materias primas | CA | 22.28 | 12.9 | 5.0 | 6.8% | 0.7% | 0.4 | -30.2% | 0.693 |
+| 85 | Volvo Car | VOLCAR-B.ST | Automóvil | SE | 2.48 | 6.6 | 2.6 | -33.3% | 0.0% | 0.89 | -72.4% | 0.693 |
+| 86 | Banca Mediolanum | BMED.MI | Bancos | IT | 15.8 | 13.1 | — | — | 5.2% | — | -14.1% | 0.691 |
+| 87 | Saint-Gobain | SGO.PA | Materiales de construcción | FR | 35.85 | 11.4 | 7.3 | 8.7% | 3.1% | 1.75 | -19.3% | 0.69 |
+| 88 | Bouygues | EN.PA | Construcción | FR | 18.71 | 12.5 | 6.3 | 16.2% | 4.3% | 1.93 | -9.2% | 0.689 |
+| 89 | AXA | CS.PA | Seguros | FR | 99.16 | 10.9 | — | -26.6% | 4.8% | — | -0.0% | 0.684 |
+| 90 | Mitsubishi Motors | 7211.T | Automóvil | JP | 2.44 | 3.5 | 3.5 | -20.8% | 3.2% | 0.83 | -31.0% | 0.684 |
+| 91 | Inpex | 1605.T | Energía | JP | 21.98 | 12.6 | 3.9 | — | 3.3% | 0.88 | -31.7% | 0.677 |
+| 92 | Equinor | EQNR.OL | Energía | NO | 85.08 | 8.1 | 19.1 | 35.6% | 4.0% | 0.12 | -15.5% | 0.676 |
+| 93 | Capgemini | CAP.PA | Tecnología | FR | 21.19 | 9.3 | 9.7 | 9.0% | 2.6% | 2.56 | -15.1% | 0.676 |
+| 94 | Baytex Energy | BTE.TO | Energía | CA | 2.47 | 7.7 | 3.8 | -2.6% | 1.6% | -0.58 | -28.6% | 0.676 |
+| 95 | Technip Energies | TE.PA | Energía | FR | 6.24 | 12.6 | 7.7 | 20.0% | 2.8% | -7.93 | -12.8% | 0.673 |
+| 96 | Colruyt | COLR.BR | Distribución alimentaria | BE | 4.4 | 13.5 | 5.6 | 17.3% | 3.7% | 0.17 | -6.5% | 0.671 |
+| 97 | Investec | INVP.L | Bancos | GB | 4.24 | 6.0 | — | — | 7.0% | — | -18.0% | 0.669 |
+| 98 | SpareBank 1 Sør-Norge | SB1NO.OL | Bancos | NO | 7.76 | 12.0 | — | — | 5.3% | — | -6.6% | 0.666 |
+| 99 | Bank of Nova Scotia | BNS.TO | Bancos | CA | 90.93 | 11.1 | — | — | 4.0% | — | -14.8% | 0.665 |
+| 100 | Yara | YAR.OL | Químicas | NO | 9.66 | 9.9 | 36.7 | 21.5% | 5.4% | 1.02 | -32.5% | 0.663 |
+| 101 | Boliden | BOL.ST | Materias primas | SE | 11.35 | 9.4 | 5.1 | 0.5% | 2.5% | 0.62 | -38.3% | 0.661 |
+| 102 | Taylor Wimpey | TW.L | Construcción residencial | GB | 2.93 | 16.9 | 6.3 | 11.3% | 5.7% | -0.33 | -38.0% | 0.66 |
+| 103 | freenet | FNTN.DE | Telecomunicaciones | DE | 3.19 | 12.0 | 10.5 | 17.8% | 7.4% | 1.89 | -18.0% | 0.66 |
+| 104 | GSK | GSK.L | Salud | GB | 92.88 | 10.3 | 8.5 | 7.1% | 3.5% | 1.81 | -15.5% | 0.658 |
+| 105 | Morgan Sindall | MGNS.L | Construcción | GB | 2.49 | 12.4 | 6.6 | 6.8% | 3.7% | -1.36 | -23.2% | 0.656 |
+| 106 | Hannover Rück | HNR1.DE | Seguros | DE | 35.96 | 12.2 | 9.6 | 12.9% | 4.2% | -1.26 | -3.6% | 0.653 |
+| 107 | Rio Tinto | RIO.L | Materias primas | GB | 117.97 | 10.9 | 5.2 | 2.8% | 5.7% | 0.58 | -33.4% | 0.651 |
+| 108 | Pirelli | PIRC.MI | Automóvil | IT | 7.01 | 11.7 | 6.9 | 8.6% | 3.7% | 1.69 | -9.8% | 0.65 |
+| 109 | Vienna Insurance Group | VIG.VI | Seguros | AT | 11.16 | 10.1 | -0.6 | -8.0% | 2.0% | -6.65 | -1.6% | 0.65 |
+| 110 | Erste Group | EBS.VI | Bancos | AT | 40.82 | 9.2 | — | — | 0.7% | — | -17.1% | 0.649 |
+| 111 | Hugo Boss | BOSS.DE | Lujo | DE | 2.59 | 13.5 | 6.9 | 20.3% | 0.1% | 1.45 | -7.0% | 0.649 |
+| 112 | Sopra Steria | SOP.PA | Tecnología | FR | 3.91 | 10.1 | 9.1 | 10.8% | 2.6% | 2.02 | -3.7% | 0.649 |
+| 113 | Stella-Jones | SJ.TO | Materias primas | CA | 2.37 | 12.1 | 10.0 | 8.8% | 2.0% | 2.8 | -34.1% | 0.649 |
+| 114 | Kingfisher | KGF.L | Distribución | GB | 6.82 | 12.1 | 7.5 | 10.7% | 3.5% | 1.85 | -10.6% | 0.647 |
+| 115 | Drax Group | DRX.L | Utilities | GB | 3.42 | 13.8 | 5.1 | 9.6% | 3.6% | 1.35 | -9.3% | 0.645 |
+| 116 | TUI | TUI1.DE | Consumo discrecional | DE | 3.67 | 4.9 | 5.7 | -12.7% | 2.5% | 1.45 | -24.4% | 0.644 |
+| 117 | Evonik | EVK.DE | Químicas | DE | 8.72 | 12.6 | 7.8 | 9.5% | 5.3% | 2.15 | -16.9% | 0.643 |
+| 118 | Huhtamäki | HUH1V.HE | Materias primas | FI | 2.81 | 10.8 | 8.2 | 6.1% | 4.3% | 2.39 | -18.3% | 0.643 |
+| 119 | Nomura Holdings | 8604.T | Financieras | JP | 23.97 | 15.6 | — | — | 4.9% | — | -15.8% | 0.643 |
+| 120 | NatWest | NWG.L | Bancos | GB | 56.37 | 7.5 | — | — | 5.9% | — | -24.1% | 0.642 |
+| 121 | Bayer | BAYN.DE | Salud | DE | 54.86 | 11.4 | 7.8 | 10.6% | 0.2% | 2.69 | -4.7% | 0.638 |
+| 122 | Idemitsu Kosan | 5019.T | Energía | JP | 7.92 | 8.7 | 4.5 | -31.2% | 3.8% | 2.68 | -32.7% | 0.633 |
+| 123 | Banca Monte dei Paschi | BMPS.MI | Bancos | IT | 33.56 | 12.2 | — | — | 7.8% | — | -8.6% | 0.628 |
+| 124 | Credito Emiliano | CE.MI | Bancos | IT | 7.16 | 12.4 | — | — | 3.6% | — | -3.1% | 0.628 |
+| 125 | ASR Nederland | ASRNL.AS | Seguros | NL | 16.62 | 12.5 | -7.2 | 35.7% | 4.3% | -9.46 | -1.5% | 0.627 |
+| 126 | Kobe Steel | 5406.T | Materias primas | JP | 4.66 | 7.3 | 5.7 | -1.4% | 4.0% | 2.29 | -14.9% | 0.618 |
+| 127 | Imperial Brands | IMB.L | Tabaco | GB | 34.13 | 9.7 | 9.0 | 9.3% | 4.3% | 2.15 | -1.0% | 0.617 |
+| 128 | Ahold Delhaize | AD.AS | Distribución alimentaria | NL | 31.88 | 12.6 | 8.8 | 9.3% | 3.4% | 2.97 | -14.2% | 0.614 |
+| 129 | BRP | DOO.TO | Consumo discrecional | CA | 3.72 | 15.8 | 9.2 | 17.3% | 1.2% | 2.4 | -23.1% | 0.614 |
+| 130 | SEB | SEB-A.ST | Bancos | SE | 35.7 | 13.1 | — | — | 4.1% | — | -13.5% | 0.613 |
+| 131 | Vontobel | VONN.SW | Gestión de activos | CH | 5.17 | 13.2 | — | — | 3.5% | — | -10.5% | 0.612 |
+| 132 | Seiko Epson | 6724.T | Tecnología | JP | 5.4 | 14.7 | 5.2 | 7.7% | 2.7% | -0.36 | -14.4% | 0.611 |
+| 133 | Associated British Foods | ABF.L | Consumo básico | GB | 15.15 | 11.1 | 7.2 | 5.0% | 3.5% | 1.31 | -17.1% | 0.607 |
+| 134 | UBS | UBSG.SW | Bancos | CH | 123.84 | 10.2 | — | — | 2.3% | — | -16.1% | 0.606 |
+| 135 | Banco Comercial Português | BCP.LS | Bancos | PT | 15.62 | 11.1 | — | — | 3.2% | — | -13.0% | 0.606 |
+| 136 | NSK | 6471.T | Automóvil | JP | 3.05 | 18.6 | 6.9 | 12.9% | 3.2% | 1.75 | -23.7% | 0.606 |
+| 137 | Talanx | TLX.DE | Seguros | DE | 36.49 | 11.9 | — | — | 2.5% | 0.0 | -0.4% | 0.604 |
+| 138 | Jyske Bank | JYSK.CO | Bancos | DK | 8.07 | 10.8 | — | — | 2.3% | — | -5.8% | 0.602 |
+| 139 | Isuzu Motors | 7202.T | Automóvil | JP | 8.61 | 8.7 | 6.2 | -13.2% | 4.2% | 1.84 | -24.3% | 0.602 |
+| 140 | Zalando | ZAL.DE | Distribución | DE | 6.46 | 13.4 | 9.6 | 12.9% | 0.0% | 0.07 | -13.0% | 0.6 |
+| 141 | Sumitomo Rubber | 5110.T | Automóvil | JP | 3.1 | 11.0 | 4.8 | -1.3% | 3.8% | 1.62 | -26.9% | 0.599 |
+| 142 | Buzzi | BZU.MI | Materiales de construcción | IT | 7.81 | 9.3 | 6.3 | 0.3% | 1.6% | -0.61 | -18.5% | 0.598 |
+| 143 | Svenska Handelsbanken | SHB-A.ST | Bancos | SE | 28.19 | 13.9 | — | — | 5.1% | — | -4.4% | 0.598 |
+| 144 | DCC | DCC.L | Distribución | GB | 6.62 | 12.0 | 8.8 | 9.4% | 3.3% | 1.68 | -3.9% | 0.596 |
+| 145 | Wacker Chemie | WCH.DE | Químicas | DE | 3.76 | 31.0 | 5.9 | 12.3% | 0.0% | 0.37 | -28.4% | 0.594 |
+| 146 | Telecom Italia | TIT.MI | Telecomunicaciones | IT | 12.87 | 22.4 | 6.6 | 14.1% | 0.0% | 2.91 | -26.3% | 0.594 |
+| 147 | Glanbia | GL9.IR | Consumo básico | IE | 4.48 | 12.0 | 10.9 | 7.0% | 2.4% | 1.71 | -26.1% | 0.592 |
+| 148 | Alten | ATE.PA | Tecnología | FR | 3.34 | 11.2 | 9.3 | 9.9% | 1.5% | -0.08 | -1.6% | 0.59 |
+| 149 | Hafnia | HAFNI.OL | Transporte | NO | 4.31 | 8.7 | 59.9 | 8.6% | 12.5% | 0.87 | -19.1% | 0.59 |
+| 150 | Banco Sabadell | SAB.MC | Bancos | ES | 15.96 | 10.2 | — | — | 2.0% | — | -10.1% | 0.588 |
+| 151 | Aurubis | NDA.DE | Materias primas | DE | 5.3 | 12.0 | 3.2 | -6.7% | 1.7% | 0.1 | -46.0% | 0.587 |
+| 152 | Lloyds Banking Group | LLOY.L | Bancos | GB | 64.02 | 8.4 | — | — | 4.2% | — | -23.1% | 0.586 |
+| 153 | Deutsche Lufthansa | LHA.DE | Transporte | DE | 10.74 | 7.1 | 5.2 | -45.5% | 3.7% | 1.82 | -13.2% | 0.585 |
+| 154 | Lundin Mining | LUN.TO | Materias primas | CA | 14.24 | 13.4 | 9.9 | 6.7% | 0.4% | -0.02 | -43.5% | 0.584 |
+| 155 | TP ICAP | TCAP.L | Financieras | GB | 2.86 | 8.9 | — | — | 5.1% | — | -5.5% | 0.583 |
+| 156 | Amundi | AMUN.PA | Gestión de activos | FR | 20.22 | 12.1 | 8.3 | — | 4.3% | -2.28 | -0.7% | 0.582 |
+| 157 | Clariant | CLN.SW | Químicas | CH | 3.56 | 11.6 | 8.8 | 6.5% | 4.2% | 2.64 | -10.3% | 0.581 |
+| 158 | Aker | AKER.OL | Holding | NO | 7.08 | 38.7 | 4.2 | 16.0% | 5.7% | 1.47 | -38.0% | 0.581 |
+| 159 | Man Group | EMG.L | Gestión de activos | GB | 3.9 | 8.0 | 6.7 | -2.4% | 4.3% | -0.02 | -15.6% | 0.58 |
+| 160 | Novo Nordisk | NOVO-B.CO | Salud | DK | 161.37 | 12.0 | 7.1 | 2.7% | 4.3% | 0.49 | -33.2% | 0.579 |
+| 161 | Manulife | MFC.TO | Seguros | CA | 63.1 | 11.7 | 9.1 | 5.2% | 3.3% | -0.53 | -8.9% | 0.578 |
+| 162 | Eurazeo | RF.PA | Gestión de activos | FR | 3.06 | 5.6 | -1555.2 | -3.6% | 6.0% | — | -9.2% | 0.578 |
+| 163 | Kemira | KEMIRA.HE | Químicas | FI | 2.32 | 12.5 | 7.5 | 4.4% | 4.8% | 1.64 | -25.5% | 0.576 |
+| 164 | UPM-Kymmene | UPM.HE | Materias primas | FI | 11.13 | 13.2 | 10.9 | 7.9% | 7.1% | 2.31 | -24.5% | 0.575 |
+| 165 | CAF | CAF.MC | Industria | ES | 2.5 | 11.4 | 8.2 | — | 2.1% | 0.85 | -11.2% | 0.572 |
+| 166 | Banca Generali | BGN.MI | Bancos | IT | 6.48 | 14.9 | — | — | 5.0% | — | -18.6% | 0.572 |
+| 167 | Michelin | ML.PA | Automóvil | FR | 22.18 | 9.5 | — | — | 0.0% | — | -7.2% | 0.571 |
+| 168 | DWS Group | DWS.DE | Gestión de activos | DE | 13.69 | 12.4 | 7.1 | — | 4.4% | -2.34 | -13.1% | 0.571 |
+| 169 | Aozora Bank | 8304.T | Bancos | JP | 2.21 | 14.9 | — | — | 3.5% | — | -23.2% | 0.568 |
+| 170 | Elis | ELIS.PA | Servicios | FR | 6.28 | 12.1 | 6.6 | 5.6% | 1.0% | 2.86 | -7.3% | 0.567 |
+| 171 | Air France-KLM | AF.PA | Transporte | FR | 4.23 | 3.3 | 4.1 | -22.3% | 0.0% | 2.53 | -1.8% | 0.567 |
+| 172 | CIE Automotive | CIE.MC | Automóvil | ES | 3.65 | 9.7 | — | — | 4.0% | 1.23 | -6.8% | 0.566 |
+| 173 | Royal Unibrew | RBREW.CO | Bebidas | DK | 3.06 | 13.0 | 9.7 | 6.1% | 3.3% | 2.03 | -25.2% | 0.565 |
+| 174 | ENEOS Holdings | 5020.T | Energía | JP | 18.41 | 12.3 | 4.4 | 1.5% | 3.1% | 1.33 | -21.4% | 0.564 |
+| 175 | Nexans | NEX.PA | Industria | FR | 4.49 | 11.0 | 7.5 | -0.1% | 2.8% | 1.39 | -39.1% | 0.564 |
+| 176 | Sanofi | SAN.PA | Salud | FR | 121.04 | 10.7 | 9.2 | 6.8% | 4.1% | 0.94 | -1.5% | 0.559 |
+| 177 | Strabag | STR.VI | Construcción | AT | 13.21 | 13.3 | 6.6 | 8.3% | 2.5% | -1.53 | -1.2% | 0.558 |
+| 178 | Barclays | BARC.L | Bancos | GB | 64.69 | 6.6 | — | — | 2.8% | — | -23.9% | 0.557 |
+| 179 | Generali | G.MI | Seguros | IT | 68.88 | 13.4 | 13.1 | 6.0% | 3.6% | 4.18 | -0.7% | 0.554 |
+| 180 | Fluidra | FDR.MC | Industria | ES | 3.55 | 12.2 | 12.1 | 6.2% | 3.5% | 2.95 | -28.0% | 0.551 |
+| 181 | Reckitt Benckiser | RKT.L | Consumo básico | GB | 38.58 | 14.4 | 11.7 | 9.6% | 4.2% | 2.61 | -21.7% | 0.549 |
+| 182 | Ricoh | 7752.T | Tecnología | JP | 5.3 | 14.4 | 7.9 | 7.2% | 2.7% | 2.05 | -11.6% | 0.544 |
+| 183 | Daiwa Securities | 8601.T | Financieras | JP | 13.61 | 17.3 | — | — | 4.6% | — | -10.5% | 0.54 |
+| 184 | ARC Resources | ARX.TO | Energía | CA | 12.49 | 12.1 | 6.3 | 5.4% | 2.5% | 0.94 | -1.4% | 0.54 |
+| 185 | Swedbank | SWED-A.ST | Bancos | SE | 39.71 | 15.6 | — | — | 5.1% | — | -6.5% | 0.536 |
+| 186 | Grafton Group | GFTU.L | Distribución | GB | 2.22 | 12.0 | 11.0 | 8.0% | 3.8% | 1.57 | -6.8% | 0.535 |
+| 187 | Nordex | NDX1.DE | Industria | DE | 9.68 | 14.5 | 8.2 | 5.6% | 0.0% | -1.87 | -21.0% | 0.532 |
+| 188 | Ipsen | IPN.PA | Salud | FR | 14.71 | 12.1 | 9.2 | 7.0% | 0.9% | -0.68 | -2.8% | 0.529 |
+| 189 | Mitie | MTO.L | Servicios | GB | 3.22 | 12.7 | 11.2 | 11.3% | 2.1% | 1.45 | -2.9% | 0.526 |
+| 190 | A2A | A2A.MI | Utilities | IT | 6.86 | 10.9 | 6.5 | -3.2% | 4.7% | 2.91 | -16.2% | 0.526 |
+| 191 | Ackermans & van Haaren | ACKB.BR | Holding | BE | 8.54 | 12.9 | 8.2 | 6.0% | 1.8% | -0.17 | -13.0% | 0.525 |
+| 192 | Valmet | VALMT.HE | Industria | FI | 5.32 | 12.1 | 9.5 | 6.7% | 4.7% | 1.75 | -5.0% | 0.525 |
+| 193 | Nutrien | NTR.TO | Químicas | CA | 29.71 | 13.1 | 10.6 | 6.2% | 3.3% | 2.38 | -17.7% | 0.522 |
+| 194 | NOS | NOS.LS | Telecomunicaciones | PT | 3.39 | 14.2 | 7.7 | 8.9% | 6.8% | 2.45 | -0.7% | 0.522 |
+| 195 | Wendel | MF.PA | Holding | FR | 3.36 | 17.3 | 8.9 | -10.5% | 7.1% | 3.95 | -5.1% | 0.521 |
+| 196 | EQB | EQB.TO | Bancos | CA | 2.92 | 8.4 | — | — | 2.5% | — | -29.6% | 0.519 |
+| 197 | Uniqa | UQA.VI | Seguros | AT | 6.88 | 13.6 | 15.2 | — | 3.2% | 1.96 | -0.7% | 0.517 |
+| 198 | Element Fleet | EFN.TO | Financieras | CA | 5.71 | 10.9 | 15.2 | 23.6% | 2.7% | 7.88 | -38.6% | 0.517 |
+| 199 | Hikma Pharmaceuticals | HIK.L | Salud | GB | 4.29 | 9.6 | 6.2 | 0.3% | 3.7% | 1.9 | -1.6% | 0.516 |
+| 200 | Tosoh | 4042.T | Químicas | JP | 4.51 | 11.6 | 6.5 | -2.5% | 3.9% | 0.68 | -17.2% | 0.516 |
+| 201 | Anglo American | AAL.L | Materias primas | GB | 40.88 | 18.7 | 7.2 | 6.0% | 0.9% | 1.23 | -31.2% | 0.514 |
+| 202 | Rockwool | ROCK-B.CO | Materiales de construcción | DK | 4.82 | 13.2 | 39.4 | 9.4% | 2.4% | -0.13 | -25.9% | 0.511 |
+| 203 | Rentokil Initial | RTO.L | Servicios | GB | 11.46 | 17.0 | 10.7 | 8.6% | 2.5% | 2.93 | -24.4% | 0.508 |
+| 204 | Serco | SRP.L | Servicios | GB | 3.35 | 14.3 | 13.6 | 12.9% | 1.6% | 2.7 | -9.1% | 0.502 |
+| 205 | Unipol | UNI.MI | Seguros | IT | 21.52 | 13.8 | 7.1 | — | 3.7% | 0.8 | -0.9% | 0.502 |
+| 206 | Ericsson | ERIC-B.ST | Tecnología | SE | 32.44 | 15.8 | 9.5 | 7.9% | 2.7% | -0.36 | -12.2% | 0.498 |
+| 207 | M&G | MNG.L | Gestión de activos | GB | 9.23 | 10.4 | 3.6 | 9.9% | 6.4% | 0.43 | -11.8% | 0.497 |
+| 208 | Zurich Insurance | ZURN.SW | Seguros | CH | 112.18 | 15.6 | 7.6 | -0.4% | 4.3% | -1.5 | -0.5% | 0.496 |
+| 209 | Smith & Nephew | SN.L | Salud | GB | 12.54 | 14.5 | 10.0 | 7.9% | 2.3% | 2.19 | -9.4% | 0.495 |
+| 210 | Allianz | ALV.DE | Seguros | DE | 180.03 | 14.4 | 7.9 | — | 3.5% | -1.28 | -0.5% | 0.495 |
+| 211 | Fielmann | FIE.DE | Distribución | DE | 3.39 | 14.8 | 8.9 | — | 3.5% | 1.4 | -15.8% | 0.492 |
+| 212 | Tate & Lyle | TATE.L | Consumo básico | GB | 2.99 | 14.0 | 8.9 | 6.8% | 3.5% | 2.49 | -2.4% | 0.486 |
+| 213 | D'Ieteren | DIE.BR | Holding | BE | 9.17 | 11.4 | 22.5 | 6.7% | 1.1% | 4.54 | -12.8% | 0.485 |
+| 214 | Persimmon | PSN.L | Construcción residencial | GB | 4.61 | 11.9 | 8.1 | -5.4% | 5.0% | 0.33 | -22.6% | 0.484 |
+| 215 | AAK | AAK.ST | Consumo básico | SE | 4.38 | 13.5 | 9.6 | 2.7% | 2.9% | 0.6 | -30.3% | 0.48 |
+| 216 | Aviva | AV.L | Seguros | GB | 27.46 | 11.0 | 2.7 | -9.9% | 5.2% | -4.9 | -0.1% | 0.479 |
+| 217 | Tesco | TSCO.L | Distribución alimentaria | GB | 39.51 | 15.6 | 9.5 | 6.4% | 2.8% | 2.25 | -13.7% | 0.479 |
+| 218 | Andritz | ANDR.VI | Industria | AT | 8.42 | 14.3 | 9.7 | 8.3% | 3.1% | -0.9 | -2.1% | 0.479 |
+| 219 | SKF | SKF-B.ST | Industria | SE | 11.19 | 15.4 | 12.0 | 14.8% | 2.8% | 0.79 | -3.1% | 0.475 |
+| 220 | Maire | MAIRE.MI | Construcción | IT | 4.95 | 14.8 | 12.0 | 9.4% | 3.8% | 0.67 | -8.9% | 0.473 |
+| 221 | Viscofan | VIS.MC | Consumo básico | ES | 2.4 | 14.2 | 10.1 | — | 6.1% | 1.11 | -14.3% | 0.467 |
+| 222 | British American Tobacco | BATS.L | Tabaco | GB | 115.83 | 11.7 | 11.7 | 3.6% | 5.4% | 2.9 | -15.8% | 0.466 |
+| 223 | Telenor | TEL.OL | Telecomunicaciones | NO | 17.72 | 15.2 | 9.6 | 4.6% | 7.0% | 1.86 | -21.9% | 0.465 |
+| 224 | Finning International | FTT.TO | Industria | CA | 7.13 | 16.1 | 11.5 | 6.0% | 1.5% | 2.11 | -26.9% | 0.465 |
+| 225 | Aalberts | AALB.AS | Industria | NL | 4.41 | 12.3 | 10.8 | 5.1% | 2.8% | 2.08 | -7.9% | 0.464 |
+| 226 | Howden Joinery | HWDN.L | Distribución | GB | 5.16 | 14.2 | 11.5 | 5.3% | 2.8% | 0.93 | -18.5% | 0.461 |
+| 227 | BASF | BAS.DE | Químicas | DE | 43.18 | 15.8 | 10.0 | 7.0% | 4.5% | 2.96 | -11.3% | 0.46 |
+| 228 | Brenntag | BNR.DE | Químicas | DE | 7.89 | 13.5 | 10.0 | 3.8% | 3.5% | 2.7 | -18.3% | 0.459 |
+| 229 | Japan Post Holdings | 6178.T | Seguros | JP | 35.57 | 18.1 | — | — | 2.7% | — | -13.4% | 0.458 |
+| 230 | DHL Group | DHL.DE | Transporte | DE | 65.54 | 14.7 | 10.1 | 7.2% | 3.2% | 2.63 | -5.0% | 0.457 |
+| 231 | Elekta | EKTA-B.ST | Salud | SE | 2.05 | 12.4 | 13.6 | 5.9% | 4.0% | 2.4 | -12.9% | 0.455 |
+| 232 | Kyushu Financial | 7180.T | Bancos | JP | 3.04 | 16.8 | — | — | 3.0% | — | -28.8% | 0.45 |
+| 233 | Legal & General | LGEN.L | Seguros | GB | 19.21 | 12.3 | 22.9 | 47.8% | 7.2% | 9.49 | -4.1% | 0.445 |
+| 234 | Securitas | SECU-B.ST | Servicios | SE | 8.54 | 13.4 | 9.9 | 5.9% | 3.2% | 2.48 | -2.6% | 0.445 |
+| 235 | Frontline | FRO.OL | Transporte | NO | 10.36 | 6.5 | 54.4 | 1.9% | 19.2% | 1.14 | -13.6% | 0.444 |
+| 236 | Japan Post Bank | 7182.T | Bancos | JP | 57.59 | 24.0 | — | — | 7.0% | — | -20.2% | 0.443 |
+| 237 | Jerónimo Martins | JMT.LS | Distribución alimentaria | PT | 12.15 | 15.0 | 8.4 | 3.7% | 3.4% | 2.18 | -14.7% | 0.441 |
+| 238 | Aker BP | AKRBP.OL | Energía | NO | 18.43 | 10.0 | 18.0 | 2.1% | 7.9% | 0.62 | -21.2% | 0.44 |
+| 239 | Kawasaki Kisen | 9107.T | Transporte | JP | 11.0 | 9.3 | 12.8 | 0.8% | 3.7% | 0.4 | -10.2% | 0.44 |
+| 240 | Naturgy | NTGY.MC | Utilities | ES | 29.46 | 14.5 | 8.6 | — | 5.6% | 2.42 | -1.9% | 0.439 |
+| 241 | Rubis | RUI.PA | Energía | FR | 4.26 | 10.7 | 8.6 | 0.3% | 9.6% | 2.66 | -1.5% | 0.438 |
+| 242 | Aixtron | AIXA.DE | Tecnología | DE | 3.4 | 19.1 | 22.2 | 9.5% | 0.5% | -4.58 | -51.9% | 0.437 |
+| 243 | Mebuki Financial | 7167.T | Bancos | JP | 7.16 | 33.8 | — | — | 3.9% | — | -23.9% | 0.432 |
+| 244 | JTEKT | 6473.T | Automóvil | JP | 4.2 | 18.2 | 5.5 | 5.1% | 3.1% | 0.42 | -2.1% | 0.431 |
+| 245 | Hexpol | HPOL-B.ST | Químicas | SE | 2.89 | 12.7 | 11.1 | 4.9% | 4.5% | 1.01 | -5.3% | 0.429 |
+| 246 | Onex | ONEX.TO | Holding | CA | 5.66 | 16.9 | 15.0 | 11.7% | 0.3% | -0.07 | -6.6% | 0.428 |
+| 247 | Tenaris | TEN.MI | Energía | LU | 29.37 | 13.5 | 9.9 | 6.1% | 3.6% | -0.9 | 0.0% | 0.427 |
+| 248 | Concordia Financial | 7186.T | Bancos | JP | 9.89 | 21.0 | — | — | 3.9% | — | -22.0% | 0.427 |
+| 249 | Tryg | TRYG.CO | Seguros | DK | 13.95 | 16.1 | 15.4 | 4.0% | 4.9% | 0.4 | -0.5% | 0.426 |
+| 250 | Bunzl | BNZL.L | Industria | GB | 10.91 | 14.9 | 11.8 | 7.7% | 2.5% | 2.2 | -3.2% | 0.422 |
+| 251 | thyssenkrupp | TKA.DE | Industria | DE | 6.69 | 9.4 | 24.7 | -5.3% | 1.4% | -27.73 | -32.3% | 0.422 |
+| 252 | Mandatum | MANTA.HE | Seguros | FI | 2.95 | 16.2 | 0.7 | 23.6% | 14.5% | -13.79 | -21.5% | 0.422 |
+| 253 | QinetiQ | QQ.L | Industria | GB | 3.3 | 14.8 | 8.9 | 4.4% | 2.0% | 0.8 | -5.5% | 0.421 |
+| 254 | Marks and Spencer | MKS.L | Distribución | GB | 10.61 | 11.8 | 10.6 | 1.8% | 1.0% | 2.28 | -9.6% | 0.415 |
+| 255 | St James's Place | STJ.L | Gestión de activos | GB | 6.51 | 10.4 | 3.2 | 25.1% | 1.6% | 0.06 | -30.1% | 0.415 |
+| 256 | Hochtief | HOT.DE | Construcción | DE | 26.77 | 18.9 | 16.4 | 7.4% | 1.9% | 1.05 | -35.8% | 0.415 |
+| 257 | FinecoBank | FBK.MI | Bancos | IT | 13.26 | 16.8 | — | — | 3.6% | — | -13.5% | 0.415 |
+| 258 | Pandora | PNDORA.CO | Consumo discrecional | DK | 9.11 | 19.5 | 9.6 | 7.8% | 2.4% | 1.9 | -6.3% | 0.412 |
+| 259 | iA Financial | IAG.TO | Seguros | CA | 12.17 | 13.3 | 13.0 | 4.0% | 2.2% | 1.56 | -4.7% | 0.412 |
+| 260 | Asahi Kasei | 3407.T | Químicas | JP | 12.49 | 16.2 | 6.2 | -0.9% | 3.0% | 1.74 | -14.9% | 0.411 |
+| 261 | Holmen | HOLM-B.ST | Materias primas | SE | 3.73 | 13.3 | 15.8 | 3.6% | 3.4% | 2.01 | -26.9% | 0.41 |
+| 262 | Power Corporation | POW.TO | Seguros | CA | 39.43 | 13.8 | -12.8 | -61.1% | 2.8% | -23.98 | -1.5% | 0.409 |
+| 263 | Panasonic | 6752.T | Tecnología | JP | 39.14 | 17.2 | 8.3 | -0.4% | 1.6% | 0.88 | -41.7% | 0.408 |
+| 264 | Kirin Holdings | 2503.T | Bebidas | JP | 13.52 | 17.3 | 9.2 | 5.9% | 2.5% | 1.95 | -8.0% | 0.408 |
+| 265 | Informa | INF.L | Medios | GB | 14.98 | 14.1 | 14.3 | 7.2% | 2.4% | 2.8 | -2.1% | 0.407 |
+| 266 | Toray | 3402.T | Químicas | JP | 12.17 | 21.5 | 8.9 | 7.3% | 1.4% | 1.82 | -5.1% | 0.407 |
+| 267 | Canon | 7751.T | Tecnología | JP | 24.34 | 14.0 | 7.1 | 2.5% | 3.2% | 1.0 | -1.5% | 0.401 |
+| 268 | Hachijuni Bank | 8359.T | Bancos | JP | 5.35 | 38.8 | — | — | 3.2% | — | -29.2% | 0.4 |
+| 269 | SalMar | SALM.OL | Consumo básico | NO | 7.08 | 15.7 | 13.3 | 6.5% | 1.8% | 2.76 | -10.6% | 0.399 |
+| 270 | GBL | GBLB.BR | Holding | BE | 9.83 | 26.3 | 14.6 | — | 6.1% | 3.83 | -1.6% | 0.397 |
+| 271 | Aberdeen Group | ABDN.L | Gestión de activos | GB | 4.97 | 15.0 | 12.3 | 23.3% | 6.3% | -2.82 | -12.0% | 0.392 |
+| 272 | Elisa | ELISA.HE | Telecomunicaciones | FI | 5.85 | 14.8 | 10.4 | 2.3% | 6.6% | 2.14 | -19.5% | 0.392 |
+| 273 | Syensqo | SYENS.BR | Químicas | BE | 8.23 | 19.2 | 9.0 | 6.6% | 2.0% | 1.71 | -3.2% | 0.39 |
+| 274 | Danone | BN.PA | Consumo básico | FR | 42.89 | 16.0 | 11.6 | 4.8% | 3.4% | 2.01 | -14.0% | 0.389 |
+| 275 | Greggs | GRG.L | Consumo discrecional | GB | 2.75 | 17.1 | 8.9 | 4.4% | 3.1% | 1.43 | -7.4% | 0.387 |
+| 276 | Subsea 7 | SUBC.OL | Energía | NO | 11.21 | 14.3 | 75.4 | 14.6% | 3.2% | -0.47 | 0.0% | 0.386 |
+| 277 | A.P. Møller-Mærsk | MAERSK-B.CO | Transporte | DK | 41.78 | 16.1 | 42.5 | 8.2% | 2.2% | -0.35 | -14.2% | 0.384 |
+| 278 | Mizuho Financial | 8411.T | Bancos | JP | 104.03 | 22.2 | — | — | 2.7% | — | -16.0% | 0.383 |
+| 279 | Interpump | IP.MI | Industria | IT | 4.37 | 17.3 | 10.3 | 3.8% | 0.8% | 0.61 | -19.0% | 0.382 |
+| 280 | Storebrand | STB.OL | Seguros | NO | 8.11 | 15.3 | 1.7 | 50.5% | 2.6% | 0.6 | -0.5% | 0.382 |
+| 281 | Pearson | PSON.L | Medios | GB | 9.6 | 17.0 | 16.0 | 10.4% | 1.9% | 2.35 | -3.8% | 0.38 |
+| 282 | Yamaguchi Financial | 8418.T | Bancos | JP | 3.15 | 24.9 | — | — | 3.8% | — | -25.1% | 0.379 |
+| 283 | Philips | PHIA.AS | Salud | NL | 26.5 | 15.6 | 14.5 | 7.0% | 3.1% | 2.45 | -3.8% | 0.375 |
+| 284 | Plus500 | PLUS.L | Financieras | GB | 2.98 | 11.7 | — | — | 2.0% | — | -35.1% | 0.375 |
+| 285 | Wärtsilä | WRT1V.HE | Industria | FI | 15.81 | 20.6 | 15.5 | 6.0% | 2.0% | -2.15 | -34.2% | 0.374 |
+| 286 | Computacenter | CCC.L | Tecnología | GB | 6.42 | 16.4 | 14.2 | 5.4% | 1.5% | -0.36 | -15.2% | 0.373 |
+| 287 | Recordati | REC.MI | Salud | IT | 10.98 | 13.9 | 11.6 | 4.7% | 2.7% | 1.56 | -2.0% | 0.373 |
+| 288 | Air Canada | AC.TO | Transporte | CA | 3.96 | 18.3 | 7.0 | -5.4% | 0.0% | 2.52 | -23.4% | 0.372 |
+| 289 | bioMérieux | BIM.PA | Salud | FR | 11.36 | 20.7 | 10.6 | 5.2% | 1.0% | -0.22 | -16.9% | 0.371 |
+| 290 | Tele2 | TEL2-B.ST | Telecomunicaciones | SE | 10.58 | 25.9 | 11.9 | 7.1% | 6.1% | 2.07 | -13.7% | 0.368 |
+| 291 | Saipem | SPM.MI | Energía | IT | 10.43 | 17.1 | 9.2 | — | 3.2% | 0.48 | -0.9% | 0.365 |
+| 292 | Vidrala | VID.MC | Materias primas | ES | 3.4 | 14.4 | 9.0 | 2.5% | 1.7% | 0.71 | -2.4% | 0.362 |
+| 293 | H&M | HM-B.ST | Distribución | SE | 24.75 | 19.7 | 13.3 | 7.2% | 4.1% | 2.12 | -10.3% | 0.361 |
+| 294 | FLSmidth | FLS.CO | Industria | DK | 3.42 | 14.3 | 11.2 | -1.5% | 0.8% | 0.94 | -21.1% | 0.361 |
+| 295 | Schroders | SDR.L | Gestión de activos | GB | 10.97 | 14.2 | 4.7 | 6.7% | 3.7% | -4.67 | -1.8% | 0.359 |
+| 296 | Henkel (pref.) | HEN3.DE | Consumo básico | DE | 35.04 | 14.6 | 11.5 | 4.0% | 2.4% | 0.72 | -4.8% | 0.356 |
+| 297 | De'Longhi | DLG.MI | Consumo discrecional | IT | 7.16 | 16.8 | 11.4 | 6.0% | 1.8% | -0.65 | -2.2% | 0.356 |
+| 298 | Tourmaline Oil | TOU.TO | Energía | CA | 15.82 | 13.7 | — | -5.0% | 3.4% | 0.55 | -11.1% | 0.356 |
+| 299 | Konecranes | KCR.HE | Industria | FI | 7.36 | 15.1 | 11.9 | 3.9% | 7.2% | -0.17 | -9.9% | 0.355 |
+| 300 | Wallenius Wilhelmsen | WAWI.OL | Transporte | NO | 7.08 | 8.7 | 81.8 | -3.0% | 5.1% | 2.23 | -7.7% | 0.352 |
+| 301 | Chiba Bank | 8331.T | Bancos | JP | 9.05 | 20.8 | — | — | 2.6% | — | -20.7% | 0.351 |
+| 302 | Logista | LOG.MC | Distribución | ES | 4.89 | 14.6 | 12.6 | 3.3% | 5.5% | 0.6 | -11.2% | 0.347 |
+| 303 | Orkla | ORK.OL | Consumo básico | NO | 9.78 | 16.2 | 14.4 | 4.4% | 3.6% | 2.45 | -15.2% | 0.346 |
+| 304 | KPN | KPN.AS | Telecomunicaciones | NL | 18.25 | 18.2 | 10.4 | 6.1% | 3.9% | 2.87 | -1.4% | 0.346 |
+| 305 | Smiths Group | SMIN.L | Industria | GB | 9.09 | 20.0 | 15.5 | 15.2% | 1.7% | -3.97 | -0.2% | 0.342 |
+| 306 | Temenos | TEMN.SW | Tecnología | CH | 5.3 | 16.8 | 17.8 | 4.7% | 1.9% | 2.52 | -17.1% | 0.332 |
+| 307 | Weir Group | WEIR.L | Industria | GB | 7.37 | 16.8 | 14.6 | 2.0% | 1.8% | 2.78 | -33.6% | 0.331 |
+| 308 | Unilever | ULVR.L | Consumo básico | GB | 131.46 | 17.4 | 12.7 | 5.1% | 3.1% | 2.41 | -7.5% | 0.33 |
+| 309 | Swiss Life | SLHN.SW | Seguros | CH | 29.98 | 19.4 | -22.3 | -35.6% | 3.7% | -36.17 | -1.4% | 0.33 |
+| 310 | Randstad | RAND.AS | Servicios | NL | 7.55 | 14.7 | 13.7 | 5.1% | 3.8% | 2.36 | -1.4% | 0.328 |
+| 311 | Shimizu | 1803.T | Construcción | JP | 9.28 | 29.1 | 9.4 | 0.4% | 4.0% | 1.35 | -33.8% | 0.328 |
+| 312 | Nokia | NOKIA.HE | Tecnología | FI | 43.83 | 18.3 | 15.4 | 2.9% | 1.8% | -0.59 | -48.3% | 0.324 |
+| 313 | Wolters Kluwer | WKL.AS | Medios | NL | 21.64 | 15.6 | 13.3 | 5.8% | 2.7% | 2.08 | -0.7% | 0.323 |
+| 314 | Novartis | NOVN.SW | Salud | CH | 267.01 | 15.8 | 11.9 | 3.9% | 2.8% | 1.64 | -4.6% | 0.322 |
+| 315 | Quilter | QLT.L | Gestión de activos | GB | 3.11 | 13.8 | 2.3 | -63.4% | 3.3% | -3.25 | -6.6% | 0.322 |
+| 316 | Resona Holdings | 8308.T | Bancos | JP | 24.55 | 21.7 | — | — | 1.9% | — | -26.9% | 0.314 |
+| 317 | Babcock International | BAB.L | Industria | GB | 7.25 | 17.3 | 18.0 | 4.5% | 0.6% | 0.82 | -18.1% | 0.314 |
+| 318 | Knorr-Bremse | KBX.DE | Industria | DE | 16.12 | 18.8 | 13.2 | 4.4% | 1.9% | 0.79 | -13.5% | 0.314 |
+| 319 | Ryanair | RYA.IR | Transporte | IE | 27.9 | 17.8 | 7.7 | -3.6% | 2.0% | -0.59 | -10.3% | 0.314 |
+| 320 | TGS | TGS.OL | Energía | NO | 2.76 | 11.9 | 53.1 | 2.4% | 3.9% | 1.05 | -6.4% | 0.313 |
+| 321 | Flughafen Zürich | FHZN.SW | Transporte | CH | 6.76 | 22.6 | 10.0 | 1.6% | 4.2% | 1.97 | -23.6% | 0.312 |
+| 322 | Telia Company | TELIA.ST | Telecomunicaciones | SE | 18.71 | 27.4 | 10.8 | 7.7% | 3.9% | 2.94 | -0.2% | 0.311 |
+| 323 | Melrose Industries | MRO.L | Industria | GB | 10.29 | 15.6 | 16.4 | 5.2% | 1.1% | 2.9 | -3.4% | 0.306 |
+| 324 | Kingspan | KRX.IR | Materiales de construcción | IE | 16.85 | 15.8 | 15.8 | 3.7% | 0.6% | 1.74 | -13.4% | 0.306 |
+| 325 | Balfour Beatty | BBY.L | Construcción | GB | 5.37 | 17.0 | 19.5 | 7.8% | 1.5% | -5.35 | -0.6% | 0.304 |
+| 326 | RS Group | RS1.L | Distribución | GB | 4.36 | 16.7 | 14.1 | 4.6% | 2.9% | 1.28 | -4.1% | 0.303 |
+| 327 | Bucher Industries | BUCN.SW | Industria | CH | 3.61 | 17.7 | 12.5 | 3.4% | 3.2% | -1.13 | -13.2% | 0.303 |
+| 328 | Peab | PEAB-B.ST | Construcción | SE | 2.67 | 17.8 | 10.5 | 5.0% | 3.1% | 2.8 | -0.3% | 0.299 |
+| 329 | Essity | ESSITY-B.ST | Consumo básico | SE | 17.55 | 22.2 | 9.5 | 4.7% | 3.0% | 1.34 | -1.4% | 0.297 |
+| 330 | Verbund | VER.VI | Utilities | AT | 23.38 | 15.0 | 13.0 | 1.5% | 3.0% | 1.43 | -10.7% | 0.297 |
+| 331 | Ørsted | ORSTED.CO | Utilities | DK | 27.72 | 16.2 | 9.4 | -7.1% | 0.0% | 1.4 | -8.9% | 0.291 |
+| 332 | Hiscox | HSX.L | Seguros | GB | 7.75 | 13.6 | 8.3 | 5.4% | 1.9% | -0.32 | -0.7% | 0.289 |
+| 333 | Endesa | ELE.MC | Utilities | ES | 45.13 | 18.3 | 10.3 | 3.2% | 3.6% | 2.1 | -3.5% | 0.28 |
+| 334 | Merck KGaA | MRK.DE | Salud | DE | 67.06 | 16.9 | 12.3 | 3.3% | 1.4% | 1.27 | -3.5% | 0.276 |
+| 335 | Helvetia Baloise | HBAN.SW | Seguros | CH | 25.01 | 18.2 | -2.3 | -45.0% | 3.3% | -21.28 | -0.7% | 0.276 |
+| 336 | Porsche AG | P911.DE | Automóvil | DE | 43.72 | 29.0 | 9.4 | 3.1% | 2.1% | 0.68 | -5.3% | 0.269 |
+| 337 | Puig Brands | PUIG.MC | Consumo discrecional | ES | 12.31 | 18.0 | 14.3 | 4.1% | 1.9% | 1.63 | -5.2% | 0.267 |
+| 338 | Metso | METSO.HE | Industria | FI | 12.9 | 17.7 | 16.3 | 2.4% | 2.6% | 1.37 | -17.9% | 0.265 |
+| 339 | Beazley | BEZ.L | Seguros | GB | 9.33 | 14.4 | -2.8 | -0.1% | 1.9% | -8.99 | -0.1% | 0.263 |
+| 340 | Akzo Nobel | AKZA.AS | Químicas | NL | 11.48 | 15.9 | 14.3 | 3.5% | 3.0% | 2.99 | -1.8% | 0.262 |
+| 341 | Holcim | HOLN.SW | Materiales de construcción | CH | 43.74 | 16.8 | 16.3 | 2.6% | 2.3% | 2.46 | -11.4% | 0.258 |
+| 342 | Leonardo | LDO.MI | Industria | IT | 35.35 | 21.0 | 14.6 | 4.6% | 1.0% | 1.23 | -7.5% | 0.258 |
+| 343 | Sage Group | SGE.L | Tecnología | GB | 12.51 | 17.6 | 18.0 | 4.8% | 1.9% | 2.36 | -3.7% | 0.255 |
+| 344 | easyJet | EZJ.L | Transporte | GB | 6.14 | 12.6 | 12.8 | -17.7% | 1.9% | -0.65 | -0.6% | 0.254 |
+| 345 | Fortum | FORTUM.HE | Utilities | FI | 20.43 | 19.5 | 17.3 | 3.9% | 3.3% | 1.36 | -11.9% | 0.25 |
+| 346 | Laboratorios Rovi | ROVI.MC | Salud | ES | 3.55 | 20.5 | 18.4 | 2.7% | 1.4% | 0.15 | -20.0% | 0.245 |
+| 347 | Saputo | SAP.TO | Consumo básico | CA | 11.09 | 18.5 | 11.2 | 1.2% | 1.9% | 1.43 | -6.5% | 0.244 |
+| 348 | Loomis | LOOMIS.ST | Servicios | SE | 3.53 | 17.6 | 8.6 | -5.7% | 2.5% | 1.86 | -0.6% | 0.241 |
+| 349 | IMI | IMI.L | Industria | GB | 8.56 | 20.2 | 14.8 | 4.4% | 1.1% | 1.2 | -2.2% | 0.231 |
+| 350 | DKSH | DKSH.SW | Distribución | CH | 5.65 | 19.7 | 15.0 | 4.5% | 3.1% | 0.7 | -1.6% | 0.23 |
+| 351 | Emmi | EMMN.SW | Consumo básico | CH | 5.87 | 20.9 | 13.1 | 3.8% | 1.7% | 1.79 | -1.9% | 0.226 |
+| 352 | Siemens Healthineers | SHL.DE | Salud | DE | 51.4 | 17.6 | 15.6 | 3.6% | 2.2% | 2.99 | -2.6% | 0.224 |
+| 353 | GEA Group | G1A.DE | Industria | DE | 11.76 | 18.8 | 15.3 | 3.8% | 1.8% | -0.15 | -3.0% | 0.224 |
+| 354 | ConvaTec | CTEC.L | Salud | GB | 6.71 | 17.2 | 12.8 | 2.5% | 1.9% | 2.83 | -0.3% | 0.218 |
+| 355 | Sulzer | SUN.SW | Industria | CH | 6.8 | 17.0 | 12.7 | 1.1% | 2.6% | 0.68 | -1.2% | 0.213 |
+| 356 | Mowi | MOWI.OL | Consumo básico | NO | 11.08 | 14.6 | 96.8 | -1.2% | 3.7% | 2.83 | -8.8% | 0.211 |
+| 357 | Bombardier | BBD-B.TO | Industria | CA | 22.53 | 23.7 | 28.6 | 4.4% | 0.0% | 2.24 | -7.6% | 0.207 |
+| 358 | Skanska | SKA-B.ST | Construcción | SE | 12.16 | 19.6 | 14.3 | 3.7% | 2.6% | -0.37 | -0.6% | 0.206 |
+| 359 | Rémy Cointreau | RCO.PA | Bebidas | FR | 2.96 | 25.8 | 16.5 | 3.5% | 1.3% | 2.96 | -7.4% | 0.193 |
+| 360 | Eurofins Scientific | ERF.PA | Salud | FR | 16.09 | 19.8 | 13.2 | 2.1% | 0.8% | 2.51 | -0.5% | 0.178 |
+| 361 | Getinge | GETI-B.ST | Salud | SE | 7.21 | 27.2 | 14.7 | 4.2% | 1.6% | 1.33 | 0.0% | 0.173 |
+| 362 | UCB | UCB.BR | Salud | BE | 57.01 | 18.7 | 19.1 | 1.7% | 0.5% | 0.9 | -4.5% | 0.169 |
+| 363 | Bureau Veritas | BVI.PA | Servicios | FR | 14.5 | 20.4 | 13.6 | -0.1% | 2.8% | 1.71 | -1.6% | 0.162 |
+| 364 | Dassault Aviation | AM.PA | Industria | FR | 28.29 | 20.1 | 19.8 | 3.7% | 1.3% | -10.51 | -0.4% | 0.16 |
+| 365 | Spirax Group | SPX.L | Industria | GB | 7.0 | 21.8 | 17.0 | 2.8% | 2.2% | 1.83 | -1.4% | 0.155 |
+| 366 | Sandoz | SDZ.SW | Salud | CH | 39.61 | 22.2 | 26.0 | 3.2% | 0.9% | 2.51 | -2.6% | 0.152 |
+| 367 | Trelleborg | TREL-B.ST | Industria | SE | 9.62 | 25.1 | 15.1 | 2.8% | 1.6% | 1.18 | -0.5% | 0.151 |
+| 368 | Orion | ORNBV.HE | Salud | FI | 14.86 | 20.9 | 16.8 | 1.8% | 1.7% | -0.02 | -2.1% | 0.149 |
+| 369 | Kerry Group | KRZ.IR | Consumo básico | IE | 17.53 | 19.2 | 17.4 | 1.6% | 1.3% | 1.95 | -0.6% | 0.139 |
+| 370 | Indra | IDR.MC | Industria | ES | 12.46 | 21.3 | 14.3 | -0.9% | 0.4% | -1.44 | -0.3% | 0.126 |
+| 371 | Swatch Group | UHR.SW | Lujo | CH | 12.35 | 28.0 | 21.0 | 2.3% | 2.0% | -2.27 | -2.1% | 0.124 |
+| 372 | Rotork | ROR.L | Industria | GB | 4.85 | 26.5 | 20.1 | 2.6% | 1.7% | -0.13 | -1.0% | 0.123 |
+| 373 | Tecan | TECN.SW | Salud | CH | 3.57 | 33.5 | 43.3 | 1.5% | 1.1% | -0.13 | -3.6% | 0.106 |
+| 374 | Hensoldt | HAG.DE | Industria | DE | 11.11 | 37.4 | 28.7 | 2.4% | 0.6% | 2.77 | -0.5% | 0.096 |
+| 375 | Sonova | SOON.SW | Salud | CH | 20.37 | 24.5 | 22.3 | 0.3% | 1.5% | 1.21 | -0.7% | 0.095 |
 
 ## Descartados por filtros medibles
 
@@ -461,8 +467,6 @@ Puntuación = percentiles de rendimiento del beneficio, FCF yield, EV/EBITDA y c
 - Canal+ (CAN.L): liquidez
 - Salzgitter (SZG.DE): deuda
 - Lanxess (LXS.DE): cap,deuda
-- Wacker Chemie (WCH.DE): cap
-- K+S (SDF.DE): cap
 - Hapag-Lloyd (HLAG.DE): liquidez
 - Fraport (FRA.DE): deuda
 - United Internet (UTDI.DE): deuda
@@ -486,7 +490,7 @@ Puntuación = percentiles de rendimiento del beneficio, FCF yield, EV/EBITDA y c
 - Alstom (ALO.PA): deuda
 - Forvia (FRVIA.PA): cap
 - OPmobility (OPM.PA): cap,liquidez
-- Eramet (ERA.PA): cap,liquidez,deuda
+- Eramet (ERA.PA): cap,deuda
 - Imerys (NK.PA): liquidez,deuda
 - Verallia (VRLA.PA): liquidez
 - Accor (AC.PA): deuda
@@ -528,7 +532,7 @@ Puntuación = percentiles de rendimiento del beneficio, FCF yield, EV/EBITDA y c
 - Hera (HER.MI): deuda
 - Iren (IRE.MI): deuda
 - Italgas (IG.MI): deuda
-- Saipem (SPM.MI): cap
+- Brembo (BRE.MI): cap
 - Inwit (INW.MI): deuda
 - MFE-MediaForEurope (MFEB.MI): cap,liquidez,deuda
 - Webuild (WBD.MI): deuda
@@ -545,23 +549,19 @@ Puntuación = percentiles de rendimiento del beneficio, FCF yield, EV/EBITDA y c
 - Billerud (BILL.ST): cap
 - Electrolux (ELUX-B.ST): deuda
 - Husqvarna (HUSQ-B.ST): cap
-- Elekta (EKTA-B.ST): cap
 - Kinnevik (KINV-B.ST): cap
-- Hexpol (HPOL-B.ST): cap
 - Axfood (AXFO.ST): deuda
 - Castellum (CAST.ST): deuda
 - Fastighets Balder (BALD-B.ST): deuda
 - Betsson (BETS-B.ST): cap
 - Gjensidige (GJF.OL): cap
 - Lerøy Seafood (LSG.OL): deuda
-- Frontline (FRO.OL): cap
 - Sydbank (SYDB.CO): sin datos: HTTP Error 404: Not Found
 - GN Store Nord (GN.CO): deuda
+- NKT (NKT.CO): cap
 - Kesko (KESKOB.HE): deuda
 - Outokumpu (OUT1V.HE): cap
 - Cargotec (CGCBV.HE): cap,liquidez
-- Verbund (VER.VI): cap
-- Vienna Insurance Group (VIG.VI): cap
 - Telekom Austria (TKA.VI): cap,liquidez
 - Sonae (SON.LS): deuda
 - EDP Renováveis (EDPR.LS): deuda

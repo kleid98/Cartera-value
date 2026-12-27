@@ -1,8 +1,30 @@
 # Calendario de resultados y fechas sensibles
 
 > Hecho el 10/11/2026 a partir de la línea "Próximos resultados" de cada tesis. Las marcadas como estimadas hay que confirmarlas
-> en la web de la compañía. La ejecución DOMINGO lo revisa cada semana (última revisión: **20/12/2026**, con búsqueda web de
-> AZM, MG/LNR, IMB/Altria, BCE/BoE, festivos de Navidad y la línea «Próximos resultados» de cada tesis).
+> en la web de la compañía. La ejecución DOMINGO lo revisa cada semana (última revisión: **27/12/2026**, con búsqueda web de
+> MG/LNR y festivos de Año Nuevo, y la línea «Próximos resultados» de cada tesis).
+
+## Semana del 28/12/2026 al 01/01/2027 (revisado el 27/12) · semana corta de Año Nuevo
+
+Ninguna de las 19 posiciones publica resultados esta semana, ni BWY.L ni KRN.DE. La primera cita es la actualización de HBR.L (~22/01).
+
+**Festivos** (comprobados en [Euronext](https://live.euronext.com/en/resources/trading-hours-holidays), [LSE](https://www.londonstockexchange.com/equities-trading/business-days)
+y [Deutsche Börse](https://live.deutsche-boerse.com/en/know-how/handeln/trading-hours-and-trading-calendar)):
+
+| Día | Bolsas |
+|---|---|
+| Lun 28/12 | **Londres y Toronto cerradas.** El resto, normal |
+| Mar 29/12 | Todas abiertas |
+| Mié 30/12 | Última sesión del año de Xetra: la bolsa anuncia **horario reducido, hasta las 14:00** (confirmar) |
+| Jue 31/12 | **Cerradas: Xetra, Milán y Oslo.** Media sesión: París, Ámsterdam, Bruselas, Lisboa y Londres (hasta las 12:30 de Londres). Madrid, Copenhague y Toronto, sin comprobar |
+| Vie 01/01 | Todo cerrado |
+
+| Fecha | Valor | Qué | Estado / efecto |
+|---|---|---|---|
+| **Vie 01/01** | MG.TO, LNR.TO | Arancel del 50% a coches y piezas canadienses | Sin orden firmada, acuerdo ni prórroga en lo que encuentro a 27/12. El embajador admite un posible aplazamiento y Carney dice que el acuerdo está cerca, quizá ya en 2027. El anuncio incluye las piezas, hoy exentas si cumplen el T-MEC: perder esa exención es el riesgo para las dos. Revisión conjunta el lunes 28; se puede operar el 29, 30 y 31 |
+| 06–15/01 | 18 🟡 | Acaban las 8 semanas de las provisionales | Se les aplica la regla del 5%, **solo con sustituta** |
+| 14/01 | DNLM.L | Actualización de Navidad | Seguimiento en papel (capitalización < 2.000 M€) |
+| Hasta el 15/01 | IMB.L (vendida) | Plazo para la oferta firme de Altria y JT (4.000p) | Seguimiento en papel |
 
 ## Semana del 21 al 24/12/2026 (revisado el 20/12) · semana corta de Navidad
 
