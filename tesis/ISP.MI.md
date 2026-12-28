@@ -258,3 +258,4 @@ PRECIO_ACTUAL: 6.177
 |---|---|---|---|---|
 | 2026-11-07 | Tesis inicial (tras resultados 9M26 y antes del periodo de aceptación de la OPAS sobre MPS) | — → 6,7% (propia) | Desastre 8% · bajista 25% · base 47% · alcista 20% | NO COMPRAR provisional; candidata pendiente de comité |
 | 2026-11-10 | Recálculo del comité: TIR del valorador exacta y neta; tope +2,5 pp (acordado con Ale) | TIR comité 7,0% → 6,2% | Sin cambios | Sin cambio de decisión; puesto 15 de 20 |
+| 2026-12-28 | OPAS sobre MPS mejorada el 08/12 (recogido tarde): el efectivo sube de 1,25 € a 1,55 € por acción, **solo si Intesa llega al 90% de MPS**; el canje sigue en 1,664. Coste extra máximo ≈ 900 M€ (< 1% de la capitalización). Consob aprobó el suplemento el 22/12. Aceptaciones: 21,67% a 23/12; el plazo acaba el 22/01/2027. Ninguna condición de invalidación tocada | TIR residual del comité 8,15% a 5,799 € (escenarios sin tocar) | Sin cambios | Mantener 🟡 |

@@ -21,8 +21,9 @@ y [Deutsche Börse](https://live.deutsche-boerse.com/en/know-how/handeln/trading
 
 | Fecha | Valor | Qué | Estado / efecto |
 |---|---|---|---|
-| **Vie 01/01** | MG.TO, LNR.TO | Arancel del 50% a coches y piezas canadienses | Sin orden firmada, acuerdo ni prórroga en lo que encuentro a 27/12. El embajador admite un posible aplazamiento y Carney dice que el acuerdo está cerca, quizá ya en 2027. El anuncio incluye las piezas, hoy exentas si cumplen el T-MEC: perder esa exención es el riesgo para las dos. Revisión conjunta el lunes 28; se puede operar el 29, 30 y 31 |
+| **Vie 01/01** | MG.TO, LNR.TO | Arancel del 50% a coches y piezas canadienses | Sin orden firmada, acuerdo ni prórroga en lo que encuentro a 27/12. El embajador admite un posible aplazamiento y Carney dice que el acuerdo está cerca, quizá ya en 2027. El anuncio incluye las piezas, hoy exentas si cumplen el T-MEC: perder esa exención es el riesgo para las dos. Revisión conjunta hecha el lunes 28: sin cambios, sigue sin orden firmada; se puede operar el 29, 30 y 31 |
 | 06–15/01 | 18 🟡 | Acaban las 8 semanas de las provisionales | Se les aplica la regla del 5%, **solo con sustituta** |
+| 22/01 | ISP.MI | Fin de la OPAS sobre MPS (pago el 29/01; posible reapertura del 1 al 5/02) | Seguimiento de las aceptaciones: 21,67% a 23/12; mínimo 66,67%, renunciable |
 | 14/01 | DNLM.L | Actualización de Navidad | Seguimiento en papel (capitalización < 2.000 M€) |
 | Hasta el 15/01 | IMB.L (vendida) | Plazo para la oferta firme de Altria y JT (4.000p) | Seguimiento en papel |
 
@@ -131,7 +132,7 @@ compra nada sin tesis y comité para llegar a 20.
 | 01/01/2027 | MG.TO, LNR.TO | Arancel del 50% a piezas canadienses (se revisan juntas) |
 | ~22/01/2027 (estimada) | HBR.L | Actualización operativa |
 | 28/01/2027 | SAN.PA | Resultados del 4T y de 2026 |
-| 02/02/2027 (estimadas) | BNP.PA, ISP.MI | Resultados de 2026 |
+| 02/02/2027 (estimadas) | BNP.PA, ISP.MI | Resultados de 2026 (ISP: una fuente secundaria dice 08/02; confirmar en su web) |
 | ≈ 03/02/2027 | NOVO-B.CO | Cuentas anuales de 2026 y primera guía de 2027 |
 | 04/02/2027 | AYV.PA | Resultados de 2026 y guía de vehículo usado de 2027 |
 | 10/02/2027 | NN.AS, AD.AS (estimada), BP.L (estimada) | Resultados de 2026 |
