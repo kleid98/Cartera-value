@@ -1,16 +1,16 @@
 {
  "resumen": [
   {
-   "actualizado": "2026-12-28 23:04:50",
-   "valor_total_eur": 10316.94,
+   "actualizado": "2026-12-29 23:04:46",
+   "valor_total_eur": 10379.27,
    "aportado_eur": 10000.0,
-   "rentabilidad": 0.03169,
-   "caja_eur": 855.02,
-   "invertido_eur": 9461.92,
+   "rentabilidad": 0.03793,
+   "caja_eur": 855.91,
+   "invertido_eur": 9523.35,
    "n_posiciones": 19,
    "max_posiciones": 20,
-   "rent_bench_principal": 0.00458,
-   "alfa": 0.027110000000000002,
+   "rent_bench_principal": 0.0068,
+   "alfa": 0.031129999999999998,
    "n_provisionales": 18,
    "pendientes_investing": 0
   }
@@ -253,6 +253,13 @@
    "principal": 0.00459,
    "secundario": 0.00537,
    "control": 0.01448
+  },
+  {
+   "fecha": "2026-12-29",
+   "cartera": 0.03793,
+   "principal": 0.0068,
+   "secundario": 0.0075,
+   "control": 0.0168
   }
  ],
  "posiciones": [
@@ -265,12 +272,12 @@
    "estado": "Provisional",
    "cantidad": 20.0,
    "coste_eur": 492.5,
-   "valor_eur": 556.8,
-   "pyg_eur": 64.3,
-   "pyg_pct": 0.1306,
-   "var_dia_pct": 0.0014,
-   "peso": 0.054,
-   "tir_esperada": 0.0242
+   "valor_eur": 558.8,
+   "pyg_eur": 66.3,
+   "pyg_pct": 0.1346,
+   "var_dia_pct": 0.0036,
+   "peso": 0.0538,
+   "tir_esperada": 0.023
   },
   {
    "ticker": "SCR.PA",
@@ -281,12 +288,12 @@
    "estado": "Provisional",
    "cantidad": 14.0,
    "coste_eur": 500.01,
-   "valor_eur": 552.72,
-   "pyg_eur": 52.71,
-   "pyg_pct": 0.1054,
-   "var_dia_pct": 0.0051,
-   "peso": 0.0536,
-   "tir_esperada": 0.0121
+   "valor_eur": 554.96,
+   "pyg_eur": 54.95,
+   "pyg_pct": 0.1099,
+   "var_dia_pct": 0.0041,
+   "peso": 0.0535,
+   "tir_esperada": 0.0107
   },
   {
    "ticker": "AYV.PA",
@@ -297,12 +304,12 @@
    "estado": "Provisional",
    "cantidad": 51.0,
    "coste_eur": 500.03,
-   "valor_eur": 541.11,
-   "pyg_eur": 41.08,
-   "pyg_pct": 0.0822,
-   "var_dia_pct": 0.0086,
-   "peso": 0.0524,
-   "tir_esperada": 0.0561
+   "valor_eur": 542.64,
+   "pyg_eur": 42.61,
+   "pyg_pct": 0.0852,
+   "var_dia_pct": 0.0028,
+   "peso": 0.0523,
+   "tir_esperada": 0.055
   },
   {
    "ticker": "EN.PA",
@@ -313,12 +320,12 @@
    "estado": "Provisional",
    "cantidad": 11.0,
    "coste_eur": 492.54,
-   "valor_eur": 530.86,
-   "pyg_eur": 38.32,
-   "pyg_pct": 0.0778,
-   "var_dia_pct": -0.006,
-   "peso": 0.0515,
-   "tir_esperada": 0.0187
+   "valor_eur": 530.2,
+   "pyg_eur": 37.66,
+   "pyg_pct": 0.0765,
+   "var_dia_pct": -0.0012,
+   "peso": 0.0511,
+   "tir_esperada": 0.0192
   },
   {
    "ticker": "LNR.TO",
@@ -329,28 +336,12 @@
    "estado": "Provisional",
    "cantidad": 9.0,
    "coste_eur": 489.18,
-   "valor_eur": 525.22,
-   "pyg_eur": 36.04,
-   "pyg_pct": 0.0737,
-   "var_dia_pct": -0.0008,
-   "peso": 0.0509,
-   "tir_esperada": 0.0336
-  },
-  {
-   "ticker": "CNA.L",
-   "nombre": "Centrica",
-   "mercado": "LONDRES",
-   "pais": "GB",
-   "sector": "Utilities",
-   "estado": "Provisional",
-   "cantidad": 263.0,
-   "coste_eur": 502.14,
-   "valor_eur": 512.85,
-   "pyg_eur": 10.71,
-   "pyg_pct": 0.0213,
-   "var_dia_pct": 0.0037,
-   "peso": 0.0497,
-   "tir_esperada": 0.0464
+   "valor_eur": 524.82,
+   "pyg_eur": 35.64,
+   "pyg_pct": 0.0729,
+   "var_dia_pct": 0.0002,
+   "peso": 0.0506,
+   "tir_esperada": 0.0335
   },
   {
    "ticker": "EDEN.PA",
@@ -361,44 +352,12 @@
    "estado": "Definitiva",
    "cantidad": 20.0,
    "coste_eur": 489.24,
-   "valor_eur": 511.4,
-   "pyg_eur": 22.16,
-   "pyg_pct": 0.0453,
-   "var_dia_pct": 0.0024,
-   "peso": 0.0496,
-   "tir_esperada": 0.1031
-  },
-  {
-   "ticker": "AD.AS",
-   "nombre": "Koninklijke Ahold Delhaize N.V.",
-   "mercado": "AMSTERDAM",
-   "pais": "NL",
-   "sector": "Distribución alimentaria",
-   "estado": "Provisional",
-   "cantidad": 14.0,
-   "coste_eur": 483.6,
-   "valor_eur": 510.86,
-   "pyg_eur": 27.26,
-   "pyg_pct": 0.0564,
-   "var_dia_pct": -0.0008,
-   "peso": 0.0495,
-   "tir_esperada": 0.028
-  },
-  {
-   "ticker": "NN.AS",
-   "nombre": "NN Group",
-   "mercado": "AMSTERDAM",
-   "pais": "NL",
-   "sector": "Seguros",
-   "estado": "Provisional",
-   "cantidad": 6.0,
-   "coste_eur": 489.94,
-   "valor_eur": 510.48,
-   "pyg_eur": 20.54,
-   "pyg_pct": 0.0419,
-   "var_dia_pct": 0.009,
-   "peso": 0.0495,
-   "tir_esperada": 0.0496
+   "valor_eur": 512.4,
+   "pyg_eur": 23.16,
+   "pyg_pct": 0.0473,
+   "var_dia_pct": 0.002,
+   "peso": 0.0494,
+   "tir_esperada": 0.1025
   },
   {
    "ticker": "BP.L",
@@ -409,12 +368,76 @@
    "estado": "Provisional",
    "cantidad": 74.0,
    "coste_eur": 501.62,
-   "valor_eur": 497.57,
-   "pyg_eur": -4.05,
-   "pyg_pct": -0.0081,
-   "var_dia_pct": -0.0043,
-   "peso": 0.0482,
-   "tir_esperada": 0.0391
+   "valor_eur": 511.43,
+   "pyg_eur": 9.81,
+   "pyg_pct": 0.0196,
+   "var_dia_pct": 0.0263,
+   "peso": 0.0493,
+   "tir_esperada": 0.0296
+  },
+  {
+   "ticker": "NN.AS",
+   "nombre": "NN Group",
+   "mercado": "AMSTERDAM",
+   "pais": "NL",
+   "sector": "Seguros",
+   "estado": "Provisional",
+   "cantidad": 6.0,
+   "coste_eur": 489.94,
+   "valor_eur": 511.32,
+   "pyg_eur": 21.38,
+   "pyg_pct": 0.0436,
+   "var_dia_pct": 0.0016,
+   "peso": 0.0493,
+   "tir_esperada": 0.049
+  },
+  {
+   "ticker": "CNA.L",
+   "nombre": "Centrica",
+   "mercado": "LONDRES",
+   "pais": "GB",
+   "sector": "Utilities",
+   "estado": "Provisional",
+   "cantidad": 263.0,
+   "coste_eur": 502.14,
+   "valor_eur": 511.24,
+   "pyg_eur": 9.1,
+   "pyg_pct": 0.0181,
+   "var_dia_pct": -0.0046,
+   "peso": 0.0493,
+   "tir_esperada": 0.0481
+  },
+  {
+   "ticker": "AD.AS",
+   "nombre": "Koninklijke Ahold Delhaize N.V.",
+   "mercado": "AMSTERDAM",
+   "pais": "NL",
+   "sector": "Distribución alimentaria",
+   "estado": "Provisional",
+   "cantidad": 14.0,
+   "coste_eur": 483.6,
+   "valor_eur": 507.36,
+   "pyg_eur": 23.76,
+   "pyg_pct": 0.0491,
+   "var_dia_pct": -0.0069,
+   "peso": 0.0489,
+   "tir_esperada": 0.0305
+  },
+  {
+   "ticker": "HBR.L",
+   "nombre": "Harbour Energy",
+   "mercado": "LONDRES",
+   "pais": "GB",
+   "sector": "Energía",
+   "estado": "Provisional",
+   "cantidad": 155.0,
+   "coste_eur": 503.12,
+   "valor_eur": 503.57,
+   "pyg_eur": 0.45,
+   "pyg_pct": 0.0009,
+   "var_dia_pct": 0.0488,
+   "peso": 0.0485,
+   "tir_esperada": 0.0752
   },
   {
    "ticker": "NWG.L",
@@ -425,12 +448,12 @@
    "estado": "Provisional",
    "cantidad": 69.0,
    "coste_eur": 497.34,
-   "valor_eur": 493.93,
-   "pyg_eur": -3.41,
-   "pyg_pct": -0.0069,
-   "var_dia_pct": 0.001,
-   "peso": 0.0479,
-   "tir_esperada": 0.1005
+   "valor_eur": 498.13,
+   "pyg_eur": 0.79,
+   "pyg_pct": 0.0016,
+   "var_dia_pct": 0.007,
+   "peso": 0.048,
+   "tir_esperada": 0.0978
   },
   {
    "ticker": "NOVO-B.CO",
@@ -441,12 +464,28 @@
    "estado": "Provisional",
    "cantidad": 13.0,
    "coste_eur": 475.61,
-   "valor_eur": 492.63,
-   "pyg_eur": 17.02,
-   "pyg_pct": 0.0358,
-   "var_dia_pct": 0.0339,
-   "peso": 0.0477,
-   "tir_esperada": 0.0602
+   "valor_eur": 490.47,
+   "pyg_eur": 14.86,
+   "pyg_pct": 0.0312,
+   "var_dia_pct": -0.0042,
+   "peso": 0.0473,
+   "tir_esperada": 0.0618
+  },
+  {
+   "ticker": "BNP.PA",
+   "nombre": "BNP Paribas",
+   "mercado": "PARIS",
+   "pais": "FR",
+   "sector": "Bancos",
+   "estado": "Provisional",
+   "cantidad": 5.0,
+   "coste_eur": 483.42,
+   "valor_eur": 484.6,
+   "pyg_eur": 1.18,
+   "pyg_pct": 0.0024,
+   "var_dia_pct": 0.0048,
+   "peso": 0.0467,
+   "tir_esperada": 0.0851
   },
   {
    "ticker": "AZM.MI",
@@ -460,41 +499,9 @@
    "valor_eur": 484.12,
    "pyg_eur": 0.3,
    "pyg_pct": 0.0006,
-   "var_dia_pct": 0.0032,
-   "peso": 0.0469,
+   "var_dia_pct": 0.0,
+   "peso": 0.0466,
    "tir_esperada": 0.0536
-  },
-  {
-   "ticker": "BNP.PA",
-   "nombre": "BNP Paribas",
-   "mercado": "PARIS",
-   "pais": "FR",
-   "sector": "Bancos",
-   "estado": "Provisional",
-   "cantidad": 5.0,
-   "coste_eur": 483.42,
-   "valor_eur": 482.3,
-   "pyg_eur": -1.12,
-   "pyg_pct": -0.0023,
-   "var_dia_pct": 0.0099,
-   "peso": 0.0467,
-   "tir_esperada": 0.0868
-  },
-  {
-   "ticker": "HBR.L",
-   "nombre": "Harbour Energy",
-   "mercado": "LONDRES",
-   "pais": "GB",
-   "sector": "Energía",
-   "estado": "Provisional",
-   "cantidad": 155.0,
-   "coste_eur": 503.12,
-   "valor_eur": 479.45,
-   "pyg_eur": -23.67,
-   "pyg_pct": -0.0471,
-   "var_dia_pct": -0.0069,
-   "peso": 0.0465,
-   "tir_esperada": 0.0932
   },
   {
    "ticker": "MAP.MC",
@@ -505,12 +512,12 @@
    "estado": "Provisional",
    "cantidad": 116.0,
    "coste_eur": 500.01,
-   "valor_eur": 477.69,
-   "pyg_eur": -22.32,
-   "pyg_pct": -0.0446,
-   "var_dia_pct": 0.0029,
-   "peso": 0.0463,
-   "tir_esperada": 0.0546
+   "valor_eur": 481.4,
+   "pyg_eur": -18.61,
+   "pyg_pct": -0.0372,
+   "var_dia_pct": 0.0078,
+   "peso": 0.0464,
+   "tir_esperada": 0.0518
   },
   {
    "ticker": "ISP.MI",
@@ -521,12 +528,12 @@
    "estado": "Provisional",
    "cantidad": 80.0,
    "coste_eur": 499.4,
-   "valor_eur": 464.4,
-   "pyg_eur": -35.0,
-   "pyg_pct": -0.0701,
-   "var_dia_pct": 0.0035,
+   "valor_eur": 467.2,
+   "pyg_eur": -32.2,
+   "pyg_pct": -0.0645,
+   "var_dia_pct": 0.006,
    "peso": 0.045,
-   "tir_esperada": 0.0811
+   "tir_esperada": 0.0789
   },
   {
    "ticker": "MG.TO",
@@ -537,12 +544,12 @@
    "estado": "Provisional",
    "cantidad": 8.0,
    "coste_eur": 449.4,
-   "valor_eur": 456.42,
-   "pyg_eur": 7.02,
-   "pyg_pct": 0.0156,
-   "var_dia_pct": -0.0084,
-   "peso": 0.0442,
-   "tir_esperada": 0.0831
+   "valor_eur": 461.09,
+   "pyg_eur": 11.69,
+   "pyg_pct": 0.026,
+   "var_dia_pct": 0.0112,
+   "peso": 0.0444,
+   "tir_esperada": 0.0789
   },
   {
    "ticker": "TEP.PA",
@@ -553,12 +560,12 @@
    "estado": "Provisional",
    "cantidad": 6.0,
    "coste_eur": 442.13,
-   "valor_eur": 381.12,
-   "pyg_eur": -61.01,
-   "pyg_pct": -0.138,
-   "var_dia_pct": 0.0057,
-   "peso": 0.0369,
-   "tir_esperada": 0.0664
+   "valor_eur": 387.6,
+   "pyg_eur": -54.53,
+   "pyg_pct": -0.1233,
+   "var_dia_pct": 0.017,
+   "peso": 0.0373,
+   "tir_esperada": 0.0605
   }
  ],
  "operaciones": [
@@ -1002,19 +1009,19 @@
    "clave": "principal",
    "nombre": "MSCI Europe Value",
    "ticker": "CEMS.DE",
-   "rent": 0.00458
+   "rent": 0.0068
   },
   {
    "clave": "secundario",
    "nombre": "MSCI World ex USA",
    "ticker": "EXUS.DE",
-   "rent": 0.00537
+   "rent": 0.0075
   },
   {
    "clave": "control",
    "nombre": "MSCI World",
    "ticker": "IWDA.AS",
-   "rent": 0.01448
+   "rent": 0.0168
   }
  ]
 }
