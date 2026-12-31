@@ -1,15 +1,15 @@
 {
- "actualizado": "2026-12-31 09:34:49",
- "valor_total_eur": 10367.67,
- "invertido_eur": 9512.0,
- "caja_eur": 855.67,
+ "actualizado": "2026-12-31 16:05:29",
+ "valor_total_eur": 10384.39,
+ "invertido_eur": 9527.63,
+ "caja_eur": 856.76,
  "caja_por_divisa": {
   "EUR": 244.52,
   "GBP": 508.66,
   "CAD": 2.45
  },
  "aportado_eur": 10000.0,
- "rentabilidad": 0.03677,
+ "rentabilidad": 0.03844,
  "n_posiciones": 19,
  "posiciones": [
   {
@@ -39,7 +39,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.054
+   "peso": 0.0539
   },
   {
    "ticker": "SCR.PA",
@@ -49,13 +49,13 @@
    "pais": "FR",
    "cantidad": 14.0,
    "precio_medio": 35.48,
-   "precio": 39.22,
+   "precio": 39.26,
    "unidad_precio": "EUR",
    "coste_eur": 500.01,
-   "valor_eur": 549.08,
-   "pyg_eur": 49.07,
-   "pyg_pct": 0.0981,
-   "var_dia_pct": -0.0015,
+   "valor_eur": 549.64,
+   "pyg_eur": 49.63,
+   "pyg_pct": 0.0993,
+   "var_dia_pct": -0.0005,
    "provisional": true,
    "lotes": [
     {
@@ -68,7 +68,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.053
+   "peso": 0.0529
   },
   {
    "ticker": "AYV.PA",
@@ -78,13 +78,13 @@
    "pais": "FR",
    "cantidad": 51.0,
    "precio_medio": 9.74,
-   "precio": 10.58,
+   "precio": 10.7,
    "unidad_precio": "EUR",
    "coste_eur": 500.03,
-   "valor_eur": 539.58,
-   "pyg_eur": 39.55,
-   "pyg_pct": 0.0791,
-   "var_dia_pct": -0.0075,
+   "valor_eur": 545.7,
+   "pyg_eur": 45.67,
+   "pyg_pct": 0.0913,
+   "var_dia_pct": 0.0038,
    "provisional": true,
    "lotes": [
     {
@@ -97,36 +97,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.052
-  },
-  {
-   "ticker": "LNR.TO",
-   "nombre": "Linamar Corporation",
-   "mercado": "TORONTO",
-   "sector": "Automóvil",
-   "pais": "CA",
-   "cantidad": 9.0,
-   "precio_medio": 85.4,
-   "precio": 89.37,
-   "unidad_precio": "CAD",
-   "coste_eur": 489.18,
-   "valor_eur": 525.6,
-   "pyg_eur": 36.42,
-   "pyg_pct": 0.0745,
-   "var_dia_pct": -0.0007,
-   "provisional": true,
-   "lotes": [
-    {
-     "op": "T-0026",
-     "fecha": "2026-11-17 16:11:00",
-     "cantidad": 9.0,
-     "precio": 85.4,
-     "coste_eur": 489.18,
-     "provisional": "S"
-    }
-   ],
-   "dividendos_y_realizado_eur": 1.56,
-   "peso": 0.0507
+   "peso": 0.0526
   },
   {
    "ticker": "EN.PA",
@@ -136,13 +107,13 @@
    "pais": "FR",
    "cantidad": 11.0,
    "precio_medio": 44.48,
-   "precio": 47.66,
+   "precio": 47.85,
    "unidad_precio": "EUR",
    "coste_eur": 492.54,
-   "valor_eur": 524.26,
-   "pyg_eur": 31.72,
-   "pyg_pct": 0.0644,
-   "var_dia_pct": -0.0128,
+   "valor_eur": 526.35,
+   "pyg_eur": 33.81,
+   "pyg_pct": 0.0686,
+   "var_dia_pct": -0.0089,
    "provisional": true,
    "lotes": [
     {
@@ -155,7 +126,36 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0506
+   "peso": 0.0507
+  },
+  {
+   "ticker": "LNR.TO",
+   "nombre": "Linamar Corporation",
+   "mercado": "TORONTO",
+   "sector": "Automóvil",
+   "pais": "CA",
+   "cantidad": 9.0,
+   "precio_medio": 85.4,
+   "precio": 88.755,
+   "unidad_precio": "CAD",
+   "coste_eur": 489.18,
+   "valor_eur": 522.84,
+   "pyg_eur": 33.66,
+   "pyg_pct": 0.0688,
+   "var_dia_pct": -0.0069,
+   "provisional": true,
+   "lotes": [
+    {
+     "op": "T-0026",
+     "fecha": "2026-11-17 16:11:00",
+     "cantidad": 9.0,
+     "precio": 85.4,
+     "coste_eur": 489.18,
+     "provisional": "S"
+    }
+   ],
+   "dividendos_y_realizado_eur": 1.56,
+   "peso": 0.0503
   },
   {
    "ticker": "BP.L",
@@ -165,13 +165,13 @@
    "pais": "GB",
    "cantidad": 74.0,
    "precio_medio": 562.6,
-   "precio": 581.7,
+   "precio": 582.4,
    "unidad_precio": "GBX",
    "coste_eur": 501.62,
-   "valor_eur": 515.84,
-   "pyg_eur": 14.22,
-   "pyg_pct": 0.0283,
-   "var_dia_pct": 0.0104,
+   "valor_eur": 517.38,
+   "pyg_eur": 15.76,
+   "pyg_pct": 0.0314,
+   "var_dia_pct": 0.0116,
    "provisional": true,
    "lotes": [
     {
@@ -194,13 +194,13 @@
    "pais": "GB",
    "cantidad": 263.0,
    "precio_medio": 158.35,
-   "precio": 162.85,
+   "precio": 163.5,
    "unidad_precio": "GBX",
    "coste_eur": 502.14,
-   "valor_eur": 513.25,
-   "pyg_eur": 11.11,
-   "pyg_pct": 0.0221,
-   "var_dia_pct": 0.0031,
+   "valor_eur": 516.21,
+   "pyg_eur": 14.07,
+   "pyg_pct": 0.028,
+   "var_dia_pct": 0.0071,
    "provisional": true,
    "lotes": [
     {
@@ -213,36 +213,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0495
-  },
-  {
-   "ticker": "HBR.L",
-   "nombre": "Harbour Energy",
-   "mercado": "LONDRES",
-   "sector": "Energía",
-   "pais": "GB",
-   "cantidad": 155.0,
-   "precio_medio": 269.4,
-   "precio": 275.0,
-   "unidad_precio": "GBX",
-   "coste_eur": 503.12,
-   "valor_eur": 510.8,
-   "pyg_eur": 7.68,
-   "pyg_pct": 0.0153,
-   "var_dia_pct": 0.0215,
-   "provisional": true,
-   "lotes": [
-    {
-     "op": "T-0006",
-     "fecha": "2026-11-12 09:39:00",
-     "cantidad": 155.0,
-     "precio": 269.4,
-     "coste_eur": 503.12,
-     "provisional": "S"
-    }
-   ],
-   "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0493
+   "peso": 0.0497
   },
   {
    "ticker": "NN.AS",
@@ -252,13 +223,13 @@
    "pais": "NL",
    "cantidad": 6.0,
    "precio_medio": 81.44,
-   "precio": 84.88,
+   "precio": 85.18,
    "unidad_precio": "EUR",
    "coste_eur": 489.94,
-   "valor_eur": 509.28,
-   "pyg_eur": 19.34,
-   "pyg_pct": 0.0395,
-   "var_dia_pct": -0.0049,
+   "valor_eur": 511.08,
+   "pyg_eur": 21.14,
+   "pyg_pct": 0.0431,
+   "var_dia_pct": -0.0014,
    "provisional": true,
    "lotes": [
     {
@@ -271,7 +242,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0491
+   "peso": 0.0492
   },
   {
    "ticker": "EDEN.PA",
@@ -281,13 +252,13 @@
    "pais": "FR",
    "cantidad": 20.0,
    "precio_medio": 24.3,
-   "precio": 25.42,
+   "precio": 25.51,
    "unidad_precio": "EUR",
    "coste_eur": 489.24,
-   "valor_eur": 508.4,
-   "pyg_eur": 19.16,
-   "pyg_pct": 0.0392,
-   "var_dia_pct": -0.0043,
+   "valor_eur": 510.2,
+   "pyg_eur": 20.96,
+   "pyg_pct": 0.0428,
+   "var_dia_pct": -0.0008,
    "provisional": false,
    "lotes": [
     {
@@ -300,7 +271,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.049
+   "peso": 0.0491
   },
   {
    "ticker": "AD.AS",
@@ -310,13 +281,13 @@
    "pais": "NL",
    "cantidad": 14.0,
    "precio_medio": 34.45,
-   "precio": 36.28,
+   "precio": 36.41,
    "unidad_precio": "EUR",
    "coste_eur": 483.6,
-   "valor_eur": 507.92,
-   "pyg_eur": 24.32,
-   "pyg_pct": 0.0503,
-   "var_dia_pct": -0.0063,
+   "valor_eur": 509.74,
+   "pyg_eur": 26.14,
+   "pyg_pct": 0.0541,
+   "var_dia_pct": -0.0027,
    "provisional": true,
    "lotes": [
     {
@@ -325,6 +296,35 @@
      "cantidad": 14.0,
      "precio": 34.45,
      "coste_eur": 483.6,
+     "provisional": "S"
+    }
+   ],
+   "dividendos_y_realizado_eur": 0.0,
+   "peso": 0.0491
+  },
+  {
+   "ticker": "HBR.L",
+   "nombre": "Harbour Energy",
+   "mercado": "LONDRES",
+   "sector": "Energía",
+   "pais": "GB",
+   "cantidad": 155.0,
+   "precio_medio": 269.4,
+   "precio": 273.6,
+   "unidad_precio": "GBX",
+   "coste_eur": 503.12,
+   "valor_eur": 509.1,
+   "pyg_eur": 5.98,
+   "pyg_pct": 0.0119,
+   "var_dia_pct": 0.0163,
+   "provisional": true,
+   "lotes": [
+    {
+     "op": "T-0006",
+     "fecha": "2026-11-12 09:39:00",
+     "cantidad": 155.0,
+     "precio": 269.4,
+     "coste_eur": 503.12,
      "provisional": "S"
     }
    ],
@@ -342,9 +342,9 @@
    "precio": 599.4,
    "unidad_precio": "GBX",
    "coste_eur": 497.34,
-   "valor_eur": 495.62,
-   "pyg_eur": -1.72,
-   "pyg_pct": -0.0035,
+   "valor_eur": 496.5,
+   "pyg_eur": -0.84,
+   "pyg_pct": -0.0017,
    "var_dia_pct": -0.0023,
    "provisional": true,
    "lotes": [
@@ -371,9 +371,9 @@
    "precio": 283.2,
    "unidad_precio": "DKK",
    "coste_eur": 475.61,
-   "valor_eur": 492.47,
-   "pyg_eur": 16.86,
-   "pyg_pct": 0.0354,
+   "valor_eur": 492.48,
+   "pyg_eur": 16.87,
+   "pyg_pct": 0.0355,
    "var_dia_pct": 0.0041,
    "provisional": true,
    "lotes": [
@@ -387,7 +387,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0475
+   "peso": 0.0474
   },
   {
    "ticker": "AZM.MI",
@@ -426,13 +426,13 @@
    "pais": "FR",
    "cantidad": 5.0,
    "precio_medio": 96.04,
-   "precio": 96.27,
+   "precio": 96.64,
    "unidad_precio": "EUR",
    "coste_eur": 483.42,
-   "valor_eur": 481.35,
-   "pyg_eur": -2.07,
-   "pyg_pct": -0.0043,
-   "var_dia_pct": -0.0078,
+   "valor_eur": 483.2,
+   "pyg_eur": -0.22,
+   "pyg_pct": -0.0005,
+   "var_dia_pct": -0.004,
    "provisional": true,
    "lotes": [
     {
@@ -445,7 +445,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0464
+   "peso": 0.0465
   },
   {
    "ticker": "MAP.MC",
@@ -455,13 +455,13 @@
    "pais": "ES",
    "cantidad": 116.0,
    "precio_medio": 4.276,
-   "precio": 4.132,
+   "precio": 4.164,
    "unidad_precio": "EUR",
    "coste_eur": 500.01,
-   "valor_eur": 479.31,
-   "pyg_eur": -20.7,
-   "pyg_pct": -0.0414,
-   "var_dia_pct": -0.0043,
+   "valor_eur": 483.02,
+   "pyg_eur": -16.99,
+   "pyg_pct": -0.034,
+   "var_dia_pct": 0.0034,
    "provisional": true,
    "lotes": [
     {
@@ -474,7 +474,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 9.31,
-   "peso": 0.0462
+   "peso": 0.0465
   },
   {
    "ticker": "ISP.MI",
@@ -503,7 +503,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 13.02,
-   "peso": 0.0452
+   "peso": 0.0451
   },
   {
    "ticker": "MG.TO",
@@ -513,13 +513,13 @@
    "pais": "CA",
    "cantidad": 8.0,
    "precio_medio": 88.56,
-   "precio": 87.8,
+   "precio": 86.99,
    "unidad_precio": "CAD",
    "coste_eur": 449.4,
-   "valor_eur": 458.99,
-   "pyg_eur": 9.59,
-   "pyg_pct": 0.0214,
-   "var_dia_pct": -0.0067,
+   "valor_eur": 455.5,
+   "pyg_eur": 6.1,
+   "pyg_pct": 0.0136,
+   "var_dia_pct": -0.0092,
    "provisional": true,
    "lotes": [
     {
@@ -532,7 +532,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0443
+   "peso": 0.0439
   },
   {
    "ticker": "TEP.PA",
@@ -542,13 +542,13 @@
    "pais": "FR",
    "cantidad": 6.0,
    "precio_medio": 73.18,
-   "precio": 64.48,
+   "precio": 64.22,
    "unidad_precio": "EUR",
    "coste_eur": 442.13,
-   "valor_eur": 386.88,
-   "pyg_eur": -55.25,
-   "pyg_pct": -0.125,
-   "var_dia_pct": 0.0003,
+   "valor_eur": 385.32,
+   "pyg_eur": -56.81,
+   "pyg_pct": -0.1285,
+   "var_dia_pct": -0.0037,
    "provisional": true,
    "lotes": [
     {
@@ -561,7 +561,7 @@
     }
    ],
    "dividendos_y_realizado_eur": 0.0,
-   "peso": 0.0373
+   "peso": 0.0371
   }
  ],
  "realizado_eur": 146.61,
@@ -581,8 +581,8 @@
   "control": {
    "nombre": "MSCI World",
    "ticker": "IWDA.AS",
-   "valor_eur": 10130.03,
-   "rent": 0.013
+   "valor_eur": 10111.04,
+   "rent": 0.0111
   }
  },
  "descartadas": [
