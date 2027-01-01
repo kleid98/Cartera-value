@@ -22,6 +22,7 @@ y [Deutsche Börse](https://live.deutsche-boerse.com/en/know-how/handeln/trading
 | Fecha | Valor | Qué | Estado / efecto |
 |---|---|---|---|
 | **Vie 01/01** | MG.TO, LNR.TO | Arancel del 50% a coches y piezas canadienses | Sin orden firmada, acuerdo ni prórroga en lo que encuentro a 27/12. El embajador admite un posible aplazamiento y Carney dice que el acuerdo está cerca, quizá ya en 2027. El anuncio incluye las piezas, hoy exentas si cumplen el T-MEC: perder esa exención es el riesgo para las dos. Revisión conjunta hecha el lunes 28: sin cambios, sigue sin orden firmada; se puede operar el 29, 30 y 31 |
+| **Lun 04/01** | MG.TO, LNR.TO | Comité de las dos antes de abrir Toronto | **Arancel firmado el 31/12 al 35%** (no 50%): incluye las piezas del anexo y, si cumplen el T-MEC, solo grava el valor no estadounidense. Se aplica como tarde una semana después del aviso en el Federal Register. Buscar anexo, aviso y comunicados de las empresas |
 | 06–15/01 | 18 🟡 | Acaban las 8 semanas de las provisionales | Se les aplica la regla del 5%, **solo con sustituta** |
 | 22/01 | ISP.MI | Fin de la OPAS sobre MPS (pago el 29/01; posible reapertura del 1 al 5/02) | Seguimiento de las aceptaciones: 21,67% a 23/12; mínimo 66,67%, renunciable |
 | 14/01 | DNLM.L | Actualización de Navidad | Seguimiento en papel (capitalización < 2.000 M€) |
