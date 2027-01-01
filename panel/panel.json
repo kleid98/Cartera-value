@@ -1,7 +1,7 @@
 {
  "resumen": [
   {
-   "actualizado": "2026-12-31 23:04:59",
+   "actualizado": "2027-01-01 23:05:03",
    "valor_total_eur": 10383.8,
    "aportado_eur": 10000.0,
    "rentabilidad": 0.03838,
@@ -274,6 +274,13 @@
    "principal": 0.00941,
    "secundario": 0.01052,
    "control": 0.0111
+  },
+  {
+   "fecha": "2027-01-01",
+   "cartera": 0.03838,
+   "principal": 0.00941,
+   "secundario": 0.01052,
+   "control": 0.0111
   }
  ],
  "posiciones": [
@@ -339,7 +346,7 @@
    "pyg_pct": 0.0686,
    "var_dia_pct": -0.0089,
    "peso": 0.0507,
-   "tir_esperada": 0.0218
+   "tir_esperada": 0.0219
   },
   {
    "ticker": "LNR.TO",
@@ -355,7 +362,7 @@
    "pyg_pct": 0.0653,
    "var_dia_pct": -0.0102,
    "peso": 0.0502,
-   "tir_esperada": 0.0375
+   "tir_esperada": 0.0376
   },
   {
    "ticker": "BP.L",
@@ -403,7 +410,7 @@
    "pyg_pct": 0.0431,
    "var_dia_pct": -0.0014,
    "peso": 0.0492,
-   "tir_esperada": 0.0493
+   "tir_esperada": 0.0494
   },
   {
    "ticker": "EDEN.PA",
@@ -419,7 +426,7 @@
    "pyg_pct": 0.0428,
    "var_dia_pct": -0.0008,
    "peso": 0.0491,
-   "tir_esperada": 0.1043
+   "tir_esperada": 0.1044
   },
   {
    "ticker": "AD.AS",
@@ -451,7 +458,7 @@
    "pyg_pct": 0.0119,
    "var_dia_pct": 0.0163,
    "peso": 0.049,
-   "tir_esperada": 0.0717
+   "tir_esperada": 0.0718
   },
   {
    "ticker": "NWG.L",
@@ -467,7 +474,7 @@
    "pyg_pct": -0.0017,
    "var_dia_pct": -0.0023,
    "peso": 0.0478,
-   "tir_esperada": 0.0998
+   "tir_esperada": 0.0999
   },
   {
    "ticker": "NOVO-B.CO",
@@ -483,7 +490,7 @@
    "pyg_pct": 0.0355,
    "var_dia_pct": 0.0041,
    "peso": 0.0474,
-   "tir_esperada": 0.0604
+   "tir_esperada": 0.0605
   },
   {
    "ticker": "AZM.MI",
@@ -547,7 +554,7 @@
    "pyg_pct": -0.0614,
    "var_dia_pct": 0.0033,
    "peso": 0.0451,
-   "tir_esperada": 0.0778
+   "tir_esperada": 0.0779
   },
   {
    "ticker": "MG.TO",
@@ -563,7 +570,7 @@
    "pyg_pct": 0.0161,
    "var_dia_pct": -0.0067,
    "peso": 0.044,
-   "tir_esperada": 0.0841
+   "tir_esperada": 0.0843
   },
   {
    "ticker": "TEP.PA",
@@ -579,7 +586,7 @@
    "pyg_pct": -0.1285,
    "var_dia_pct": -0.0037,
    "peso": 0.0371,
-   "tir_esperada": 0.0626
+   "tir_esperada": 0.0627
   }
  ],
  "operaciones": [
